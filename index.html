@@ -92,7 +92,7 @@
   /* ── Screens ───────────────────────────────────────────── */
   #homeScreen, #askScreen { padding-bottom: calc(var(--tabbar-h) + 96px + env(safe-area-inset-bottom)); }
   #homeScreen { padding-bottom: calc(var(--tabbar-h) + 40px + env(safe-area-inset-bottom)); }
-  #historyScreen, #profileScreen { padding-bottom: calc(var(--tabbar-h) + 32px + env(safe-area-inset-bottom)); }
+  #historyScreen, #profileScreen, #progressScreen { padding-bottom: calc(var(--tabbar-h) + 32px + env(safe-area-inset-bottom)); }
   #planScreen, #finishScreen { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
 
   .topbar { display: flex; align-items: center; justify-content: space-between; height: 52px; }
@@ -219,7 +219,7 @@
   .qp-item .chev { width: 18px; height: 18px; flex: none; color: var(--t3); }
 
   /* the + tab: a raised ball-yellow button for a new session */
-  .tab-new { flex: 0 0 88px; }
+  .tab-new { flex: 0 0 76px; }
   .tab-new .plus {
     width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; margin-top: -22px;
     background: var(--accent); color: var(--on-accent); box-shadow: 0 0 0 6px var(--bg);
@@ -229,14 +229,31 @@
   .tab-new:active .plus { transform: scale(.94); }
   .tab-new.on .plus { box-shadow: 0 0 0 6px var(--bg), 0 0 0 8px var(--accent-line); }
 
-  /* ── Plan: the drill's court as the header ─────────────── */
+  /* ── Plan: every drill's court, swipeable, as the header ── */
   #planScreen { position: relative; }
   .plan-hero {
-    margin: calc(-1 * env(safe-area-inset-top)) calc(-1 * var(--gutter)) 0;
-    padding: calc(env(safe-area-inset-top) + 56px) 12px 36px;
-    height: calc(env(safe-area-inset-top) + 268px); background: var(--court);
+    position: relative; margin: calc(-1 * env(safe-area-inset-top)) calc(-1 * var(--gutter)) 0;
+    padding-top: calc(env(safe-area-inset-top) + 56px);
+    height: calc(env(safe-area-inset-top) + 318px); background: var(--court);
   }
-  .plan-hero > svg { width: 100% !important; height: 100%; display: block; }
+  .ph-track {
+    display: flex; height: 186px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+  .ph-track::-webkit-scrollbar { display: none; }
+  .ph-slide { flex: 0 0 100%; height: 100%; padding: 0 12px; scroll-snap-align: center; display: block; }
+  .ph-slide > svg { width: 100% !important; height: 100%; display: block; }
+  .ph-slide.empty > svg { opacity: .4; }
+  .ph-foot {
+    position: absolute; left: var(--gutter); right: var(--gutter); bottom: 34px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; color: #F4F1E8;
+  }
+  .ph-cap { min-width: 0; font-size: 13px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ph-cap b { font-weight: 600; }
+  .ph-dots { display: flex; gap: 5px; flex: none; }
+  .ph-dots i { width: 6px; height: 6px; border-radius: 3px; background: rgba(244,241,232,.35); transition: width .2s var(--ease), background-color .2s var(--ease); }
+  .ph-dots i.on { width: 18px; background: #DFF25E; }
+  .ph-dots i.live { background: rgba(223,242,94,.6); }
   #planScreen.has-hero .navbar { position: absolute; top: 4px; left: 0; right: 0; margin: 0 -8px; z-index: 2; }
   #planScreen.has-hero .nav-back, #planScreen.has-hero .nav-actions .icon-btn {
     width: 44px; height: 44px; padding: 0; justify-content: center; border-radius: 50%;
@@ -248,6 +265,63 @@
     position: relative; margin: -24px calc(-1 * var(--gutter)) 0; padding: 20px var(--gutter) 0;
     background: var(--bg); border-radius: 24px 24px 0 0;
   }
+
+
+  /* ── Progress ──────────────────────────────────────────── */
+  .prog-hero { margin-top: 20px; padding: 20px; border-radius: 24px; }
+  .ph-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .ph-lab { font-size: 14px; color: var(--t2); }
+  .ph-big { font-size: 52px; font-weight: 600; letter-spacing: -.03em; line-height: 1; margin-top: 4px; }
+  .ph-big small { font-size: 20px; font-weight: 500; color: var(--t2); letter-spacing: 0; }
+  .ph-delta { flex: none; padding: 6px 10px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-size: 13px; font-weight: 600; }
+  .ph-delta.down { background: var(--s2); color: var(--t1); }
+  .bars { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px; align-items: end; height: 128px; margin-top: 18px; }
+  .bar { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px; height: 100%; min-width: 0; }
+  .bar i { width: 100%; border-radius: 8px; background: var(--s3); min-height: 6px; }
+  .bar.zero i { background: var(--s2); }
+  .bar.now i { background: var(--accent); }
+  .bar span { font-size: 11px; color: var(--t2); white-space: nowrap; height: 14px; line-height: 14px; }
+  .prog-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
+  .split-card { padding: 16px; border-radius: 22px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .split-card h2 { align-self: flex-start; font-size: 14px; font-weight: 400; color: var(--t2); }
+  .split-card svg { width: 116px; height: 116px; }
+  .legend { align-self: stretch; display: flex; flex-direction: column; gap: 6px; font-size: 12px; }
+  .legend div { display: flex; align-items: center; gap: 8px; }
+  .legend i { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+  .legend span { margin-left: auto; color: var(--t2); font-variant-numeric: tabular-nums; }
+  .split-empty { font-size: 13px; color: var(--t2); text-align: center; padding: 24px 0; }
+  .prog-tiles { display: flex; flex-direction: column; gap: 10px; }
+  .prog-tiles .tile { flex: 1; border-radius: 22px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
+  .prog-tiles .tile b { font-size: 32px; line-height: 1; }
+  .prog-tiles .tile b small { font-size: 14px; }
+  .streak-bar { display: flex; gap: 4px; }
+  .streak-bar i { flex: 1; height: 6px; border-radius: 3px; background: var(--s3); }
+  .streak-bar i.on { background: var(--accent); }
+  .suggest-card {
+    display: flex; align-items: center; gap: 14px; width: 100%; margin-top: 10px; padding: 18px; border-radius: 22px; text-align: left;
+    background: var(--accent); color: var(--on-accent); transition: transform .15s var(--ease);
+  }
+  .suggest-card:active { transform: scale(.98); }
+  .suggest-card .sg-main { flex: 1; min-width: 0; }
+  .suggest-card .sg-k { display: block; font-size: 13px; font-weight: 600; opacity: .7; }
+  .suggest-card .sg-t { display: block; font-size: 18px; font-weight: 600; line-height: 1.25; margin-top: 2px; }
+  .suggest-card .sg-s { display: block; font-size: 13px; margin-top: 2px; }
+  .suggest-card .sg-go { width: 48px; height: 48px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--on-accent); color: var(--accent); }
+  .suggest-card .sg-go svg { width: 20px; height: 20px; }
+  .top-row { display: flex; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .top-row .tr-rank { width: 28px; font-size: 15px; font-weight: 600; color: var(--t2); font-variant-numeric: tabular-nums; }
+  .top-row .tr-main { flex: 1; min-width: 0; }
+  .top-row .tr-t { display: block; font-size: 16px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .top-row .tr-s { display: block; font-size: 13px; color: var(--t2); margin-top: 2px; }
+  .top-row .tr-n { font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .prog-note { font-size: 12px; color: var(--t3); margin-top: 24px; text-align: center; }
+
+  /* the drill sheet opened from Live Mode sits above the timer */
+  #diagramVeil.over-live { z-index: 122; }
+  #diagramSheet.over-live { z-index: 123; }
+  .g-ctls2 svg { width: 18px; height: 18px; }
+  .g-ctls2 button { display: inline-flex; align-items: center; gap: 6px; }
+  .g-ctls2 #glanceDiagramBtn { color: var(--t1); background: var(--s2); }
 
   /* ── Welcome: first launch only ────────────────────────── */
   .welcome { position: fixed; inset: 0; z-index: 90; background: var(--bg); overflow: hidden; }
@@ -784,7 +858,7 @@
   <main id="homeScreen">
     <header class="home-head">
       <div><div class="home-date" id="homeDate"></div><h1 class="page-title" id="homeGreeting">Hello</h1></div>
-      <button class="round-btn" data-tab-link="profile" aria-label="Profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button>
+      
     </header>
 
     <section class="hero-card" id="heroCard" aria-label="Up next"></section>
@@ -809,7 +883,7 @@
 
   <!-- ══ New session: set one up ═══════════════════════════ -->
   <main id="askScreen" hidden>
-    <div class="tab-head lead-row"><h1 class="page-title">New session</h1><button class="round-btn" data-tab-link="profile" aria-label="Profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button></div>
+    <div class="tab-head lead-row"><h1 class="page-title">New session</h1></div>
     <p class="page-sub">Pick a goal, who is playing and how long you have</p>
 
     <section>
@@ -848,9 +922,16 @@
     <div class="cta-bar"><button class="btn-primary" id="generateBtn">Create session</button></div>
   </main>
 
+  <!-- ══ Progress tab: minutes, focus split, streak ══════════ -->
+  <main id="progressScreen" hidden>
+    <div class="tab-head lead-row"><h1 class="page-title">Progress</h1></div>
+    <p class="page-sub">Sessions played on this phone</p>
+    <div id="progBody"></div>
+  </main>
+
   <!-- ══ History tab ══════════════════════════════════════════ -->
   <main id="historyScreen" hidden>
-    <div class="tab-head lead-row"><h1 class="page-title">History</h1><button class="round-btn" data-tab-link="profile" aria-label="Profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button></div>
+    <div class="tab-head lead-row"><h1 class="page-title">History</h1></div>
     <p class="page-sub" id="historySub" hidden>Tap a session to open it again</p>
     <div class="card empty-card" id="historySignedOut">
       <div class="ec-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg></div>
@@ -896,7 +977,10 @@
 
   <!-- ══ Session plan ═════════════════════════════════════════ -->
   <main id="planScreen" hidden>
-    <div class="plan-hero" id="planHero" aria-hidden="true" hidden></div>
+    <div class="plan-hero" id="planHero" hidden>
+      <div class="ph-track" id="planHeroTrack" role="group" aria-label="Drill diagrams. Swipe to see each drill"></div>
+      <div class="ph-foot"><div class="ph-cap" id="planHeroCap"></div><div class="ph-dots" id="planHeroDots" aria-hidden="true"></div></div>
+    </div>
     <div class="navbar">
       <button class="nav-back" id="summaryBar" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg><span>Plan</span></button>
       <div class="nav-actions">
@@ -950,8 +1034,10 @@
 
 <nav class="tabbar" id="tabBar" aria-label="Main">
   <button class="tab on" data-tab="home" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20H4z"/></svg>Home</button>
+  <button class="tab" data-tab="progress"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-6"/></svg>Progress</button>
   <button class="tab tab-new" data-tab="ask" aria-label="New session"><span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></button>
   <button class="tab" data-tab="history"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>History</button>
+  <button class="tab" data-tab="profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Profile</button>
 </nav>
 
 <!-- First launch: one screen that says what the app does -->
@@ -1008,7 +1094,7 @@
     <button class="g-round g-main" id="glancePauseBtn" aria-label="Pause"><svg id="glancePauseIcon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg></button>
     <button class="g-round" id="glanceSkipBtn" aria-label="Skip to the next drill"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5.5v13a1 1 0 0 0 1.5.86l9-5.46V18a1 1 0 0 0 2 0V6a1 1 0 0 0-2 0v4.1l-9-5.46A1 1 0 0 0 6 5.5z"/></svg></button>
   </div>
-  <div class="g-ctls2"><button id="glancePlus5Btn">+5 min</button><button id="glanceLessTimeBtn">Shorten</button></div>
+  <div class="g-ctls2"><button id="glanceDiagramBtn" aria-label="Show this drill's court diagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M12 5v14M3 9h4M3 15h4M17 9h4M17 15h4"/></svg>Diagram</button><button id="glancePlus5Btn">+5 min</button><button id="glanceLessTimeBtn">Shorten</button></div>
   <div class="g-paused">
     <button class="btn-danger" id="glanceEndBtn">End session</button>
     <button class="btn-primary" id="glanceResumeBtn">Resume</button>
@@ -1396,8 +1482,9 @@ ICONS.muted = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 
 // Bump APP_VERSION with every deploy that changes what people see; the first
 // line of WHATS_NEW is shown once as a toast, the rest in the menu.
-const APP_VERSION = '2026.12.09.3';
+const APP_VERSION = '2026.12.09.4';
 const WHATS_NEW = [
+  'A Progress tab with minutes per week, your focus split and streak, plus a diagram button in Live Mode',
   'A redesigned home with your next session up top, this week at a glance and a + button for a new session',
   'Plan a session for another day: it shows in This week, ready to open at the court',
   'Court diagrams redrawn in one style, with the ball moving through each drill',
@@ -2851,8 +2938,8 @@ function renderShelf() {
 // ── Screens and tabs ──────────────────────────────────────
 // Plan, History and Profile are tabs; the session plan and the summary are
 // pushed screens with their own pinned button and no tab bar.
-const SCREENS = { home: 'homeScreen', ask: 'askScreen', history: 'historyScreen', profile: 'profileScreen', plan: 'planScreen', finish: 'finishScreen' };
-const TAB_SCREENS = ['home', 'ask', 'history', 'profile'];
+const SCREENS = { home: 'homeScreen', progress: 'progressScreen', ask: 'askScreen', history: 'historyScreen', profile: 'profileScreen', plan: 'planScreen', finish: 'finishScreen' };
+const TAB_SCREENS = ['home', 'progress', 'ask', 'history', 'profile'];
 let currentScreen = 'home';
 let returnTab = 'home'; // the tab the plan screen goes back to
 function showScreen(name) {
@@ -2866,6 +2953,7 @@ function showScreen(name) {
     if (on) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current');
   });
   if (name === 'home') renderHome();
+  if (name === 'progress') renderProgress();
   if (name === 'history') renderShelf();
   if (name === 'profile') renderProfile();
   syncDaylightBody();
@@ -2876,11 +2964,11 @@ function showScreen(name) {
 function readPlayed() {
   try { const a = JSON.parse(localStorage.getItem('pp_played') || '[]'); return Array.isArray(a) ? a : []; } catch { return []; }
 }
-function recordPlayed(min) {
+function recordPlayed(min, info = {}) {
   if (!(min >= 1)) return;
-  const cutoff = Date.now() - 60 * 24 * 3600 * 1000; // keep about two months
+  const cutoff = Date.now() - 400 * 24 * 3600 * 1000; // keep about a year, for Progress
   const list = readPlayed().filter((p) => p && p.at > cutoff);
-  list.push({ at: Date.now(), min: Math.round(min) });
+  list.push({ at: Date.now(), min: Math.round(min), ...info });
   try { localStorage.setItem('pp_played', JSON.stringify(list)); } catch { /* storage full — non-fatal */ }
 }
 function fmtDuration(min) {
@@ -3113,6 +3201,107 @@ function renderHome() {
   const tile = (v, unit, label) => `<div class="tile"><b class="num">${v}${unit ? `<small> ${unit}</small>` : ''}</b><span>${label}</span></div>`;
   $('weekTiles').innerHTML = tile(mins, 'min', 'Played') + tile(planned, '', 'Planned') + tile(streak, streak === 1 ? 'wk' : 'wks', 'Streak');
 }
+
+// ── Progress: built from the sessions played on this phone ──
+const SPLIT_COLORS = ['var(--accent)', '#F4F1E8', '#5E9C7C', '#3B6B55'];
+function renderProgress() {
+  const played = readPlayed();
+  const now = new Date();
+  const box = $('progBody');
+  if (!played.length) {
+    box.innerHTML = `<div class="card empty-card" style="margin-top: 20px">
+      <div class="ec-icon">${ICONS.court || ''}</div>
+      <h2>Nothing played yet</h2>
+      <p>Play a session and your minutes, streak and focus split show up here</p>
+      <button class="btn-primary" id="progStartBtn">Plan a session</button>
+    </div>`;
+    $('progStartBtn').addEventListener('click', () => showScreen('ask'));
+    return;
+  }
+  const monthStart = new Date(now.getFullYear(), now.getMonth(), 1).getTime();
+  const prevStart = new Date(now.getFullYear(), now.getMonth() - 1, 1).getTime();
+  const sum = (a) => a.reduce((t, p) => t + (Number(p.min) || 0), 0);
+  const thisMonth = played.filter((p) => p.at >= monthStart);
+  const monthMins = sum(thisMonth), prevMins = sum(played.filter((p) => p.at >= prevStart && p.at < monthStart));
+  const monthName = (d) => d.toLocaleDateString('en-GB', { month: 'long' });
+  let delta = '';
+  if (prevMins > 0) {
+    const pct = Math.round((monthMins - prevMins) / prevMins * 100);
+    const prevShort = new Date(prevStart).toLocaleDateString('en-GB', { month: 'short' });
+    delta = `<span class="ph-delta${pct < 0 ? ' down' : ''}">${pct >= 0 ? '+' : ''}${pct}% on ${prevShort}</span>`;
+  }
+
+  // minutes per week, the last eight weeks
+  const thisMon = mondayOf(now);
+  const weeks = [];
+  for (let i = 7; i >= 0; i--) {
+    const start = addDays(thisMon, -7 * i), end = addDays(start, 7);
+    weeks.push({ start, mins: sum(played.filter((p) => p.at >= start.getTime() && p.at < end.getTime())) });
+  }
+  const top = Math.max(30, ...weeks.map((w) => w.mins));
+  const bars = weeks.map((w, i) => {
+    const now_ = i === weeks.length - 1;
+    const label = now_ ? 'Now' : i % 2 === 0 ? w.start.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) : '';
+    const h = w.mins ? Math.max(8, Math.round(w.mins / top * 100)) : 6;
+    return `<div class="bar${now_ ? ' now' : ''}${w.mins ? '' : ' zero'}" aria-label="Week of ${w.start.toLocaleDateString('en-GB', { day: 'numeric', month: 'long' })}: ${w.mins} minutes"><i style="height: ${h}px"></i><span>${label}</span></div>`;
+  }).join('');
+
+  // focus split by goal, from sessions that recorded one
+  const counts = PERSONAS.map((p) => ({ p, n: played.filter((x) => x.goal === p.id).length }));
+  const tagged = counts.reduce((t, c) => t + c.n, 0);
+  let split = `<p class="split-empty">Shows after your next session</p>`;
+  if (tagged) {
+    const C = 2 * Math.PI * 46;
+    let off = 0;
+    const arcs = counts.map((c, i) => {
+      if (!c.n) return '';
+      const len = c.n / tagged * C;
+      const gap = counts.filter((x) => x.n).length > 1 ? 3 : 0;
+      const arc = `<circle cx="60" cy="60" r="46" fill="none" stroke="${SPLIT_COLORS[i]}" stroke-width="16" stroke-dasharray="${Math.max(0, len - gap).toFixed(1)} ${C.toFixed(1)}" stroke-dashoffset="${(-off).toFixed(1)}"/>`;
+      off += len;
+      return arc;
+    }).join('');
+    split = `<svg viewBox="0 0 120 120" role="img" aria-label="Focus split by goal"><circle cx="60" cy="60" r="46" fill="none" stroke="var(--s2)" stroke-width="16"/><g transform="rotate(-90 60 60)">${arcs}</g>
+        <text x="60" y="60" text-anchor="middle" fill="currentColor" font-size="24" font-weight="600">${tagged}</text>
+        <text x="60" y="77" text-anchor="middle" fill="var(--t2)" font-size="11">session${tagged === 1 ? '' : 's'}</text></svg>
+      <div class="legend">${counts.map((c, i) => `<div><i style="background: ${SPLIT_COLORS[i]}"></i>${esc(c.p.goal)}<span>${Math.round(c.n / tagged * 100)}%</span></div>`).join('')}</div>`;
+  }
+
+  const streak = weekStreak();
+  const streakBar = Array.from({ length: 4 }, (_, i) => `<i class="${i < Math.min(streak, 4) ? 'on' : ''}"></i>`).join('');
+
+  // suggest the goal played least (ties go to the first in the list)
+  const least = counts.slice().sort((a, b) => a.n - b.n)[0];
+  const tpl = TEMPLATES.find((t) => t.inputs.personaId === least.p.id) || TEMPLATES[0];
+
+  // most played sessions by title
+  const byTitle = new Map();
+  played.forEach((p) => { if (p.title) { const e = byTitle.get(p.title) || { n: 0, mins: 0, goal: p.goal }; e.n++; e.mins += Number(p.min) || 0; byTitle.set(p.title, e); } });
+  const topList = [...byTitle.entries()].sort((a, b) => b[1].n - a[1].n || b[1].mins - a[1].mins).slice(0, 3);
+
+  box.innerHTML = `
+    <section class="card prog-hero" aria-label="This month">
+      <div class="ph-top"><div><div class="ph-lab">On court in ${esc(monthName(now))}</div><div class="ph-big num">${monthMins}<small> min</small></div></div>${delta}</div>
+      <div class="bars">${bars}</div>
+    </section>
+    <div class="prog-grid">
+      <section class="card split-card"><h2>Focus split</h2>${split}</section>
+      <div class="prog-tiles">
+        <div class="tile"><span>Streak</span><b class="num">${streak}<small> ${streak === 1 ? 'week' : 'weeks'}</small></b><div class="streak-bar" aria-hidden="true">${streakBar}</div></div>
+        <div class="tile"><span>This month</span><b class="num">${thisMonth.length}<small> session${thisMonth.length === 1 ? '' : 's'}</small></b><span>${played.length} in all</span></div>
+      </div>
+    </div>
+    <button class="suggest-card" id="progSuggestBtn">
+      <span class="sg-main"><span class="sg-k">Suggested next</span><span class="sg-t">${esc(least.p.goal)} is your least played goal</span><span class="sg-s">Try ${esc(tpl.plan.title)} · ${tpl.inputs.duration} min</span></span>
+      <span class="sg-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </button>
+    ${topList.length ? `<section class="sec"><div class="sec-head"><h2 class="sec-title">Most played</h2></div>
+      ${topList.map(([t, e], i) => `<div class="top-row"><span class="tr-rank">${String(i + 1).padStart(2, '0')}</span><span class="tr-main"><span class="tr-t">${esc(t)}</span><span class="tr-s">${esc([e.goal ? personaById(e.goal).goal : '', `${e.mins} min in all`].filter(Boolean).join(' · '))}</span></span><span class="tr-n">${e.n}×</span></div>`).join('')}
+    </section>` : ''}
+    <p class="prog-note">Kept on this phone for about a year</p>`;
+  $('progSuggestBtn').addEventListener('click', () => openTemplate(tpl));
+}
+
 function renderWorkOn() {
   const row = $('workOnChips');
   row.innerHTML = FOCUS_SUGGESTIONS.map((f) => `<button data-f="${esc(f)}">${esc(f)}</button>`).join('');
@@ -3632,11 +3821,7 @@ function renderPlan() {
 
   $('planLabel').textContent = [persona.goal, inp.focus, plan.mode === 'compose' ? 'From the library' : ''].filter(Boolean).join(' · ');
   $('planTitle').textContent = plan.title;
-  const hd = blockDiagram(heroBlock(plan));
-  const hArt = hd && drawDiagram(hd.spec);
-  $('planHero').innerHTML = hArt ? hArt.outerHTML : '';
-  $('planHero').hidden = !hArt;
-  $('planScreen').classList.toggle('has-hero', !!hArt);
+  renderPlanHero(blocks);
   const stat = (v, l) => `<div class="stat"><span class="n num">${esc(v)}</span><span class="l">${l}</span></div>`;
   $('planStats').innerHTML = stat(total, 'Minutes') + stat(n, n === 1 ? 'Drill' : 'Drills') + stat(inp.players, inp.players === 1 ? 'Player' : 'Players');
   $('planMeta').textContent = [inp.level, `${inp.courts} court${inp.courts === 1 ? '' : 's'}`, kit.join(', ')].join(' · ');
@@ -3680,10 +3865,63 @@ function renderPlan() {
   paintCurrentBlock();
 }
 
+
+// The plan's header: one court per drill, swipeable. Live, it follows the
+// drill being played; otherwise it starts on the first.
+let heroIndex = 0;
+function renderPlanHero(blocks) {
+  const hero = $('planHero'), track = $('planHeroTrack');
+  const any = blocks.some((b) => blockDiagram(b));
+  hero.hidden = !any;
+  $('planScreen').classList.toggle('has-hero', any);
+  if (!any) { track.innerHTML = ''; return; }
+  track.innerHTML = blocks.map((b, i) => {
+    const d = blockDiagram(b);
+    const el = drawDiagram(d ? d.spec : { court: 'full' });
+    return `<button type="button" class="ph-slide${d ? '' : ' empty'}" data-i="${i}" aria-label="Drill ${i + 1}: ${esc(b.title || '')}. Open details">${el ? el.outerHTML : ''}</button>`;
+  }).join('');
+  $('planHeroDots').innerHTML = blocks.map(() => '<i></i>').join('');
+  track.querySelectorAll('.ph-slide').forEach((el) => el.addEventListener('click', () => openDrillSheet(Number(el.dataset.i))));
+  if (!track.dataset.wired) {
+    track.dataset.wired = '1';
+    let raf = 0;
+    track.addEventListener('scroll', () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => paintHeroIndex(Math.round(track.scrollLeft / Math.max(1, track.clientWidth))));
+    }, { passive: true });
+  }
+  heroIndex = -1;
+  syncPlanHero(true);
+}
+function paintHeroIndex(i) {
+  const blocks = liveBlocks();
+  if (!blocks.length) return;
+  i = Math.max(0, Math.min(blocks.length - 1, i));
+  if (i === heroIndex) return;
+  heroIndex = i;
+  const b = blocks[i];
+  $('planHeroCap').innerHTML = `<b>${i + 1} of ${blocks.length}</b> · ${esc(blockPhase(i, blocks.length))} · ${esc(b.title || '')}`;
+  $('planHeroDots').querySelectorAll('i').forEach((d, k) => {
+    d.classList.toggle('on', k === i);
+    d.classList.toggle('live', k === state.currentBlock && k !== i);
+  });
+}
+let heroSyncedBlock = null; // auto-scroll only when the drill changes, not over a swipe
+function syncPlanHero(instant) {
+  const track = $('planHeroTrack');
+  if ($('planHero').hidden || !track.children.length) return;
+  const i = state.currentBlock >= 0 ? state.currentBlock : 0;
+  if (!instant && i === heroSyncedBlock) return;
+  heroSyncedBlock = i;
+  track.scrollTo({ left: i * track.clientWidth, behavior: instant || REDUCED ? 'auto' : 'smooth' });
+  paintHeroIndex(i);
+}
+
 function showPlan() {
   if (state.live) endLive(true); // a new plan replaces any running session
   renderPlan();
   showScreen('plan');
+  syncPlanHero(true);
 }
 
 // "Plan for later" names the day once the session is planned.
@@ -3751,6 +3989,7 @@ function paintCurrentBlock() {
     el.classList.toggle('current', idx === state.currentBlock);
     el.classList.toggle('done', state.currentBlock !== -1 && idx < state.currentBlock);
   });
+  syncPlanHero();
 }
 
 // ── Sheets ────────────────────────────────────────────────
@@ -3779,7 +4018,9 @@ function openInfo(title, html) {
 
 // Drill detail: the diagram, the target, how it runs and the coaching cue.
 let drillSheetIndex = -1;
-function openDrillSheet(i) {
+function openDrillSheet(i, overLive = false) {
+  $('diagramSheet').classList.toggle('over-live', overLive);
+  $('diagramVeil').classList.toggle('over-live', overLive);
   const blocks = liveBlocks();
   const b = blocks[i];
   if (!b) return;
@@ -4274,7 +4515,7 @@ function finishSession(completed) {
   const blocks = liveBlocks();
   const reached = completed ? blocks.length : Math.max(1, blocks.filter((b) => Number(b.start) < elapsed).length);
   const done = completed ? blocks.length : blocks.filter((b) => Number(b.end) <= elapsed + 0.05).length;
-  recordPlayed(elapsed);
+  recordPlayed(elapsed, { goal: state.sessionInputs?.personaId || null, title: state.plan?.title || '', drills: done });
   if (state.plannedId) unplanSession(state.plannedId); // played, so it is no longer ahead
   endLive(true);
   state.currentBlock = -1;
@@ -4645,6 +4886,7 @@ document.querySelectorAll('#remixSheet .opts button').forEach((b) => {
 });
 $('infoVeil').addEventListener('click', () => closePanel('infoSheet', 'infoVeil'));
 $('diagramCloseBtn').addEventListener('click', closeDiagramSheet);
+$('glanceDiagramBtn').addEventListener('click', () => openDrillSheet(state.currentBlock >= 0 ? state.currentBlock : 0, true));
 $('diagramVeil').addEventListener('click', closeDiagramSheet);
 $('drillDoneBtn').addEventListener('click', closeDiagramSheet);
 $('drillSwapBtn').addEventListener('click', () => {

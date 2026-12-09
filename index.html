@@ -40,6 +40,7 @@
     --chalk-muted: #C2CDBA;
     --chalk-faint: #8A9C8C;
     --chalk-soft: #D8DFD1;
+    --on-accent: #F7F3E8; /* text on saturated buttons; Daylight never re-themes it */
     --purple: #57268B;
     --purple-hi: #A374DC;
     --purple-deep: #3A1968;
@@ -207,7 +208,7 @@
   .pc-edit::before { content: ''; position: absolute; inset: -9px; }
   .past-card.editing { flex-direction: column; align-items: stretch; cursor: default; gap: 8px; }
   .past-card.editing input, .past-card.editing textarea {
-    width: 100%; padding: 10px 12px; border-radius: 10px; font: inherit; font-size: 14px;
+    width: 100%; padding: 10px 12px; border-radius: 10px; font: inherit; font-size: 16px;
     background: rgba(4,14,10,.4); border: 1px solid var(--stroke); color: var(--chalk); resize: none;
   }
   .past-card.editing input { font-family: 'Fraunces', serif; font-size: 16px; font-weight: 600; }
@@ -360,16 +361,18 @@
     background: linear-gradient(180deg, #FDFBF4, #EDE5CE); color: var(--bg0);
     box-shadow: 0 3px 12px -2px rgba(247,243,232,.3);
   }
-  #authEmail, #authPassword, #authNewPassword {
+  /* Every text field is 16px or more: iOS Safari zooms the page into any
+     smaller field on focus and leaves it zoomed. */
+  #authEmail, #authPassword, #authNewPassword, #profileNewPassword {
     width: 100%; background: rgba(4,14,10,.5); border: 1px solid var(--stroke-soft); border-radius: var(--r-btn);
-    color: var(--chalk); font: inherit; font-size: 15px; padding: 13px 15px; outline: none; margin-bottom: 16px;
+    color: var(--chalk); font: inherit; font-size: 16px; padding: 13px 15px; outline: none; margin-bottom: 16px;
     box-shadow: inset 0 2px 6px rgba(0,0,0,.3); transition: border-color .18s ease;
   }
-  #authEmail:focus, #authPassword:focus, #authNewPassword:focus { border-color: color-mix(in srgb, var(--gold) 60%, transparent); }
+  #authEmail:focus, #authPassword:focus, #authNewPassword:focus, #profileNewPassword:focus { border-color: color-mix(in srgb, var(--gold) 60%, transparent); }
   #authForgotBtn { margin-top: 14px; }
   .auth-btn {
     width: 100%; padding: 15px; border-radius: var(--r-btn); border: 1px solid rgba(163,116,220,.5);
-    background: linear-gradient(180deg, #6A35A8, #4A2180 60%, var(--purple-deep)); color: var(--chalk);
+    background: linear-gradient(180deg, #6A35A8, #4A2180 60%, var(--purple-deep)); color: var(--on-accent);
     font: inherit; font-family: 'Fraunces', serif; font-size: 17px; font-weight: 600; cursor: pointer;
     box-shadow: inset 0 1px 0 rgba(247,243,232,.22), 0 10px 28px -6px rgba(106,53,168,.6);
     transition: transform .15s ease, opacity .15s ease;
@@ -489,7 +492,7 @@
   .focus-wrap { margin-top: 20px; }
   .focus-wrap input {
     width: 100%; background: rgba(4,14,10,.5); border: 1px solid var(--stroke-soft); border-radius: var(--r-btn);
-    color: var(--chalk); font: inherit; font-size: 15px; padding: 13px 15px; outline: none;
+    color: var(--chalk); font: inherit; font-size: 16px; padding: 13px 15px; outline: none;
     box-shadow: inset 0 2px 6px rgba(0,0,0,.3);
     transition: border-color .18s, box-shadow .18s;
   }
@@ -742,7 +745,7 @@
   .action-bar button:active { transform: scale(.97); }
   .action-bar svg { width: 17px; height: 17px; }
   .btn-share {
-    background: linear-gradient(180deg, #6A35A8, #4A2180 60%, var(--purple-deep)); color: var(--chalk);
+    background: linear-gradient(180deg, #6A35A8, #4A2180 60%, var(--purple-deep)); color: var(--on-accent);
     border: 1px solid rgba(163,116,220,.5);
     box-shadow: inset 0 1px 0 rgba(247,243,232,.22), inset 0 -2px 0 rgba(0,0,0,.26), 0 10px 28px -6px rgba(106,53,168,.6);
   }
@@ -754,7 +757,7 @@
   }
   .plan-pad { height: 98px; }
   .btn-live {
-    background: linear-gradient(180deg, #3E8E5C, #2D6B44 60%, #1E4A2F); color: var(--chalk);
+    background: linear-gradient(180deg, #3E8E5C, #2D6B44 60%, #1E4A2F); color: var(--on-accent);
     border: 1px solid rgba(99,181,127,.55);
     box-shadow: inset 0 1px 0 rgba(247,243,232,.22), inset 0 -2px 0 rgba(0,0,0,.26), 0 10px 28px -6px rgba(46,107,68,.6);
   }
@@ -783,7 +786,7 @@
   }
   .feedback-sheet .fb-face.on { filter: none; border-color: color-mix(in srgb, var(--p) 55%, transparent); background: color-mix(in srgb, var(--p) 14%, transparent); transform: scale(1.08); }
   #fbNote {
-    width: 100%; margin-top: 14px; padding: 12px 14px; border-radius: 12px; font: inherit; font-size: 14.5px;
+    width: 100%; margin-top: 14px; padding: 12px 14px; border-radius: 12px; font: inherit; font-size: 16px;
     background: rgba(4,14,10,.4); border: 1px solid var(--stroke); color: var(--chalk);
   }
   .fb-actions { display: flex; gap: 10px; margin-top: 14px; }
@@ -839,6 +842,10 @@
   }
   .live-end.holding .live-end-fill { width: 100%; transition: width var(--hold-ms, .6s) linear; }
   .live-end-lab { position: relative; z-index: 1; }
+  /* Tapping the top bar mid-session points here instead of ending it. */
+  .live-end.nudge { animation: endNudge .5s ease; }
+  @keyframes endNudge { 0%, 100% { transform: none; } 20%, 60% { transform: translateX(-4px); } 40%, 80% { transform: translateX(4px); } }
+  @media (prefers-reduced-motion: reduce) { .live-end.nudge { animation: none; } }
 
   /* Glance opens/closes as a shared-element grow from the live bar, not a
      flat fade — the transform-origin/scale are set inline per-open from the
@@ -847,6 +854,9 @@
     position: fixed; inset: 0; z-index: 70; background: var(--bg0);
     display: flex; flex-direction: column; padding: 0 22px calc(18px + env(safe-area-inset-bottom));
     opacity: 0; pointer-events: none;
+    /* Without this, iOS Safari claims a vertical drag to scroll the plan
+       underneath and cancels the pointer, so swipe-down never minimised. */
+    touch-action: none; overscroll-behavior: contain;
     transition: opacity .32s cubic-bezier(.22,.9,.35,1), transform .32s cubic-bezier(.22,.9,.35,1);
   }
   .glance.open { opacity: 1; pointer-events: auto; transform: none !important; }
@@ -883,7 +893,11 @@
     --stroke: rgba(18,38,27,.16);
     --stroke-soft: rgba(18,38,27,.11);
   }
-  .glance-mid { flex: 1; display: flex; flex-direction: column; justify-content: center; text-align: center; gap: 6px; min-height: 0; }
+  /* Auto margins centre the middle when there's room; unlike
+     justify-content: center they never push content up over the top row. */
+  .glance-mid { flex: 1; display: flex; flex-direction: column; text-align: center; gap: 6px; min-height: 0; }
+  .glance-mid > .glance-lab, .glance.fit-2 .glance-mid > .glance-ringwrap { margin-top: auto; }
+  .glance-mid > .glance-mid-content { margin-bottom: auto; }
   .glance-mid-content { transition: opacity .14s ease; }
   .glance-ringwrap { position: relative; width: min(58vw, 220px); margin: 0 auto; }
   .glance-ring { display: block; width: 100%; height: auto; transform: rotate(-90deg); }
@@ -922,6 +936,30 @@
   .glance-ctls .g-pause { flex: 2; border-color: color-mix(in srgb, var(--p) 55%, transparent); }
   .glance-ctls .g-skip { flex: 1; }
   .glance-ctls .g-close { flex: 1; color: var(--chalk-muted); }
+  /* Fit levels for long drills (see fitGlance): each step trims the ring and
+     type so the middle never spills over the top row or the controls.
+     Levels stack, so later rules win. */
+  .glance.fit-1 .glance-ringwrap { width: min(46vw, 172px); }
+  .glance.fit-1 .glance-count { font-size: clamp(40px, 11vw, 54px); }
+  .glance.fit-1 .glance-title { margin-top: 6px; }
+  .glance.fit-2 .glance-lab, .glance.fit-2 .glance-swipe-hint { display: none; }
+  .glance.fit-2 .glance-ringwrap { width: min(38vw, 144px); }
+  .glance.fit-2 .glance-count { font-size: clamp(34px, 9.5vw, 46px); }
+  .glance.fit-2 .glance-title { font-size: clamp(22px, 6.5vw, 30px); }
+  .glance.fit-2 .glance-aim { font-size: clamp(16px, 4.6vw, 20px); }
+  .glance.fit-3 .glance-ringwrap { width: min(27vw, 104px); }
+  .glance.fit-3 .glance-count { font-size: clamp(28px, 8vw, 36px); }
+  .glance.fit-3 .glance-title { font-size: clamp(20px, 5.8vw, 26px); }
+  .glance.fit-3 .glance-aim { font-size: clamp(15px, 4.2vw, 17px); }
+  .glance.fit-3 .glance-target { font-size: 15px; margin-top: 6px; }
+  /* Last resort for unusually long generated drills: trim rather than run
+     into the controls. The full text is on the plan behind Glance. */
+  .glance.fit-3 .glance-title, .glance.fit-3 .glance-aim, .glance.fit-3 .glance-target {
+    -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .glance.fit-3 .glance-title { display: -webkit-box; -webkit-line-clamp: 2; }
+  .glance.fit-3 .glance-aim { display: -webkit-box; -webkit-line-clamp: 3; }
+  .glance.fit-3 .glance-target { display: -webkit-inline-box; -webkit-line-clamp: 2; }
   @media (prefers-reduced-motion: reduce) {
     .glance { transition: opacity .15s ease; }
     .glance-mid-content { transition: none; }
@@ -1171,6 +1209,12 @@
   body.daylight #planScreen .diag-court-line { stroke: rgba(18,38,27,.55); }
   body.daylight #planScreen .diag-court-inner { stroke: rgba(18,38,27,.3); }
   body.daylight .btn-remix { background: rgba(255,253,246,.7); }
+  /* On a light page the toast flips to a dark pill; its text already reads
+     --bg0, which the override above turns cream. */
+  body.daylight .toast {
+    background: linear-gradient(180deg, #1E3A2B, #12261B);
+    box-shadow: 0 12px 32px rgba(18,38,27,.35);
+  }
   body.daylight .action-bar { background: linear-gradient(180deg, transparent, #FAF7ED 42%); }
 
   /* Live Mode extras: mute, +5 min, less time */
@@ -4220,6 +4264,9 @@ function endLive(silent) {
   if (hint) hint.textContent = 'Start when you\'re on court · tap a drill for details';
   closeTimeSheet();
   $('liveEndBtn').classList.remove('holding');
+  // Clear the live NOW/done styling, or the played drills stay faded.
+  state.currentBlock = -1;
+  paintCurrentBlock();
   if (!silent) toast('Session ended. Well played.');
 }
 
@@ -4377,6 +4424,7 @@ function liveTick(force) {
       $('glanceTitle').textContent = b.title;
       $('glanceAim').textContent = b.drill || b.aim || '';
       $('glanceTargetWrap').innerHTML = b.target ? `<span class="glance-target">${esc(b.target)}</span>` : '';
+      fitGlance();
     };
     if (blockChanged && !first && !REDUCED) {
       const mid = $('glanceMidContent');
@@ -4390,9 +4438,30 @@ function liveTick(force) {
     $('glanceNext').innerHTML = next
       ? `Next: <strong>${esc(next.title)}</strong> · in ${fmtClock(Number(b.end) - min)}`
       : 'Last block — finish strong.';
+    fitGlance(); // the Next line can wrap, which changes the room left in the middle
     $('glanceProgress').style.width = `${Math.min(100, (min / total) * 100)}%`;
   }
 }
+
+// A two-line drill name plus a long instruction used to overflow the middle
+// of Glance and collide with the top row and the swipe hint. Step the ring
+// and type down (CSS .fit-1…3) until the middle fits. Runs every tick via
+// renderMid, so it only re-measures when the text or viewport changes.
+const GLANCE_FIT_LEVELS = ['fit-1', 'fit-2', 'fit-3'];
+let glanceFitKey = '';
+function fitGlance() {
+  const g = $('glance');
+  const mid = g.querySelector('.glance-mid');
+  const key = `${$('glanceMidContent').textContent}|${$('glanceNext').textContent.split('·')[0]}|${innerWidth}x${innerHeight}`;
+  if (key === glanceFitKey) return;
+  glanceFitKey = key;
+  g.classList.remove(...GLANCE_FIT_LEVELS);
+  for (const level of GLANCE_FIT_LEVELS) {
+    if (mid.scrollHeight <= mid.clientHeight) return;
+    g.classList.add(level);
+  }
+}
+addEventListener('resize', () => { glanceFitKey = ''; if ($('glance').classList.contains('open')) fitGlance(); });
 
 // Glance grows out of the live bar's on-screen position rather than popping
 // in flat — the same rect is used symmetrically for open and close so the
@@ -4767,7 +4836,19 @@ $('profileVeil').addEventListener('click', closeProfileSheet);
 $('profileSavePasswordBtn').addEventListener('click', updateProfilePassword);
 $('profileSignOutBtn').addEventListener('click', () => { signOut(); closeProfileSheet(); closeDrawer(); });
 $('profileDeleteBtn').addEventListener('click', deleteAccount);
-$('summaryBar').addEventListener('click', backToAsk);
+// Mid-session the top bar must not end the run with one tap: End needs a
+// deliberate hold, so point there instead.
+$('summaryBar').addEventListener('click', () => {
+  if (state.live) {
+    toast('Session still running. Hold End to finish it first.');
+    const end = $('liveEndBtn');
+    end.classList.remove('nudge');
+    void end.offsetWidth; // restart the nudge if tapped again
+    end.classList.add('nudge');
+    return;
+  }
+  backToAsk();
+});
 $('shareBtn').addEventListener('click', share);
 $('remixBtn').addEventListener('click', openSheet);
 $('sheetVeil').addEventListener('click', closeSheet);

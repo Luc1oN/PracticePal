@@ -90,7 +90,8 @@
   .frame { max-width: 520px; margin: 0 auto; padding: env(safe-area-inset-top) var(--gutter) 0; }
 
   /* ── Screens ───────────────────────────────────────────── */
-  #askScreen { padding-bottom: calc(var(--tabbar-h) + 96px + env(safe-area-inset-bottom)); }
+  #homeScreen, #askScreen { padding-bottom: calc(var(--tabbar-h) + 96px + env(safe-area-inset-bottom)); }
+  #homeScreen { padding-bottom: calc(var(--tabbar-h) + 40px + env(safe-area-inset-bottom)); }
   #historyScreen, #profileScreen { padding-bottom: calc(var(--tabbar-h) + 32px + env(safe-area-inset-bottom)); }
   #planScreen, #finishScreen { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
 
@@ -153,21 +154,138 @@
   .tab svg { width: 24px; height: 24px; }
   .tab.on { color: var(--accent-ink); }
 
+
+  /* ── Home dashboard ────────────────────────────────────── */
+  .home-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 20px; }
+  .home-date { font-size: 14px; color: var(--t2); }
+  .home-head .page-title { margin-top: 2px; }
+  .round-btn {
+    width: 48px; height: 48px; flex: none; display: grid; place-items: center; border-radius: 50%;
+    background: var(--s2); color: var(--t1); transition: transform .15s var(--ease);
+  }
+  .round-btn:active { transform: scale(.94); }
+  .round-btn svg { width: 22px; height: 22px; }
+  .tab-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .tab-head .page-title { margin-top: 0; }
+  .tab-head + .page-sub { margin-top: 4px; }
+  .lead-row { padding-top: 20px; }
+
+  .hero-card { margin-top: 20px; background: var(--s1); border: 1px solid var(--line); border-radius: 24px; overflow: hidden; }
+  .hero-art { position: relative; height: 184px; background: var(--court); display: grid; place-items: center; padding: 8px; }
+  .hero-art > svg { width: 100% !important; height: 100%; display: block; }
+  .hero-badge {
+    position: absolute; top: 12px; left: 12px; padding: 6px 10px; border-radius: 999px;
+    background: var(--bg); color: var(--accent-ink); font-size: 12px; font-weight: 600; line-height: 1.2;
+  }
+  .hero-body { padding: 16px 16px 16px; }
+  .hero-title { font-size: 22px; line-height: 1.2; font-weight: 600; letter-spacing: -.01em; }
+  .hero-meta { font-size: 14px; color: var(--t2); margin-top: 4px; }
+  .hero-actions { display: flex; gap: 10px; margin-top: 16px; }
+  .hero-actions .btn-primary { flex: 1; height: 48px; border-radius: 24px; font-size: 16px; }
+  .hero-actions .btn-secondary { width: auto; height: 48px; border-radius: 24px; font-size: 16px; border: 0; background: var(--s2); }
+  .hero-actions svg { width: 16px; height: 16px; }
+
+  .stat-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+  .tile { background: var(--s1); border: 1px solid var(--line); border-radius: 18px; padding: 14px; min-width: 0; }
+  .tile b { display: block; font-size: 22px; font-weight: 600; line-height: 1.2; }
+  .tile b small { font-size: 13px; font-weight: 500; color: var(--t2); }
+  .tile span { display: block; font-size: 12px; color: var(--t2); margin-top: 2px; }
+  #homeScreen .week-plans { margin-top: 12px; padding: 8px 16px; border-top: 1px solid var(--line); }
+  #homeScreen .week-plans h3 { padding-top: 6px; }
+
+  .focus-row {
+    display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none;
+    margin: 0 calc(-1 * var(--gutter)); padding: 0 var(--gutter);
+  }
+  .focus-row::-webkit-scrollbar { display: none; }
+  .focus-row button {
+    flex: none; height: 40px; padding: 0 16px; border-radius: 20px; background: var(--s2);
+    font-size: 14px; font-weight: 500; transition: transform .15s var(--ease);
+  }
+  .focus-row button:first-letter { text-transform: uppercase; }
+  .focus-row button:active { transform: scale(.96); background: var(--s3); }
+
+  .qp-list { display: flex; flex-direction: column; gap: 8px; }
+  .qp-item {
+    display: flex; align-items: center; gap: 14px; width: 100%; text-align: left;
+    background: var(--s1); border: 1px solid var(--line); border-radius: 18px; padding: 10px 14px 10px 10px;
+    transition: transform .15s var(--ease);
+  }
+  .qp-item:active { transform: scale(.98); }
+  .qp-item .thumb { width: 76px; height: 52px; border-radius: 12px; }
+  .qp-item .qi-main { flex: 1; min-width: 0; }
+  .qp-item .qi-title { display: block; font-size: 16px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .qp-item .qi-meta { display: block; font-size: 13px; color: var(--t2); margin-top: 2px; }
+  .qp-item .chev { width: 18px; height: 18px; flex: none; color: var(--t3); }
+
+  /* the + tab: a raised ball-yellow button for a new session */
+  .tab-new { flex: 0 0 88px; }
+  .tab-new .plus {
+    width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; margin-top: -22px;
+    background: var(--accent); color: var(--on-accent); box-shadow: 0 0 0 6px var(--bg);
+    transition: transform .15s var(--ease);
+  }
+  .tab-new .plus svg { width: 26px; height: 26px; }
+  .tab-new:active .plus { transform: scale(.94); }
+  .tab-new.on .plus { box-shadow: 0 0 0 6px var(--bg), 0 0 0 8px var(--accent-line); }
+
+  /* ── Plan: the drill's court as the header ─────────────── */
+  #planScreen { position: relative; }
+  .plan-hero {
+    margin: calc(-1 * env(safe-area-inset-top)) calc(-1 * var(--gutter)) 0;
+    padding: calc(env(safe-area-inset-top) + 56px) 12px 36px;
+    height: calc(env(safe-area-inset-top) + 268px); background: var(--court);
+  }
+  .plan-hero > svg { width: 100% !important; height: 100%; display: block; }
+  #planScreen.has-hero .navbar { position: absolute; top: 4px; left: 0; right: 0; margin: 0 -8px; z-index: 2; }
+  #planScreen.has-hero .nav-back, #planScreen.has-hero .nav-actions .icon-btn {
+    width: 44px; height: 44px; padding: 0; justify-content: center; border-radius: 50%;
+    background: rgba(8,31,23,.72); color: #F4F1E8;
+  }
+  #planScreen.has-hero .nav-back span { display: none; }
+  #planScreen.has-hero .nav-actions { gap: 8px; }
+  #planScreen.has-hero .plan-body {
+    position: relative; margin: -24px calc(-1 * var(--gutter)) 0; padding: 20px var(--gutter) 0;
+    background: var(--bg); border-radius: 24px 24px 0 0;
+  }
+
+  /* ── Welcome: first launch only ────────────────────────── */
+  .welcome { position: fixed; inset: 0; z-index: 90; background: var(--bg); overflow: hidden; }
+  .welcome-art { position: absolute; inset: 0 0 auto; height: 64%; }
+  .welcome-art svg { width: 100%; height: 100%; display: block; }
+  .welcome-art::after { content: ""; position: absolute; inset: 40% 0 0; background: linear-gradient(to bottom, rgba(8,31,23,0), var(--bg)); }
+  .welcome-mark { position: absolute; top: calc(env(safe-area-inset-top) + 20px); left: 24px; }
+  .welcome-body {
+    position: absolute; left: 0; right: 0; bottom: 0; max-width: 520px; margin: 0 auto;
+    padding: 0 24px calc(28px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 16px;
+  }
+  .welcome h1 { font-size: 38px; line-height: 1.06; font-weight: 600; letter-spacing: -.025em; }
+  .welcome h1 em { font-style: normal; color: var(--accent-ink); }
+  .welcome p { font-size: 16px; color: var(--t2); }
+  .welcome .btn-primary { height: 56px; border-radius: 28px; margin-top: 8px; }
+  .welcome .btn-secondary { border-radius: 26px; }
+
   /* ── Home: this week ───────────────────────────────────── */
   .week-card { margin-top: 24px; padding: 16px; }
   .week-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
   .week-head h2 { font-size: 15px; font-weight: 600; }
   .week-head span { font-size: 13px; color: var(--t2); }
-  .week-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-top: 12px; }
-  .wd { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12px; color: var(--t3); }
-  .wd i { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--s2); color: var(--on-accent); }
-  .wd i svg { width: 16px; height: 16px; }
-  .wd.done i { background: var(--accent); }
-  .wd.today { color: var(--t1); font-weight: 600; }
-  .wd.today:not(.done) i { box-shadow: inset 0 0 0 2px var(--accent-ink); }
-  /* a session planned for that day: a ball waiting on the day */
-  .wd.planned:not(.done) i::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent-ink); }
-  button.wd:active i { background: var(--s3); }
+  .week-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin-top: 12px; }
+  .wd {
+    height: 76px; border-radius: 999px; background: var(--s1); border: 1.5px solid transparent;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    font-size: 12px; font-weight: 500; color: var(--t2); min-width: 0;
+  }
+  .wd b { font-size: 17px; font-weight: 600; color: var(--t1); line-height: 1.2; font-variant-numeric: tabular-nums; }
+  .wd i { width: 14px; height: 14px; display: grid; place-items: center; color: var(--accent-ink); }
+  .wd i svg { width: 12px; height: 12px; }
+  .wd.done { border-color: var(--accent-line); }
+  .wd.planned:not(.done) i::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent-ink); }
+  .wd.today { background: var(--accent); color: var(--on-accent); }
+  .wd.today b, .wd.today i { color: var(--on-accent); }
+  .wd.today.planned:not(.done) i::after { background: var(--on-accent); }
+  button.wd:active { background: var(--s3); }
+  button.wd.today:active { opacity: .85; }
   .week-plans { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); }
   .week-plans h3 { font-size: 13px; font-weight: 500; color: var(--t2); }
   .wk-plan { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 8px 0; text-align: left; }
@@ -186,22 +304,6 @@
   .wp-meta { display: block; font-size: 13px; color: var(--t2); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .wk-plan .chev { flex: none; width: 18px; height: 18px; color: var(--t3); }
 
-  /* ── Home: quick picks ─────────────────────────────────── */
-  .qp-row {
-    display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
-    margin: 0 calc(-1 * var(--gutter)); padding: 0 var(--gutter) 4px; scroll-padding: 0 var(--gutter);
-  }
-  .qp-row::-webkit-scrollbar { display: none; }
-  .qp-card {
-    flex: 0 0 248px; scroll-snap-align: start; overflow: hidden; text-align: left;
-    background: var(--s1); border: 1px solid var(--line); border-radius: var(--r-card);
-    transition: transform .15s var(--ease);
-  }
-  .qp-card:active { transform: scale(.98); }
-  .qp-art { display: block; width: 100%; height: 112px; }
-  .qp-body { display: block; padding: 12px 16px 16px; }
-  .qp-title { display: block; font-size: 17px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .qp-meta { display: block; font-size: 13px; color: var(--t2); margin-top: 2px; }
 
   /* ── Home: build your own ──────────────────────────────── */
   .goal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -661,7 +763,7 @@
     --tabbar: #FFFFFF;
   }
   html:has(body.daylight) { background: #F6F3EA; }
-  body.daylight .btn-primary, .glance.daylight .g-main, body.daylight .wd.done i { box-shadow: inset 0 0 0 1px rgba(18,38,27,.14); }
+  body.daylight .btn-primary, .glance.daylight .g-main, body.daylight .wd.today { box-shadow: inset 0 0 0 1px rgba(18,38,27,.14); }
   body.daylight .toast { background: #12261B; color: #F4F1E8; }
   body.daylight .sheet-veil { background: rgba(18,38,27,.35); }
 
@@ -678,26 +780,39 @@
 <div class="frame">
 
   <!-- ══ Plan tab: set up a session ══════════════════════════ -->
-  <main id="askScreen">
-    <header class="topbar">
-      <div class="wordmark"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#DFF25E"/><path d="M3.4 5.2C6.3 6.9 7.6 8.9 7.6 10s-1.3 3.1-4.2 4.8M16.6 5.2c-2.9 1.7-4.2 3.7-4.2 4.8s1.3 3.1 4.2 4.8" fill="none" stroke="#0B1F14" stroke-width="1.5" stroke-linecap="round"/></svg><span>PracticePal</span></div>
+  <!-- ══ Home tab: what's next, this week, quick picks ═══════ -->
+  <main id="homeScreen">
+    <header class="home-head">
+      <div><div class="home-date" id="homeDate"></div><h1 class="page-title" id="homeGreeting">Hello</h1></div>
+      <button class="round-btn" data-tab-link="profile" aria-label="Profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button>
     </header>
-    <h1 class="page-title">Plan a session</h1>
-    <p class="page-sub">Pick a goal, who is playing and how long you have</p>
 
-    <section class="card week-card" aria-label="This week">
-      <div class="week-head"><h2>This week</h2><span id="weekSummary"></span></div>
+    <section class="hero-card" id="heroCard" aria-label="Up next"></section>
+
+    <section class="sec" aria-label="This week">
+      <div class="sec-head"><h2 class="sec-title">This week</h2><span class="sec-aside" id="weekSummary"></span></div>
       <div class="week-days" id="weekDays"></div>
-      <div class="week-plans" id="weekPlans" hidden></div>
+      <div class="stat-tiles" id="weekTiles"></div>
+      <div class="card week-plans" id="weekPlans" hidden></div>
+    </section>
+
+    <section class="sec">
+      <div class="sec-head"><h2 class="sec-title">Work on</h2><span class="sec-aside">Starts a new session</span></div>
+      <div class="focus-row" id="workOnChips"></div>
     </section>
 
     <section class="sec">
       <div class="sec-head"><h2 class="sec-title">Quick picks</h2><span class="sec-aside">Open instantly</span></div>
-      <div class="qp-row" id="quickPicks"></div>
+      <div class="qp-list" id="quickPicks"></div>
     </section>
+  </main>
 
-    <section class="sec">
-      <h2 class="sec-title">Build your own</h2>
+  <!-- ══ New session: set one up ═══════════════════════════ -->
+  <main id="askScreen" hidden>
+    <div class="tab-head lead-row"><h1 class="page-title">New session</h1><button class="round-btn" data-tab-link="profile" aria-label="Profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button></div>
+    <p class="page-sub">Pick a goal, who is playing and how long you have</p>
+
+    <section>
       <div class="field-lab" id="goalLab">Goal</div>
       <div class="goal-grid" id="personaRow" role="radiogroup" aria-labelledby="goalLab"></div>
       <div class="card list-card" style="margin-top: 12px">
@@ -735,7 +850,7 @@
 
   <!-- ══ History tab ══════════════════════════════════════════ -->
   <main id="historyScreen" hidden>
-    <h1 class="page-title lead">History</h1>
+    <div class="tab-head lead-row"><h1 class="page-title">History</h1><button class="round-btn" data-tab-link="profile" aria-label="Profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button></div>
     <p class="page-sub" id="historySub" hidden>Tap a session to open it again</p>
     <div class="card empty-card" id="historySignedOut">
       <div class="ec-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg></div>
@@ -748,7 +863,7 @@
 
   <!-- ══ Profile tab ══════════════════════════════════════════ -->
   <main id="profileScreen" hidden>
-    <h1 class="page-title lead">Profile</h1>
+    <div class="tab-head lead-row"><h1 class="page-title">Profile</h1></div>
     <div id="profileSignedOut">
       <div class="card empty-card">
         <div class="ec-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg></div>
@@ -781,13 +896,15 @@
 
   <!-- ══ Session plan ═════════════════════════════════════════ -->
   <main id="planScreen" hidden>
+    <div class="plan-hero" id="planHero" aria-hidden="true" hidden></div>
     <div class="navbar">
-      <button class="nav-back" id="summaryBar" aria-label="Back to set-up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg><span>Plan</span></button>
+      <button class="nav-back" id="summaryBar" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg><span>Plan</span></button>
       <div class="nav-actions">
         <button class="icon-btn" id="shareBtn" aria-label="Share session"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><polyline points="8 7 12 3 16 7"/><path d="M20 14v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-5"/></svg></button>
         <button class="icon-btn" id="planMoreBtn" aria-label="More options"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.75"/><circle cx="12" cy="12" r="1.75"/><circle cx="19" cy="12" r="1.75"/></svg></button>
       </div>
     </div>
+    <div class="plan-body">
     <div class="plan-label" id="planLabel"></div>
     <h1 class="page-title" id="planTitle" style="margin-top: 4px"></h1>
     <div class="card stats" id="planStats"></div>
@@ -795,6 +912,7 @@
     <div class="tap-hint" id="planHint" hidden>Tap a drill to jump the clock there</div>
     <div id="timeline"></div>
     <div id="rotationSlot"></div>
+    </div>
     <div class="action-bar" id="actionBar">
       <div class="ab-row">
       <button class="btn-secondary" id="planLaterBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span id="planLaterLabel">Plan for later</span></button>
@@ -831,10 +949,22 @@
 </div>
 
 <nav class="tabbar" id="tabBar" aria-label="Main">
-  <button class="tab on" data-tab="ask" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="12" y2="16"/></svg><span>Plan</span></button>
-  <button class="tab" data-tab="history"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg><span>History</span></button>
-  <button class="tab" data-tab="profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg><span>Profile</span></button>
+  <button class="tab on" data-tab="home" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20H4z"/></svg>Home</button>
+  <button class="tab tab-new" data-tab="ask" aria-label="New session"><span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></button>
+  <button class="tab" data-tab="history"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>History</button>
 </nav>
+
+<!-- First launch: one screen that says what the app does -->
+<div class="welcome" id="welcome" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle" hidden>
+  <div class="welcome-art" aria-hidden="true"><svg viewBox="0 0 390 540" preserveAspectRatio="xMidYMid slice"><rect width="390" height="540" fill="#2C6A4C"/><g fill="none" stroke="#F4F1E8" transform="rotate(-14 195 270)"><rect x="60" y="-60" width="270" height="700" stroke-width="3"/><g stroke-opacity=".5" stroke-width="2"><path d="M92-60V640M298-60V640M92 120H298M92 420H298M195 120V420"/></g><path d="M30 270H360" stroke-width="5"/></g><path d="M96 300Q200 230 300 110" fill="none" stroke="#DFF25E" stroke-width="3.5" stroke-dasharray="10 9"/><circle cx="96" cy="300" r="16" fill="#F4F1E8"/><circle cx="300" cy="110" r="16" fill="#DFF25E"/></svg></div>
+  <div class="welcome-mark"><div class="wordmark"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#DFF25E"/><path d="M3.4 5.2C6.3 6.9 7.6 8.9 7.6 10s-1.3 3.1-4.2 4.8M16.6 5.2c-2.9 1.7-4.2 3.7-4.2 4.8s1.3 3.1 4.2 4.8" fill="none" stroke="#0B1F14" stroke-width="1.5" stroke-linecap="round"/></svg><span>PracticePal</span></div></div>
+  <div class="welcome-body">
+    <h1 id="welcomeTitle">Tonight's practice, <em>planned in a minute</em></h1>
+    <p>Pick a goal, who is playing and how long you have. You get timed drills with a court diagram for each one.</p>
+    <button class="btn-primary" id="welcomeStartBtn">Plan my first session</button>
+    <button class="btn-secondary" id="welcomeSignInBtn">I have an account</button>
+  </div>
+</div>
 
 <!-- Live: mini bar while the timer is minimised -->
 <div class="live-bar" id="liveBar" hidden>
@@ -1266,8 +1396,9 @@ ICONS.muted = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 
 // Bump APP_VERSION with every deploy that changes what people see; the first
 // line of WHATS_NEW is shown once as a toast, the rest in the menu.
-const APP_VERSION = '2026.12.09.2';
+const APP_VERSION = '2026.12.09.3';
 const WHATS_NEW = [
+  'A redesigned home with your next session up top, this week at a glance and a + button for a new session',
   'Plan a session for another day: it shows in This week, ready to open at the court',
   'Court diagrams redrawn in one style, with the ball moving through each drill',
   'A new look: a tab bar, a clearer session plan, a bigger live timer and a summary when you finish',
@@ -2720,10 +2851,12 @@ function renderShelf() {
 // ── Screens and tabs ──────────────────────────────────────
 // Plan, History and Profile are tabs; the session plan and the summary are
 // pushed screens with their own pinned button and no tab bar.
-const SCREENS = { ask: 'askScreen', history: 'historyScreen', profile: 'profileScreen', plan: 'planScreen', finish: 'finishScreen' };
-const TAB_SCREENS = ['ask', 'history', 'profile'];
-let currentScreen = 'ask';
+const SCREENS = { home: 'homeScreen', ask: 'askScreen', history: 'historyScreen', profile: 'profileScreen', plan: 'planScreen', finish: 'finishScreen' };
+const TAB_SCREENS = ['home', 'ask', 'history', 'profile'];
+let currentScreen = 'home';
+let returnTab = 'home'; // the tab the plan screen goes back to
 function showScreen(name) {
+  if (name === 'plan' && TAB_SCREENS.includes(currentScreen)) returnTab = currentScreen;
   currentScreen = name;
   Object.entries(SCREENS).forEach(([k, id]) => { $(id).hidden = k !== name; });
   $('tabBar').hidden = !TAB_SCREENS.includes(name);
@@ -2732,7 +2865,7 @@ function showScreen(name) {
     t.classList.toggle('on', on);
     if (on) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current');
   });
-  if (name === 'ask') renderWeek('weekDays', 'weekSummary', 'weekPlans');
+  if (name === 'home') renderHome();
   if (name === 'history') renderShelf();
   if (name === 'profile') renderProfile();
   syncDaylightBody();
@@ -2814,7 +2947,7 @@ function syncPlanned() {
 }
 function openPlanned(id) {
   const e = plannedEntry(id);
-  if (!e) { renderWeek('weekDays', 'weekSummary', 'weekPlans'); return; }
+  if (!e) { renderHome(); return; }
   state.plan = e.plan;
   state.sessionInputs = e.inputs;
   state.currentBlock = -1;
@@ -2822,7 +2955,7 @@ function openPlanned(id) {
   showPlan();
 }
 
-function renderWeek(daysId, summaryId, plansId) {
+function renderWeek(daysId, summaryId, plansId, skipId) {
   const now = new Date();
   const dow = (now.getDay() + 6) % 7; // Monday first
   const monday = mondayOf(now);
@@ -2842,7 +2975,7 @@ function renderWeek(daysId, summaryId, plansId) {
     const isDone = done.has(i), plan = !isDone && firstOn.get(i);
     const cls = `wd${isDone ? ' done' : ''}${plan ? ' planned' : ''}${i === dow ? ' today' : ''}`;
     const label = `${n}${isDone ? ', played' : plan ? `, planned: ${plan.plan.title}` : ''}`;
-    const inner = `<i>${isDone ? ICONS.check : ''}</i><span aria-hidden="true">${n[0]}</span>`;
+    const inner = `<span aria-hidden="true">${n.slice(0, 3)}</span><b aria-hidden="true">${addDays(monday, i).getDate()}</b><i aria-hidden="true">${isDone ? ICONS.check : ''}</i>`;
     return plan
       ? `<button type="button" class="${cls}" data-plan="${esc(plan.id)}" aria-label="${esc(label)}">${inner}</button>`
       : `<div class="${cls}" aria-label="${esc(label)}">${inner}</div>`;
@@ -2850,10 +2983,11 @@ function renderWeek(daysId, summaryId, plansId) {
   $(daysId).querySelectorAll('[data-plan]').forEach((b) => b.addEventListener('click', () => openPlanned(b.dataset.plan)));
   if (!plansId) return;
   const box = $(plansId);
-  box.hidden = planned.length === 0;
-  if (!planned.length) { box.innerHTML = ''; return; }
+  const later = planned.filter((p) => p.id !== skipId);
+  box.hidden = later.length === 0;
+  if (!later.length) { box.innerHTML = ''; return; }
   const today = dayKey(now);
-  box.innerHTML = `<h3>Coming up</h3>` + planned.slice(0, 5).map((p) => {
+  box.innerHTML = `<h3>Coming up</h3>` + later.slice(0, 5).map((p) => {
     const d = keyDate(p.day), inp = p.inputs, persona = personaById(inp.personaId);
     // the date badge already names the day; say it only when it is close
     const soon = ['Today', 'Tomorrow'].includes(dayLabel(p.day)) ? dayLabel(p.day) : '';
@@ -2887,50 +3021,106 @@ function renderPersonas() {
   });
 }
 
-// A chalk court with one ball path per coach: the drill style at a glance.
-const QP_PATHS = {
-  technician: 'M38 80Q124 40 210 30',
-  tactician: 'M38 76Q120 42 196 82M196 82Q130 34 60 30',
-  grinder: 'M38 30L210 82L44 80L212 32',
-  entertainer: 'M40 70Q110 36 150 52',
-};
-function quickPickArt(id) {
-  const d = QP_PATHS[id] || QP_PATHS.technician;
-  const end = d.match(/(-?\d+(?:\.\d+)?)\s+(-?\d+(?:\.\d+)?)$/) || d.match(/(\d+)\s(\d+)$/);
-  const start = d.match(/^M(\d+)\s(\d+)/);
-  return `<svg class="qp-art" viewBox="0 0 248 112" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <rect width="248" height="112" fill="#2C6A4C"/>
-    <rect x="20" y="14" width="208" height="84" fill="none" stroke="#F4F1E8" stroke-opacity=".6"/>
-    <path d="M20 24.5H228M20 87.5H228M68 24.5V87.5M180 24.5V87.5M68 56H180" stroke="#F4F1E8" stroke-opacity=".35" fill="none"/>
-    <path d="M124 8V104" stroke="#F4F1E8" stroke-width="2"/>
-    <path d="${d}" stroke="#DFF25E" stroke-width="2" stroke-dasharray="5 4" fill="none"/>
-    ${start ? `<circle cx="${start[1]}" cy="${start[2]}" r="5" fill="#F4F1E8"/>` : ''}
-    ${end ? `<circle cx="${end[1]}" cy="${end[2]}" r="4" fill="#DFF25E"/>` : ''}
-  </svg>`;
+// A plan's face: its first main drill with a diagram, else any drill with one.
+function heroBlock(plan) {
+  const blocks = Array.isArray(plan?.timeline) ? plan.timeline : [];
+  const order = blocks.map((b, i) => i).sort((a, b) => (a === 0) - (b === 0));
+  for (const i of order) if (blockDiagram(blocks[i])) return blocks[i];
+  return blocks[0] || null;
+}
+function openTemplate(t) {
+  state.plannedId = null;
+  state.plan = t.plan;
+  state.sessionInputs = { ...t.inputs };
+  state.currentBlock = -1;
+  showPlan(true);
 }
 function renderQuickPicks() {
   const row = $('quickPicks');
   row.innerHTML = TEMPLATES.map((t, i) => {
     const p = personaById(t.inputs.personaId);
-    return `<button class="qp-card" data-i="${i}">
-      ${quickPickArt(p.id)}
-      <span class="qp-body">
-        <span class="qp-title">${esc(t.plan.title)}</span>
-        <span class="qp-meta">${esc(p.goal)} · ${t.inputs.duration} min · ${t.inputs.players} players</span>
+    return `<button class="qp-item" data-i="${i}">
+      ${rowThumb(heroBlock(t.plan))}
+      <span class="qi-main">
+        <span class="qi-title">${esc(t.plan.title)}</span>
+        <span class="qi-meta">${esc(p.goal)} · ${t.inputs.duration} min · ${t.inputs.players} players</span>
       </span>
+      ${ICONS.chevronRight}
     </button>`;
   }).join('');
-  row.querySelectorAll('.qp-card').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const t = TEMPLATES[Number(btn.dataset.i)];
-      if (!t) return;
-      state.plannedId = null;
-      state.plan = t.plan;
-      state.sessionInputs = { ...t.inputs };
-      state.currentBlock = -1;
-      showPlan(true);
-    });
+  row.querySelectorAll('.qp-item').forEach((btn) => {
+    btn.addEventListener('click', () => { const t = TEMPLATES[Number(btn.dataset.i)]; if (t) openTemplate(t); });
   });
+}
+
+// ── Home dashboard ───────────────────────────────────────
+// The hero is the next planned session; with none planned, a quick pick
+// that changes each day.
+let heroPick = null;
+function weekStreak() {
+  const weeks = new Set(readPlayed().map((p) => dayKey(mondayOf(new Date(p.at)))));
+  let w = mondayOf(new Date());
+  if (!weeks.has(dayKey(w))) w = addDays(w, -7); // this week isn't over yet
+  let n = 0;
+  while (weeks.has(dayKey(w))) { n++; w = addDays(w, -7); }
+  return n;
+}
+function renderHero() {
+  const next = readPlanned()[0];
+  const now = new Date();
+  if (next) {
+    heroPick = { plan: next.plan, inputs: next.inputs, plannedId: next.id, badge: `Up next · ${dayLabel(next.day)}` };
+  } else {
+    const t = TEMPLATES[Math.floor(now / 864e5) % TEMPLATES.length];
+    heroPick = { plan: t.plan, inputs: t.inputs, plannedId: null, badge: 'Quick pick for today' };
+  }
+  const { plan, inputs } = heroPick;
+  const n = Array.isArray(plan.timeline) ? plan.timeline.length : 0;
+  const d = blockDiagram(heroBlock(plan));
+  const art = drawDiagram(d ? d.spec : { court: 'full' });
+  const meta = [personaById(inputs.personaId).goal, `${inputs.duration} min`, `${inputs.players} player${inputs.players === 1 ? '' : 's'}`, `${n} drill${n === 1 ? '' : 's'}`].join(' · ');
+  $('heroCard').innerHTML = `
+    <div class="hero-art">${art ? art.outerHTML : ''}<span class="hero-badge">${esc(heroPick.badge)}</span></div>
+    <div class="hero-body">
+      <h2 class="hero-title">${esc(plan.title)}</h2>
+      <div class="hero-meta">${esc(meta)}</div>
+      <div class="hero-actions">
+        <button class="btn-primary" id="heroStartBtn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.9l12-7.5a1 1 0 0 0 0-1.8l-12-7.5A1 1 0 0 0 7 4.5z"/></svg>Start now</button>
+        <button class="btn-secondary" id="heroViewBtn">View plan</button>
+      </div>
+    </div>`;
+  $('heroStartBtn').addEventListener('click', () => openHero(true));
+  $('heroViewBtn').addEventListener('click', () => openHero(false));
+}
+function openHero(start) {
+  if (!heroPick) return;
+  state.plan = heroPick.plan;
+  state.sessionInputs = { ...heroPick.inputs };
+  state.currentBlock = -1;
+  state.plannedId = heroPick.plannedId;
+  showPlan(true);
+  if (start) startLive();
+}
+function renderHome() {
+  const now = new Date(), h = now.getHours();
+  $('homeDate').textContent = now.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
+  $('homeGreeting').textContent = h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening';
+  renderHero();
+  renderWeek('weekDays', 'weekSummary', 'weekPlans', heroPick && heroPick.plannedId);
+  const monday = mondayOf(now).getTime();
+  const mins = readPlayed().filter((p) => p.at >= monday).reduce((a, p) => a + (Number(p.min) || 0), 0);
+  const planned = readPlanned().length, streak = weekStreak();
+  const tile = (v, unit, label) => `<div class="tile"><b class="num">${v}${unit ? `<small> ${unit}</small>` : ''}</b><span>${label}</span></div>`;
+  $('weekTiles').innerHTML = tile(mins, 'min', 'Played') + tile(planned, '', 'Planned') + tile(streak, streak === 1 ? 'wk' : 'wks', 'Streak');
+}
+function renderWorkOn() {
+  const row = $('workOnChips');
+  row.innerHTML = FOCUS_SUGGESTIONS.map((f) => `<button data-f="${esc(f)}">${esc(f)}</button>`).join('');
+  row.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => {
+    state.focus = b.dataset.f;
+    renderFocus();
+    showScreen('ask');
+  }));
 }
 
 function renderSteppers() {
@@ -3442,6 +3632,11 @@ function renderPlan() {
 
   $('planLabel').textContent = [persona.goal, inp.focus, plan.mode === 'compose' ? 'From the library' : ''].filter(Boolean).join(' · ');
   $('planTitle').textContent = plan.title;
+  const hd = blockDiagram(heroBlock(plan));
+  const hArt = hd && drawDiagram(hd.spec);
+  $('planHero').innerHTML = hArt ? hArt.outerHTML : '';
+  $('planHero').hidden = !hArt;
+  $('planScreen').classList.toggle('has-hero', !!hArt);
   const stat = (v, l) => `<div class="stat"><span class="n num">${esc(v)}</span><span class="l">${l}</span></div>`;
   $('planStats').innerHTML = stat(total, 'Minutes') + stat(n, n === 1 ? 'Drill' : 'Drills') + stat(inp.players, inp.players === 1 ? 'Player' : 'Players');
   $('planMeta').textContent = [inp.level, `${inp.courts} court${inp.courts === 1 ? '' : 's'}`, kit.join(', ')].join(' · ');
@@ -4066,7 +4261,7 @@ function backToAsk() {
     });
     renderPersonas(); renderSteppers(); renderDuration(); renderLevels(); renderFocus(); renderKit();
   }
-  showScreen('ask');
+  showScreen(returnTab);
 }
 
 // ── Session finished ──────────────────────────────────────
@@ -4140,7 +4335,7 @@ async function submitFeedback() {
     toast('Thanks, feedback saved');
   }
   finishInfo = null;
-  showScreen('ask');
+  showScreen('home');
 }
 
 // ── Share ─────────────────────────────────────────────────
@@ -4274,8 +4469,10 @@ renderDuration();
 renderLevels();
 renderFocus();
 renderKit();
-renderWeek('weekDays', 'weekSummary', 'weekPlans');
+renderWorkOn();
+renderHome();
 
+document.querySelectorAll('[data-tab-link]').forEach((b) => b.addEventListener('click', () => showScreen(b.dataset.tabLink)));
 document.querySelectorAll('#tabBar .tab').forEach((t) => t.addEventListener('click', () => {
   if (t.dataset.tab === 'history' && currentUser) refreshHistory();
   showScreen(t.dataset.tab);
@@ -4400,6 +4597,16 @@ $('whatsNewBtn').addEventListener('click', () => {
   $('whatsNewBtn').setAttribute('aria-expanded', String(!list.hidden));
 });
 
+// A first visit (nothing stored yet) opens on the welcome screen.
+let firstVisit = false;
+try { firstVisit = !localStorage.getItem('pp_seen_version') && !localStorage.getItem('pp_welcomed'); } catch { /* storage blocked */ }
+function closeWelcome() {
+  $('welcome').hidden = true;
+  try { localStorage.setItem('pp_welcomed', '1'); } catch { /* non-fatal */ }
+}
+$('welcomeStartBtn').addEventListener('click', () => { closeWelcome(); showScreen('ask'); });
+$('welcomeSignInBtn').addEventListener('click', () => { closeWelcome(); openAuthModal(); });
+
 // One toast per deploy, after the page has settled.
 (() => {
   try {
@@ -4479,7 +4686,11 @@ sb.auth.getSession().then(({ data }) => handleAuthChange(data.session));
 
 // A shared link takes priority; otherwise pick up any live session that
 // survived a reload.
-tryLoadShared().then((loaded) => { if (!loaded) tryResumeLive(); });
+tryLoadShared().then((loaded) => {
+  if (loaded) return;
+  if (firstVisit) { $('welcome').hidden = false; return; }
+  tryResumeLive();
+});
 
 // Expired/invalid email links land back here with the error in the URL hash —
 // surface it instead of silently doing nothing.

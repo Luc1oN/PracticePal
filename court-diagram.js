@@ -17,8 +17,13 @@
  *     court: 'full' | 'half',
  *     players:   [{ id: 'P1', x: 0.22, y: 0.92, label: 'Feeder' }],
  *     equipment: [{ type: 'cone', x: 0.15, y: 0.72 }],
- *     paths:     [{ from: 'P1', to: 'P2' | [x, y], style: 'ball' | 'movement' | 'feed', step: 1 }]
+ *     paths:     [{ from: 'P1', to: 'P2' | [x, y], style: 'ball' | 'movement' | 'feed', step: 1, dim: false }],
+ *     zones:     [{ x: 0.6, y: 0.05, w: 0.3, h: 0.18, label: 'Target' }]
  *   }
+ *
+ * A player or path with `dim: true` (or a player with `team: 'b'`) is drawn
+ * faded: opponents, people waiting, or a second pair doing the same thing.
+ * Zones are target areas in court space (top-left corner plus size).
  *
  * Coordinates are normalised to the doubles court: (0,0) top-left corner,
  * (1,1) bottom-right, net at y = 0.5. Values outside 0-1 are legal (a player
@@ -34,8 +39,10 @@
  *
  * Options: `width` (px; height follows the aspect), `printMode` (black on
  * white, no fills, no motion), `animate` (default true; false gives the
- * static arrows only). Viewers who prefer reduced motion get the static
- * diagram automatically.
+ * static arrows only), `orientation` ('portrait' default, or 'landscape':
+ * the near baseline on the left, the net upright in the middle) and
+ * `compact` (a thumbnail: no text, no motion). Viewers who prefer reduced
+ * motion get the static diagram automatically.
  *
  * Skipped or suspicious input is never fatal. Anything the renderer had to
  * drop or guess is listed in the returned element's `data-warnings`
@@ -57,13 +64,23 @@
   const COURT_W = 320;
   const COURT_H = 680;
   const CANVAS_W = 400;
-  const PLAYER_R = 14;
-  const BALL_R = 5;
-  const LINE_W = 2;
-  const NET_OVERHANG = 24;   // net posts sit outside the doubles sidelines
-  const CURVE_STEP = 16;     // px between paths that share the same two endpoints
-  const LABEL_FONT = 11;
-  const LABEL_H = 12;
+  const NET_OVERHANG = 24;   // the net runs a little past the doubles sidelines
+
+  // Marker, line and text sizes in canvas units. A landscape court shows at
+  // about half the scale of a portrait one on a phone, so its markers and
+  // text are larger to stay readable; a compact thumbnail keeps only dots
+  // and lines heavy enough to survive being drawn 60px wide.
+  // CURVE_STEP is the spacing between paths that share the same two ends.
+  const SIZES = {
+    portrait: { PLAYER_R: 14, BALL_R: 5, LINE_W: 2, PATH_W: 2, NET_W: 3, CURVE_STEP: 16, LABEL_FONT: 11, LABEL_H: 12, ID_FONT: 11, EQ_SCALE: 1 },
+    landscape: { PLAYER_R: 23, BALL_R: 9, LINE_W: 2.2, PATH_W: 4.4, NET_W: 5.5, CURVE_STEP: 30, LABEL_FONT: 23, LABEL_H: 26, ID_FONT: 23, EQ_SCALE: 1.8 },
+    compact: { PLAYER_R: 40, BALL_R: 0, LINE_W: 7, PATH_W: 11, NET_W: 12, CURVE_STEP: 40, LABEL_FONT: 0, LABEL_H: 0, ID_FONT: 0, EQ_SCALE: 2.6 },
+  };
+  let PLAYER_R, BALL_R, LINE_W, PATH_W, NET_W, CURVE_STEP, LABEL_FONT, LABEL_H, ID_FONT, EQ_SCALE;
+  function useSizes(s) {
+    ({ PLAYER_R, BALL_R, LINE_W, PATH_W, NET_W, CURVE_STEP, LABEL_FONT, LABEL_H, ID_FONT, EQ_SCALE } = s);
+  }
+  useSizes(SIZES.portrait);
 
   // Regulation geometry in normalised court space (doubles court = 1 x 1).
   const SINGLES = [0.125, 0.875];
@@ -80,6 +97,11 @@
   const LEAD_IN = 0.5;
   const STEP_GAP = 0.3;
   const LOOP_PAUSE = 1.0;
+
+  // Dash patterns as multiples of the path width: shots are long dashes,
+  // runs are short ones, feeds are dots.
+  const BALL_DASH = [2.5, 2];
+  const MOVE_DASH = [1.2, 1.6];
 
   const SVG_NS = 'http://www.w3.org/2000/svg';
   const XLINK_NS = 'http://www.w3.org/1999/xlink';
@@ -101,7 +123,10 @@
 
   function render(d, opts) {
     const printMode = !!opts.printMode;
-    const animate = printMode ? false : (opts.animate === undefined ? true : !!opts.animate);
+    const landscape = opts.orientation === 'landscape';
+    const compact = !!opts.compact && !printMode;
+    useSizes(compact ? SIZES.compact : landscape ? SIZES.landscape : SIZES.portrait);
+    const animate = printMode || compact ? false : (opts.animate === undefined ? true : !!opts.animate);
     const half = isHalf(d.court);
     const warnings = [];
     const warn = (msg) => warnings.push(msg);
@@ -109,23 +134,34 @@
     const players = readPlayers(d.players, warn);
     const equipment = readEquipment(d.equipment, warn);
     const paths = readPaths(d.paths, players, warn);
+    const zones = readZones(d.zones, warn);
 
-    const proj = makeProjector(half);
+    const proj = makeProjector(half, landscape);
     const colours = palette(printMode);
     const id = 'cd-' + (++instanceCount);
 
     // Canvas-space positions.
-    players.forEach((p) => { p.cx = proj.x(p.x); p.cy = proj.y(p.y); });
-    equipment.forEach((e) => { e.cx = proj.x(e.x); e.cy = proj.y(e.y); });
-    const lines = courtLines(half).map((s) => ({
-      x1: Math.round(proj.x(s.x1)), y1: Math.round(proj.y(s.y1)),
-      x2: Math.round(proj.x(s.x2)), y2: Math.round(proj.y(s.y2)),
-    }));
-    const netY = Math.round(proj.y(NET_Y));
-    const netLine = { x1: MARGIN - NET_OVERHANG, y1: netY, x2: MARGIN + COURT_W + NET_OVERHANG, y2: netY };
+    players.forEach((p) => { const c = proj.pt(p.x, p.y); p.cx = c.x; p.cy = c.y; });
+    equipment.forEach((e) => {
+      const c = proj.pt(e.x, e.y); e.cx = c.x; e.cy = c.y;
+      // Long thin kit is drawn across the court; turn it with the court.
+      if (landscape && (e.kind === 'throwdown' || e.kind === 'ladder')) e.rotate += 90;
+    });
+    zones.forEach((z) => {
+      const a = proj.pt(z.x, z.y), b = proj.pt(z.x + z.w, z.y + z.h);
+      z.rx = Math.min(a.x, b.x); z.ry = Math.min(a.y, b.y);
+      z.rw = Math.abs(b.x - a.x); z.rh = Math.abs(b.y - a.y);
+    });
+    zones.forEach((z) => placeZoneLabel(z, players, proj));
+    const lines = courtLines(half).map((s) => {
+      const a = proj.pt(s.x1, s.y1), b = proj.pt(s.x2, s.y2);
+      return { x1: Math.round(a.x), y1: Math.round(a.y), x2: Math.round(b.x), y2: Math.round(b.y), outer: s.outer };
+    });
+    const n1 = proj.pt(-NET_OVERHANG / COURT_W, NET_Y), n2 = proj.pt(1 + NET_OVERHANG / COURT_W, NET_Y);
+    const netLine = { x1: Math.round(n1.x), y1: Math.round(n1.y), x2: Math.round(n2.x), y2: Math.round(n2.y) };
 
     const plan = buildPathGeometry(paths, players, proj, warn);
-    const labels = placeLabels(players, equipment, lines.concat([netLine]), plan.segs, proj);
+    const labels = compact ? [] : placeLabels(players, equipment, lines.concat([netLine]), plan.segs, proj);
     const vb = computeViewBox(proj, players, equipment, plan.segs, labels);
     const timeline = animate ? buildTimeline(plan) : null;
 
@@ -136,7 +172,8 @@
       viewBox: vb.x + ' ' + vb.y + ' ' + vb.w + ' ' + vb.h,
       role: 'img',
       'aria-labelledby': id + '-title',
-      class: 'cd ' + (half ? 'cd--half' : 'cd--full') + (printMode ? ' cd--print' : '') + (timeline ? ' cd--animated' : ''),
+      class: 'cd ' + (half ? 'cd--half' : 'cd--full') + (landscape ? ' cd--landscape' : '') + (compact ? ' cd--compact' : '') +
+        (printMode ? ' cd--print' : '') + (timeline ? ' cd--animated' : ''),
     });
     svg.setAttributeNS('http://www.w3.org/2000/xmlns/', 'xmlns:xlink', XLINK_NS);
     if (typeof opts.width === 'number' && opts.width > 0) {
@@ -165,7 +202,8 @@
     }, defs);
     el('path', { class: 'cd-arrow', d: 'M0 0.5 L10 5 L0 9.5 Z' }, marker);
 
-    drawCourt(svg, proj, vb, lines, netY, netLine);
+    drawCourt(svg, proj, vb, lines, netLine);
+    drawZones(svg, zones);
     drawEquipment(svg, equipment);
     drawPaths(svg, plan.segs, id, timeline);
     drawPlayers(svg, players, labels, printMode, timeline);
@@ -231,7 +269,8 @@
       seen.add(id);
       const label = str(p.label);
       const feeder = /feed|coach/i.test(label) || /feed|coach/i.test(str(p.role));
-      out.push({ id, x, y, label, feeder });
+      const dim = p.dim === true || /^b$/i.test(str(p.team));
+      out.push({ id, x, y, label, feeder, dim });
     });
     return out;
   }
@@ -321,20 +360,41 @@
         style = 'ball';
       }
       const step = num(p.step != null ? p.step : (p.seq != null ? p.seq : p.order));
-      out.push({ index: i, from, to, style, step });
+      out.push({ index: i, from, to, style, step, dim: p.dim === true });
+    });
+    return out;
+  }
+
+  function readZones(list, warn) {
+    const out = [];
+    if (list == null) return out;
+    if (!Array.isArray(list)) { warn('zones is not an array; ignored'); return out; }
+    list.forEach((z, i) => {
+      const x = num(z && z.x), y = num(z && z.y), w = num(z && z.w), h = num(z && z.h);
+      if (x === null || y === null || !(w > 0) || !(h > 0)) { warn('zone #' + (i + 1) + ' skipped: needs x, y, w and h'); return; }
+      out.push({ x, y, w, h, label: str(z.label) });
     });
     return out;
   }
 
   // ── Geometry ─────────────────────────────────────────────────────────────
-  function makeProjector(half) {
+  function makeProjector(half, landscape) {
     const yMin = half ? NET_Y : 0;
+    const len = half ? COURT_H / 2 : COURT_H;
+    if (landscape) {
+      // Near baseline (y = 1) on the left, the far side to the right, and the
+      // x = 0 sideline along the top: a quarter turn, never a mirror, so a
+      // player's forehand side stays their forehand side.
+      return {
+        half, landscape: true, vbW: MARGIN * 2 + len, vbH: CANVAS_W,
+        surface: { x: MARGIN, y: MARGIN, w: len, h: COURT_W },
+        pt: (x, y) => ({ x: MARGIN + (1 - y) * COURT_H, y: MARGIN + x * COURT_W }),
+      };
+    }
     return {
-      half,
-      vbW: CANVAS_W,
-      vbH: MARGIN * 2 + (half ? COURT_H / 2 : COURT_H),
-      x: (cx) => MARGIN + cx * COURT_W,
-      y: (cy) => MARGIN + (cy - yMin) * COURT_H,
+      half, landscape: false, vbW: CANVAS_W, vbH: MARGIN * 2 + len,
+      surface: { x: MARGIN, y: MARGIN, w: COURT_W, h: len },
+      pt: (x, y) => ({ x: MARGIN + x * COURT_W, y: MARGIN + (y - yMin) * COURT_H }),
     };
   }
 
@@ -343,17 +403,17 @@
     const yMin = half ? NET_Y : 0;
     const yMax = 1;
     const segs = [];
-    function add(x1, y1, x2, y2) {
+    function add(x1, y1, x2, y2, outer) {
       if (y1 === y2) { if (y1 < yMin || y1 > yMax) return; }
       else {
         y1 = Math.max(yMin, Math.min(yMax, y1));
         y2 = Math.max(yMin, Math.min(yMax, y2));
         if (y1 === y2) return;
       }
-      segs.push({ x1, y1, x2, y2 });
+      segs.push({ x1, y1, x2, y2, outer: !!outer });
     }
-    add(0, 0, 1, 0); add(0, 1, 1, 1);                              // baselines
-    add(0, 0, 0, 1); add(1, 0, 1, 1);                              // doubles sidelines
+    add(0, 0, 1, 0, true); add(0, 1, 1, 1, true);                  // baselines
+    add(0, 0, 0, 1, true); add(1, 0, 1, 1, true);                  // doubles sidelines
     add(SINGLES[0], 0, SINGLES[0], 1); add(SINGLES[1], 0, SINGLES[1], 1); // singles sidelines
     add(SINGLES[0], SERVICE[0], SINGLES[1], SERVICE[0]);          // service lines
     add(SINGLES[0], SERVICE[1], SINGLES[1], SERVICE[1]);
@@ -412,8 +472,8 @@
       const p = paths[i];
       const isMove = p.style === 'movement';
       const fromPl = p.from.player, toPl = p.to.player;
-      const A = fromPl ? pos.get(fromPl) : { x: proj.x(p.from.x), y: proj.y(p.from.y) };
-      const B = toPl ? (isMove ? { x: toPl.cx, y: toPl.cy } : pos.get(toPl)) : { x: proj.x(p.to.x), y: proj.y(p.to.y) };
+      const A = fromPl ? pos.get(fromPl) : proj.pt(p.from.x, p.from.y);
+      const B = toPl ? (isMove ? { x: toPl.cx, y: toPl.cy } : pos.get(toPl)) : proj.pt(p.to.x, p.to.y);
       const a = { x: A.x, y: A.y, r: fromPl ? PLAYER_R + 1 : 0 };
       const b = { x: B.x, y: B.y, r: toPl ? PLAYER_R + 1 : 0 };
       if (Math.hypot(b.x - a.x, b.y - a.y) < 0.5) {
@@ -431,7 +491,7 @@
         }
         if (mover) pos.set(mover, { x: b.x, y: b.y });
       }
-      items.push({ index: p.index, style: p.style, a, b, mover, group: gi });
+      items.push({ index: p.index, style: p.style, a, b, mover, group: gi, dim: p.dim });
     }));
 
     const pairs = new Map();
@@ -451,7 +511,7 @@
       const geo = pathD(it.a, it.b, bend, it.flipped);
       if (!geo) { warn('path #' + (it.index + 1) + ' skipped: endpoints overlap'); return; }
       segs.push({
-        index: it.index, style: it.style, group: it.group, mover: it.mover,
+        index: it.index, style: it.style, group: it.group, mover: it.mover, dim: it.dim,
         a: it.a, b: it.b, d: geo.d, len: geo.len, ctrl: geo.ctrl, routeLen: geo.routeLen,
       });
     });
@@ -558,8 +618,9 @@
         if (seg.mover) return;
         // Nobody to run this one: let the dashes flow toward the destination.
         const name = id + '-a' + seg.index;
-        const cycles = Math.max(1, Math.round(seg.len / 12));
-        rules.push('@keyframes ' + name + '{0%,' + pct(seg.t0) + '%{stroke-dashoffset:0}' + pct(seg.t1) + '%,100%{stroke-dashoffset:' + (-12 * cycles) + '}}');
+        const period = MOVE_DASH[0] * PATH_W + MOVE_DASH[1] * PATH_W;
+        const cycles = Math.max(1, Math.round(seg.len / period));
+        rules.push('@keyframes ' + name + '{0%,' + pct(seg.t0) + '%{stroke-dashoffset:0}' + pct(seg.t1) + '%,100%{stroke-dashoffset:' + fmt(-period * cycles) + '}}');
         rules.push(s + ' .cd-a' + seg.index + '{animation:' + name + ' ' + T + 's linear infinite}');
         return;
       }
@@ -597,8 +658,8 @@
   }
 
   function candidates(cx, cy, w) {
-    const R = PLAYER_R, gap = 4, h = LABEL_H;
-    const diag = R * 0.72 + 3;
+    const R = PLAYER_R, gap = Math.round(PLAYER_R * 0.3), h = LABEL_H;
+    const diag = R * 0.72 + gap - 1;
     return [
       { name: 'right', pref: 0, anchor: 'start', x: cx + R + gap, y: cy - h / 2, w, h },
       { name: 'left', pref: 0.2, anchor: 'end', x: cx - R - gap - w, y: cy - h / 2, w, h },
@@ -660,7 +721,7 @@
 
   function placeLabels(P, E, lines, segs, proj) {
     const markers = P.map((p) => ({ x: p.cx - PLAYER_R, y: p.cy - PLAYER_R, w: PLAYER_R * 2, h: PLAYER_R * 2 }))
-      .concat(E.map((e) => ({ x: e.cx - 10, y: e.cy - 10, w: 20, h: 20 })));
+      .concat(E.map((e) => ({ x: e.cx - 10 * EQ_SCALE, y: e.cy - 10 * EQ_SCALE, w: 20 * EQ_SCALE, h: 20 * EQ_SCALE })));
     const pieces = pathPieces(segs);
     const placed = [];
     const out = [];
@@ -683,7 +744,7 @@
       });
       placed.push(best);
       const tx = best.anchor === 'start' ? best.x : best.anchor === 'end' ? best.x + best.w : best.x + best.w / 2;
-      out.push({ player: p, text: p.label, anchor: best.anchor, x: tx, y: best.y + LABEL_H - 2.5, rect: best });
+      out.push({ player: p, text: p.label, anchor: best.anchor, x: tx, y: best.y + LABEL_H * 0.8, rect: best });
     });
     return out;
   }
@@ -697,10 +758,10 @@
       minY = Math.min(minY, y - r - pad); maxY = Math.max(maxY, y + r + pad);
     }
     P.forEach((p) => grow(p.cx, p.cy, PLAYER_R + 1));
-    E.forEach((e) => grow(e.cx, e.cy, 12));
+    E.forEach((e) => grow(e.cx, e.cy, 12 * EQ_SCALE));
     segs.forEach((s) => {
       grow(s.a.x, s.a.y, 3);
-      grow(s.b.x, s.b.y, s.style === 'movement' && s.mover ? PLAYER_R + 1 : 8);
+      grow(s.b.x, s.b.y, s.style === 'movement' && s.mover ? PLAYER_R + 1 : PATH_W * 4);
       if (s.ctrl) grow((s.a.x + 2 * s.ctrl.x + s.b.x) / 4, (s.a.y + 2 * s.ctrl.y + s.b.y) / 4, 3);
     });
     labels.forEach((l) => {
@@ -721,22 +782,51 @@
     return node;
   }
 
-  function drawCourt(svg, proj, vb, lines, netY, netLine) {
+  function drawCourt(svg, proj, vb, lines, netLine) {
     const g = el('g', { class: 'cd-court' }, svg);
     el('rect', { class: 'cd-runoff', x: vb.x, y: vb.y, width: vb.w, height: vb.h }, g);
-    el('rect', {
-      class: 'cd-surface', x: MARGIN, y: MARGIN, width: COURT_W, height: proj.half ? COURT_H / 2 : COURT_H,
-    }, g);
+    const s = proj.surface;
+    el('rect', { class: 'cd-surface', x: s.x, y: s.y, width: s.w, height: s.h }, g);
     const lg = el('g', { class: 'cd-lines' }, g);
-    lines.forEach((l) => el('line', { x1: l.x1, y1: l.y1, x2: l.x2, y2: l.y2 }, lg));
+    lines.forEach((l) => el('line', { class: l.outer ? 'cd-outer' : null, x1: l.x1, y1: l.y1, x2: l.x2, y2: l.y2 }, lg));
+    // The net: one heavy chalk line that runs just past the sidelines.
+    el('line', { class: 'cd-net', x1: netLine.x1, y1: netLine.y1, x2: netLine.x2, y2: netLine.y2 }, g);
+  }
 
-    // Net: a textured band between two thin edge lines, plus posts.
-    const ng = el('g', { class: 'cd-net' }, g);
-    el('line', { class: 'cd-net-mesh', x1: netLine.x1, y1: netY, x2: netLine.x2, y2: netY }, ng);
-    el('line', { class: 'cd-net-edge', x1: netLine.x1, y1: netY - 3.5, x2: netLine.x2, y2: netY - 3.5 }, ng);
-    el('line', { class: 'cd-net-edge', x1: netLine.x1, y1: netY + 3.5, x2: netLine.x2, y2: netY + 3.5 }, ng);
-    el('circle', { class: 'cd-net-post', cx: netLine.x1, cy: netY, r: 3.5 }, ng);
-    el('circle', { class: 'cd-net-post', cx: netLine.x2, cy: netY, r: 3.5 }, ng);
+  // The zone's label goes in whichever spot covers the fewest players:
+  // inside along the top or bottom edge, else just outside it.
+  function placeZoneLabel(z, P, proj) {
+    if (!z.label || !LABEL_FONT) return;
+    const fs = LABEL_FONT * 0.9, h = fs * 1.1, w = Math.ceil(z.label.length * fs * 0.6) + 4, pad = LINE_W * 3;
+    const spots = [
+      { x: z.rx + pad, y: z.ry + pad, a: 'start' },
+      { x: z.rx + z.rw - pad - w, y: z.ry + pad, a: 'start' },
+      { x: z.rx + pad, y: z.ry + z.rh - pad - h, a: 'start' },
+      { x: z.rx + z.rw - pad - w, y: z.ry + z.rh - pad - h, a: 'start' },
+      { x: z.rx + z.rw / 2 - w / 2, y: z.ry - h - pad, a: 'start', out: true },
+      { x: z.rx + z.rw / 2 - w / 2, y: z.ry + z.rh + pad, a: 'start', out: true },
+    ];
+    let best = spots[0], bestScore = Infinity;
+    spots.forEach((s, i) => {
+      const r = { x: s.x, y: s.y, w, h };
+      let score = i * 0.01 + (s.out ? 0.5 : 0) + (w > z.rw - pad * 2 && !s.out ? 2 : 0);
+      P.forEach((p) => { score += overlapArea(r, { x: p.cx - PLAYER_R, y: p.cy - PLAYER_R, w: PLAYER_R * 2, h: PLAYER_R * 2 }) / (w * h) * 10; });
+      if (s.x < 0 || s.y < 0 || s.x + w > proj.vbW || s.y + h > proj.vbH) score += 3;
+      if (score < bestScore) { bestScore = score; best = s; }
+    });
+    z.lx = best.x; z.ly = best.y + h * 0.78; z.lfs = fs;
+  }
+
+  function drawZones(svg, Z) {
+    if (!Z.length) return;
+    const g = el('g', { class: 'cd-zones' }, svg);
+    Z.forEach((z) => {
+      el('rect', { class: 'cd-zone', x: fmt(z.rx), y: fmt(z.ry), width: fmt(z.rw), height: fmt(z.rh), rx: fmt(LINE_W * 2) }, g);
+      if (z.label && z.lx != null) {
+        const t = el('text', { class: 'cd-zone-label', x: fmt(z.lx), y: fmt(z.ly), 'font-size': fmt(z.lfs) }, g);
+        t.textContent = z.label;
+      }
+    });
   }
 
   function drawEquipment(svg, E) {
@@ -745,6 +835,7 @@
     E.forEach((e) => {
       let transform = 'translate(' + fmt(e.cx) + ' ' + fmt(e.cy) + ')';
       if (e.rotate) transform += ' rotate(' + fmt(e.rotate) + ')';
+      if (EQ_SCALE !== 1) transform += ' scale(' + EQ_SCALE + ')';
       const t = el('g', { class: 'cd-eq cd-eq--' + e.kind, transform, 'data-type': e.type || null }, g);
       switch (e.kind) {
         case 'cone':
@@ -771,7 +862,7 @@
         default:
           el('rect', { x: -6, y: -6, width: 12, height: 12 }, t);
       }
-      if (e.label) {
+      if (e.label && LABEL_FONT) {
         const txt = el('text', { class: 'cd-label cd-label--eq', 'text-anchor': 'middle', y: 22 }, t);
         txt.textContent = e.label;
       }
@@ -782,7 +873,7 @@
     if (!segs.length) return;
     const g = el('g', { class: 'cd-paths' }, svg);
     segs.forEach((s) => {
-      let cls = 'cd-path cd-path--' + s.style;
+      let cls = 'cd-path cd-path--' + s.style + (s.dim ? ' cd-path--dim' : '');
       if (timeline && s.style === 'movement' && !s.mover) cls += ' cd-anim cd-a' + s.index;
       el('path', { class: cls, d: s.d, 'marker-end': 'url(#' + id + '-arrow)', 'data-step': s.group + 1 }, g);
     });
@@ -798,7 +889,8 @@
     P.forEach((p) => {
       const mv = moverOf.get(p);
       const attrs = {
-        class: 'cd-player' + (p.feeder ? ' cd-player--feeder' : '') + (mv ? ' cd-player--moving cd-anim cd-m' + mv.j : ''),
+        class: 'cd-player' + (p.feeder ? ' cd-player--feeder' : '') + (p.dim ? ' cd-player--dim' : '') +
+          (mv ? ' cd-player--moving cd-anim cd-m' + mv.j : ''),
         'data-id': p.id,
       };
       // A moving player is positioned by its route (offset-path) instead of a
@@ -806,12 +898,21 @@
       if (mv) attrs.style = "offset-path:path('" + mv.m.d + "')";
       else attrs.transform = 'translate(' + fmt(p.cx) + ' ' + fmt(p.cy) + ')';
       const t = el('g', attrs, g);
-      el('circle', { r: PLAYER_R }, t);
+      // Feeders are rounded squares, everyone else a disc.
+      if (p.feeder) {
+        el('rect', { x: -PLAYER_R, y: -PLAYER_R, width: PLAYER_R * 2, height: PLAYER_R * 2, rx: fmt(PLAYER_R * 0.35) }, t);
+      } else {
+        el('circle', { r: PLAYER_R }, t);
+      }
       // In print there is no fill to tell the feeder apart, so add a second ring.
       if (p.feeder && printMode) el('circle', { class: 'cd-player-ring', r: PLAYER_R + 3.5 }, t);
-      const txt = el('text', { class: 'cd-id', 'text-anchor': 'middle', dy: '0.36em' }, t);
-      if (p.id.length > 3) txt.setAttribute('font-size', p.id.length > 4 ? '7.5' : '9');
-      txt.textContent = p.id;
+      if (ID_FONT) {
+        // "P1" reads as "1": the disc already says it is a player.
+        const shown = /^P\d{1,2}$/i.test(p.id) ? p.id.slice(1) : p.id;
+        const txt = el('text', { class: 'cd-id', 'text-anchor': 'middle', dy: '0.36em' }, t);
+        if (shown.length > 2) txt.setAttribute('font-size', fmt(ID_FONT * (shown.length > 3 ? 0.62 : 0.78)));
+        txt.textContent = shown;
+      }
       // The label lives inside the group so it rides along with a moving player.
       const l = labelOf.get(p);
       if (l) {
@@ -827,7 +928,7 @@
     const g = el('g', { class: 'cd-balls' }, svg);
     flying.forEach((s) => {
       el('circle', {
-        class: 'cd-ball cd-anim cd-b' + s.index,
+        class: 'cd-ball cd-anim cd-b' + s.index + (s.dim ? ' cd-ball--dim' : ''),
         r: BALL_R,
         style: "offset-path:path('" + s.d + "')",
       }, g);
@@ -872,6 +973,7 @@
         ball: '#000000', ballStroke: '#000000', movement: '#000000', feed: '#000000',
         cone: '#ffffff', coneStroke: '#000000', target: '#000000',
         throwdown: '#000000', basket: '#ffffff', basketStroke: '#000000', unknown: '#000000',
+        zone: '#000000',
       };
     }
     return {
@@ -898,37 +1000,46 @@
       basket: 'var(--cd-basket, #9fb3bf)',
       basketStroke: 'var(--cd-basket-stroke, #1d1a12)',
       unknown: 'var(--cd-unknown, #f7f3e8)',
+      zone: 'var(--cd-zone, #dff25e)',
     };
   }
 
   function styleText(id, c, printMode) {
     const s = '#' + id;
-    const font = 'Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
+    const font = 'Archivo, Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
+    const dash = (d) => fmt(d[0] * PATH_W) + ' ' + fmt(d[1] * PATH_W);
     return [
       s + '{font-family:' + font + ';display:block;max-width:100%;height:auto}',
       s + ' .cd-runoff{fill:' + c.runoff + '}',
       s + ' .cd-surface{fill:' + c.surface + (printMode ? ';stroke:none' : '') + '}',
-      s + ' .cd-lines line{stroke:' + c.line + ';stroke-width:' + LINE_W + ';fill:none;shape-rendering:crispEdges}',
-      s + ' .cd-net line{fill:none;stroke:' + c.net + '}',
-      s + ' .cd-net-mesh{stroke-width:7;stroke-dasharray:2 2;opacity:' + (printMode ? '.6' : '.75') + '}',
-      s + ' .cd-net-edge{stroke-width:1.5}',
-      s + ' .cd-net-post{fill:' + c.net + '}',
-      s + ' .cd-path{fill:none;stroke-width:' + LINE_W + ';stroke-linecap:round;stroke-linejoin:round}',
-      s + ' .cd-path--ball{stroke:' + c.ball + '}',
-      s + ' .cd-path--movement{stroke:' + c.movement + ';stroke-dasharray:7 5}',
-      s + ' .cd-path--feed{stroke:' + c.feed + ';stroke-dasharray:0.5 5}',
+      // Outer lines brighter than the inner ones, so the court reads first
+      // as a shape and the service boxes sit quietly inside it.
+      s + ' .cd-lines line{stroke:' + c.line + ';stroke-width:' + LINE_W + ';stroke-opacity:' + (printMode ? 1 : 0.4) + ';fill:none;shape-rendering:crispEdges}',
+      s + ' .cd-lines .cd-outer{stroke-opacity:' + (printMode ? 1 : 0.75) + '}',
+      s + ' .cd-net{stroke:' + c.net + ';stroke-width:' + NET_W + ';stroke-linecap:round}',
+      s + ' .cd-zone{fill:' + c.zone + ';fill-opacity:' + (printMode ? 0 : 0.18) + ';stroke:' + c.zone + ';stroke-width:' + LINE_W + ';stroke-dasharray:' + fmt(LINE_W * 3) + ' ' + fmt(LINE_W * 2) + '}',
+      s + ' .cd-zone-label{font-weight:600;fill:' + c.zone + ';pointer-events:none}',
+      s + ' .cd-path{fill:none;stroke-width:' + PATH_W + ';stroke-linecap:round;stroke-linejoin:round}',
+      s + ' .cd-path--ball{stroke:' + c.ball + ';stroke-dasharray:' + dash(BALL_DASH) + '}',
+      s + ' .cd-path--movement{stroke:' + c.movement + ';stroke-opacity:' + (printMode ? 1 : 0.8) + ';stroke-dasharray:' + dash(MOVE_DASH) + '}',
+      s + ' .cd-path--feed{stroke:' + c.feed + ';stroke-dasharray:0.1 ' + fmt(PATH_W * 2.2) + '}',
+      // A second pair doing the same thing, or a rally between people who are
+      // not the point of the drill: there, but quiet.
+      s + ' .cd-path--dim{stroke:' + c.movement + ';opacity:' + (printMode ? 0.5 : 0.35) + '}',
       // Arrowheads borrow the colour of whichever line they sit on. The first
       // declaration is the fallback for engines without context-stroke.
       s + ' .cd-arrow{stroke:none;fill:' + c.ball + ';fill:context-stroke}',
-      s + ' .cd-player circle{fill:' + c.player + ';stroke:' + c.playerStroke + ';stroke-width:2}',
-      s + ' .cd-player--feeder circle{fill:' + c.feeder + ';stroke:' + c.feederStroke + '}',
+      s + ' .cd-player circle,' + s + ' .cd-player rect{fill:' + c.player + ';stroke:' + c.playerStroke + ';stroke-width:' + fmt(Math.max(1.5, LINE_W * 0.8)) + '}',
+      s + ' .cd-player--feeder rect{fill:' + c.feeder + ';stroke:' + c.feederStroke + '}',
+      s + ' .cd-player--dim{opacity:' + (printMode ? 0.6 : 0.5) + '}',
       s + ' .cd-player--moving{offset-rotate:0deg}',
       s + ' .cd-player-ring{fill:none !important;stroke-dasharray:3 2.5;stroke-width:1.5 !important}',
-      s + ' .cd-id{font-size:11px;font-weight:700;fill:' + c.playerText + ';pointer-events:none}',
+      s + ' .cd-id{font-size:' + ID_FONT + 'px;font-weight:600;fill:' + c.playerText + ';pointer-events:none}',
       s + ' .cd-player--feeder .cd-id{fill:' + c.feederText + '}',
-      s + ' .cd-label{font-size:' + LABEL_FONT + 'px;font-weight:600;fill:' + c.label + ';paint-order:stroke;stroke:' + c.halo + ';stroke-width:3px;stroke-linejoin:round}',
+      s + ' .cd-label{font-size:' + LABEL_FONT + 'px;font-weight:500;fill:' + c.label + ';paint-order:stroke;stroke:' + c.halo + ';stroke-width:' + fmt(Math.max(3, LABEL_FONT * 0.28)) + 'px;stroke-linejoin:round}',
       s + ' .cd-label--eq{font-size:9px}',
-      s + ' .cd-ball{fill:' + c.ball + ';stroke:' + c.ballStroke + ';stroke-width:1;offset-rotate:0deg;opacity:0;pointer-events:none}',
+      s + ' .cd-ball{fill:' + c.ball + ';stroke:' + c.ballStroke + ';stroke-width:' + fmt(Math.max(1, BALL_R * 0.18)) + ';offset-rotate:0deg;opacity:0;pointer-events:none}',
+      s + ' .cd-ball--dim{fill:' + c.movement + '}',
       s + ' .cd-eq--cone path{fill:' + c.cone + ';stroke:' + c.coneStroke + ';stroke-width:1.2;stroke-linejoin:round}',
       s + ' .cd-eq--target circle{fill:none;stroke:' + c.target + ';stroke-width:2.5}',
       s + ' .cd-eq--throwdown rect{fill:' + c.throwdown + '}',

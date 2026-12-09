@@ -136,6 +136,9 @@
   .cta-bar { bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom)); }
   .action-bar { bottom: 0; z-index: 50; padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
   .cta-bar > *, .action-bar > * { max-width: 480px; margin: 0 auto; }
+  .ab-row { display: flex; gap: 12px; }
+  .ab-row > .btn-secondary { flex: 0 0 auto; width: auto; min-width: 44%; }
+  .ab-row > .btn-primary { flex: 1; }
 
   .tabbar {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 45;
@@ -162,6 +165,26 @@
   .wd.done i { background: var(--accent); }
   .wd.today { color: var(--t1); font-weight: 600; }
   .wd.today:not(.done) i { box-shadow: inset 0 0 0 2px var(--accent-ink); }
+  /* a session planned for that day: a ball waiting on the day */
+  .wd.planned:not(.done) i::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent-ink); }
+  button.wd:active i { background: var(--s3); }
+  .week-plans { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); }
+  .week-plans h3 { font-size: 13px; font-weight: 500; color: var(--t2); }
+  .wk-plan { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 8px 0; text-align: left; }
+  .wk-plan + .wk-plan { border-top: 1px solid var(--line); }
+  .wk-plan:active { opacity: .7; }
+  .wp-date {
+    flex: none; width: 44px; height: 44px; border-radius: var(--r-seg); background: var(--s2);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.1;
+  }
+  .wp-date b { font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .wp-date span { font-size: 11px; color: var(--t2); }
+  .wk-plan.is-today .wp-date { background: var(--accent); color: var(--on-accent); }
+  .wk-plan.is-today .wp-date span { color: var(--on-accent); }
+  .wp-main { flex: 1; min-width: 0; }
+  .wp-title { display: block; font-size: 15px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .wp-meta { display: block; font-size: 13px; color: var(--t2); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .wk-plan .chev { flex: none; width: 18px; height: 18px; color: var(--t3); }
 
   /* ── Home: quick picks ─────────────────────────────────── */
   .qp-row {
@@ -398,6 +421,22 @@
     background: var(--s1); border-top: 1px solid var(--line);
   }
   .sheet-actions > * { flex: 1; }
+
+  /* ── Plan for later: a two-week day picker ─────────────── */
+  .cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+  .cal-h { font-size: 12px; color: var(--t3); text-align: center; padding-bottom: 4px; }
+  .cal-row-lab { grid-column: 1 / -1; font-size: 13px; font-weight: 500; color: var(--t2); margin: 8px 0 4px; }
+  .cal-d {
+    position: relative; height: 48px; border-radius: var(--r-seg); display: grid; place-items: center;
+    font-size: 17px; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--t1); background: var(--s2);
+    transition: background-color .15s var(--ease), transform .15s var(--ease);
+  }
+  .cal-d:active { transform: scale(.96); }
+  .cal-d:disabled { background: none; color: var(--t3); opacity: .5; }
+  .cal-d.today { box-shadow: inset 0 0 0 2px var(--accent-ink); }
+  .cal-d.has::after { content: ""; position: absolute; bottom: 6px; width: 5px; height: 5px; border-radius: 50%; background: var(--accent-ink); }
+  .cal-d.sel { background: var(--accent); color: var(--on-accent); box-shadow: none; }
+  .cal-d.sel::after { background: var(--on-accent); }
 
   /* ── Live: mini bar ────────────────────────────────────── */
   .live-bar {
@@ -649,6 +688,7 @@
     <section class="card week-card" aria-label="This week">
       <div class="week-head"><h2>This week</h2><span id="weekSummary"></span></div>
       <div class="week-days" id="weekDays"></div>
+      <div class="week-plans" id="weekPlans" hidden></div>
     </section>
 
     <section class="sec">
@@ -756,7 +796,10 @@
     <div id="timeline"></div>
     <div id="rotationSlot"></div>
     <div class="action-bar" id="actionBar">
-      <button class="btn-primary" id="startLiveBtn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.9l12-7.5a1 1 0 0 0 0-1.8l-12-7.5A1 1 0 0 0 7 4.5z"/></svg>Start session</button>
+      <div class="ab-row">
+      <button class="btn-secondary" id="planLaterBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span id="planLaterLabel">Plan for later</span></button>
+      <button class="btn-primary" id="startLiveBtn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.9l12-7.5a1 1 0 0 0 0-1.8l-12-7.5A1 1 0 0 0 7 4.5z"/></svg>Start now</button>
+      </div>
     </div>
   </main>
 
@@ -864,6 +907,18 @@
     <button class="menu-row" id="remixBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg><span class="grow">Remix this session<small>Easier, harder, more competitive or more fitness</small></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></button>
     <button class="menu-row" id="planThemeBtn" role="switch" aria-checked="false" aria-label="Switch to daylight mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="4.9" y1="4.9" x2="6.3" y2="6.3"/><line x1="17.7" y1="17.7" x2="19.1" y2="19.1"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/><line x1="4.9" y1="19.1" x2="6.3" y2="17.7"/><line x1="17.7" y1="6.3" x2="19.1" y2="4.9"/></svg><span class="grow">Daylight mode<small>Easier to read in bright sun</small></span><span class="switch"></span></button>
     <a class="menu-row" id="tellLinkPlan" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg><span class="grow">Report a problem with this session</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></a>
+  </div>
+</div>
+
+<!-- Plan for later -->
+<div class="sheet-veil" id="planVeil" hidden></div>
+<div class="sheet" id="planSheet" role="dialog" aria-modal="true" aria-labelledby="planSheetTitle" aria-hidden="true">
+  <h3 id="planSheetTitle">Plan for later</h3>
+  <p class="sub" id="planSheetSub">Pick a day and it shows in This week</p>
+  <div class="cal" id="planCal"></div>
+  <div class="sheet-actions">
+    <button class="btn-secondary" id="planRemoveBtn" hidden>Remove</button>
+    <button class="btn-primary" id="planSaveBtn">Plan it</button>
   </div>
 </div>
 
@@ -1211,8 +1266,10 @@ ICONS.muted = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 
 // Bump APP_VERSION with every deploy that changes what people see; the first
 // line of WHATS_NEW is shown once as a toast, the rest in the menu.
-const APP_VERSION = '2026.12.09';
+const APP_VERSION = '2026.12.09.2';
 const WHATS_NEW = [
+  'Plan a session for another day: it shows in This week, ready to open at the court',
+  'Court diagrams redrawn in one style, with the ball moving through each drill',
   'A new look: a tab bar, a clearer session plan, a bigger live timer and a summary when you finish',
   'Share links work again: whoever you send one to opens your exact session',
   'Tell the app what kit you have — sessions now assume racquets and balls only',
@@ -2474,6 +2531,7 @@ const state = {
   players: 4, courts: 1, duration: 75,
   level: 'Intermediate', focus: '', equipment: [],
   plan: null, sessionInputs: null, lastRequest: null, currentBlock: -1,
+  plannedId: null, // set while the plan on screen is one planned for a day ahead
 };
 
 const $ = (id) => document.getElementById(id);
@@ -2601,6 +2659,7 @@ function bindPastCard(i) {
   el.addEventListener('click', () => {
     const e = getHistory()[i];
     if (!e) return;
+    state.plannedId = null;
     state.plan = e.plan;
     state.sessionInputs = e.inputs;
     state.currentBlock = -1;
@@ -2673,7 +2732,7 @@ function showScreen(name) {
     t.classList.toggle('on', on);
     if (on) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current');
   });
-  if (name === 'ask') renderWeek('weekDays', 'weekSummary');
+  if (name === 'ask') renderWeek('weekDays', 'weekSummary', 'weekPlans');
   if (name === 'history') renderShelf();
   if (name === 'profile') renderProfile();
   syncDaylightBody();
@@ -2695,21 +2754,117 @@ function fmtDuration(min) {
   const h = Math.floor(min / 60), m = Math.round(min % 60);
   return h ? `${h} h${m ? ` ${m} min` : ''}` : `${m} min`;
 }
-function renderWeek(daysId, summaryId) {
+// ── Planned sessions: a plan picked for a day ahead, kept on this phone ──
+// Each entry carries the whole plan, so it opens offline at the club.
+// Days are local calendar dates ("2026-12-11"); past days drop out.
+const DAY_NAMES = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+function dayKey(d) {
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+function keyDate(k) { const [y, m, d] = k.split('-').map(Number); return new Date(y, m - 1, d); }
+function mondayOf(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() - ((d.getDay() + 6) % 7)); }
+function addDays(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
+// "Today", "Tomorrow", "Thursday" this week, "Mon 15 Dec" after that.
+function dayLabel(k) {
+  const now = new Date(), d = keyDate(k);
+  if (k === dayKey(now)) return 'Today';
+  if (k === dayKey(addDays(now, 1))) return 'Tomorrow';
+  if (d < addDays(mondayOf(now), 7)) return DAY_NAMES[(d.getDay() + 6) % 7];
+  return d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+}
+// The same, mid-sentence: "Planned for tomorrow".
+function dayPhrase(k) { const l = dayLabel(k); return l === 'Today' || l === 'Tomorrow' ? l.toLowerCase() : l; }
+function readPlanned() {
+  let a;
+  try { a = JSON.parse(localStorage.getItem('pp_planned') || '[]'); } catch { a = []; }
+  const today = dayKey(new Date());
+  return (Array.isArray(a) ? a : [])
+    .filter((p) => p && p.id && typeof p.day === 'string' && p.day >= today && p.plan && Array.isArray(p.plan.timeline) && p.inputs)
+    .sort((x, y) => x.day.localeCompare(y.day) || (x.createdAt || 0) - (y.createdAt || 0));
+}
+function writePlanned(list) {
+  try { localStorage.setItem('pp_planned', JSON.stringify(list.slice(0, 20))); return true; } catch { return false; }
+}
+function plannedEntry(id) { return id ? readPlanned().find((p) => p.id === id) || null : null; }
+// Plans the session on screen for `day`, or moves it there if it is already planned.
+function planSessionFor(day) {
+  const list = readPlanned();
+  let e = state.plannedId && list.find((p) => p.id === state.plannedId);
+  if (!e) {
+    e = { id: crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2)}`, createdAt: Date.now() };
+    list.push(e);
+  }
+  Object.assign(e, { day, plan: state.plan, inputs: state.sessionInputs });
+  if (!writePlanned(list)) return false;
+  state.plannedId = e.id;
+  return true;
+}
+function unplanSession(id) {
+  writePlanned(readPlanned().filter((p) => p.id !== id));
+  if (state.plannedId === id) state.plannedId = null;
+}
+// A planned session keeps the latest version of its plan (swaps, remixes).
+function syncPlanned() {
+  if (!state.plannedId) return;
+  const list = readPlanned();
+  const e = list.find((p) => p.id === state.plannedId);
+  if (!e) { state.plannedId = null; return; }
+  e.plan = state.plan; e.inputs = state.sessionInputs;
+  writePlanned(list);
+}
+function openPlanned(id) {
+  const e = plannedEntry(id);
+  if (!e) { renderWeek('weekDays', 'weekSummary', 'weekPlans'); return; }
+  state.plan = e.plan;
+  state.sessionInputs = e.inputs;
+  state.currentBlock = -1;
+  state.plannedId = e.id;
+  showPlan();
+}
+
+function renderWeek(daysId, summaryId, plansId) {
   const now = new Date();
   const dow = (now.getDay() + 6) % 7; // Monday first
-  const monday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - dow).getTime();
-  const played = readPlayed().filter((p) => p.at >= monday);
+  const monday = mondayOf(now);
+  const played = readPlayed().filter((p) => p.at >= monday.getTime());
   const done = new Set(played.map((p) => (new Date(p.at).getDay() + 6) % 7));
   const mins = played.reduce((a, p) => a + (Number(p.min) || 0), 0);
-  $(summaryId).textContent = played.length
-    ? `${played.length} session${played.length === 1 ? '' : 's'} · ${fmtDuration(mins)}`
-    : 'No sessions yet';
-  const names = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
-  $(daysId).innerHTML = names.map((n, i) => {
-    const cls = `wd${done.has(i) ? ' done' : ''}${i === dow ? ' today' : ''}`;
-    return `<div class="${cls}" aria-label="${n}${done.has(i) ? ', played' : ''}"><i>${done.has(i) ? ICONS.check : ''}</i><span aria-hidden="true">${n[0]}</span></div>`;
+  const planned = readPlanned();
+  const nextMonday = dayKey(addDays(monday, 7));
+  const plannedThisWeek = planned.filter((p) => p.day < nextMonday);
+  const firstOn = new Map(); // weekday → first planned session that day
+  plannedThisWeek.forEach((p) => { const i = (keyDate(p.day).getDay() + 6) % 7; if (!firstOn.has(i)) firstOn.set(i, p); });
+  const parts = [];
+  if (played.length) parts.push(`${played.length} played · ${fmtDuration(mins)}`);
+  if (plannedThisWeek.length) parts.push(`${plannedThisWeek.length} planned`);
+  $(summaryId).textContent = parts.join(' · ') || 'No sessions yet';
+  $(daysId).innerHTML = DAY_NAMES.map((n, i) => {
+    const isDone = done.has(i), plan = !isDone && firstOn.get(i);
+    const cls = `wd${isDone ? ' done' : ''}${plan ? ' planned' : ''}${i === dow ? ' today' : ''}`;
+    const label = `${n}${isDone ? ', played' : plan ? `, planned: ${plan.plan.title}` : ''}`;
+    const inner = `<i>${isDone ? ICONS.check : ''}</i><span aria-hidden="true">${n[0]}</span>`;
+    return plan
+      ? `<button type="button" class="${cls}" data-plan="${esc(plan.id)}" aria-label="${esc(label)}">${inner}</button>`
+      : `<div class="${cls}" aria-label="${esc(label)}">${inner}</div>`;
   }).join('');
+  $(daysId).querySelectorAll('[data-plan]').forEach((b) => b.addEventListener('click', () => openPlanned(b.dataset.plan)));
+  if (!plansId) return;
+  const box = $(plansId);
+  box.hidden = planned.length === 0;
+  if (!planned.length) { box.innerHTML = ''; return; }
+  const today = dayKey(now);
+  box.innerHTML = `<h3>Coming up</h3>` + planned.slice(0, 5).map((p) => {
+    const d = keyDate(p.day), inp = p.inputs, persona = personaById(inp.personaId);
+    // the date badge already names the day; say it only when it is close
+    const soon = ['Today', 'Tomorrow'].includes(dayLabel(p.day)) ? dayLabel(p.day) : '';
+    const meta = [soon, persona.goal, `${inp.duration} min`, `${inp.players} player${inp.players === 1 ? '' : 's'}`].filter(Boolean).join(' · ');
+    return `<button type="button" class="wk-plan${p.day === today ? ' is-today' : ''}" data-plan="${esc(p.id)}">
+      <span class="wp-date" aria-hidden="true"><b>${d.getDate()}</b><span>${DAY_NAMES[(d.getDay() + 6) % 7].slice(0, 3)}</span></span>
+      <span class="wp-main"><span class="wp-title">${esc(p.plan.title)}</span><span class="wp-meta">${esc(meta)}</span></span>
+      ${ICONS.chevronRight}
+    </button>`;
+  }).join('');
+  box.querySelectorAll('[data-plan]').forEach((b) => b.addEventListener('click', () => openPlanned(b.dataset.plan)));
 }
 
 // ── Plan tab: goals, quick picks and the set-up form ─────
@@ -2769,6 +2924,7 @@ function renderQuickPicks() {
     btn.addEventListener('click', () => {
       const t = TEMPLATES[Number(btn.dataset.i)];
       if (!t) return;
+      state.plannedId = null;
       state.plan = t.plan;
       state.sessionInputs = { ...t.inputs };
       state.currentBlock = -1;
@@ -2932,6 +3088,8 @@ async function requestPlan(payload) {
     const data = await res.json().catch(() => ({}));
     if (!res.ok || !data.plan) throw new Error(data.error || 'The coach went quiet. Try again.');
 
+    // A remix keeps its place in the plan; anything else is a new session.
+    if (!payload.variation) state.plannedId = null;
     state.plan = data.plan;
     state.sessionInputs = {
       personaId: payload.persona, players: payload.players, courts: payload.courts,
@@ -3273,6 +3431,8 @@ function drillRowHtml(b, i, n) {
 // Builds the plan screen's DOM from state.plan. Safe to call while live
 // (used after +5 min / rescale) — it never touches the clock.
 function renderPlan() {
+  syncPlanned();
+  paintPlanLater();
   const plan = state.plan, inp = state.sessionInputs;
   const persona = personaById(inp.personaId);
   const blocks = Array.isArray(plan.timeline) ? plan.timeline : [];
@@ -3329,6 +3489,61 @@ function showPlan() {
   if (state.live) endLive(true); // a new plan replaces any running session
   renderPlan();
   showScreen('plan');
+}
+
+// "Plan for later" names the day once the session is planned.
+function paintPlanLater() {
+  const e = plannedEntry(state.plannedId);
+  if (!e) state.plannedId = null;
+  $('planLaterLabel').textContent = e ? dayLabel(e.day) : 'Plan for later';
+  $('planLaterBtn').setAttribute('aria-label', e ? `Planned for ${dayLabel(e.day)}. Change the day` : 'Plan this session for another day');
+}
+
+// Two weeks, Monday first: this week from today, and all of next week.
+let planPick = null;
+function openPlanSheet() {
+  const e = plannedEntry(state.plannedId);
+  const today = new Date();
+  planPick = e ? e.day : dayKey(addDays(today, 1));
+  $('planSheetTitle').textContent = e ? 'Planned session' : 'Plan for later';
+  $('planSheetSub').textContent = e ? 'Move it to another day, or take it off the plan' : 'Pick a day and it shows in This week';
+  $('planRemoveBtn').hidden = !e;
+  paintPlanCal();
+  openPanel('planSheet', 'planVeil');
+}
+function paintPlanCal() {
+  const now = new Date(), today = dayKey(now), monday = mondayOf(now);
+  const taken = new Set(readPlanned().filter((p) => p.id !== state.plannedId).map((p) => p.day));
+  const cell = (k) => {
+    const d = keyDate(k), past = k < today;
+    const cls = `cal-d${k === today ? ' today' : ''}${taken.has(k) ? ' has' : ''}${k === planPick ? ' sel' : ''}`;
+    const label = `${dayLabel(k)}, ${d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long' })}${taken.has(k) ? ', another session planned' : ''}`;
+    return `<button type="button" class="${cls}" data-day="${k}" aria-label="${esc(label)}" aria-pressed="${k === planPick}"${past ? ' disabled' : ''}>${d.getDate()}</button>`;
+  };
+  const week = (start) => Array.from({ length: 7 }, (_, i) => cell(dayKey(addDays(start, i)))).join('');
+  $('planCal').innerHTML = DAY_NAMES.map((n) => `<span class="cal-h" aria-hidden="true">${n[0]}</span>`).join('')
+    + `<span class="cal-row-lab">This week</span>` + week(monday)
+    + `<span class="cal-row-lab">Next week</span>` + week(addDays(monday, 7));
+  $('planCal').querySelectorAll('.cal-d:not(:disabled)').forEach((b) => b.addEventListener('click', () => { planPick = b.dataset.day; paintPlanCal(); }));
+  const same = plannedEntry(state.plannedId)?.day === planPick;
+  $('planSaveBtn').textContent = same ? 'Keep this day' : `Plan for ${dayPhrase(planPick)}`;
+}
+function savePlanPick() {
+  if (!planPick) return;
+  const current = plannedEntry(state.plannedId), wasPlanned = !!current;
+  if (current && current.day === planPick) { closePanel('planSheet', 'planVeil'); return; }
+  if (!planSessionFor(planPick)) { toast('Could not save the plan on this phone'); return; }
+  closePanel('planSheet', 'planVeil');
+  paintPlanLater();
+  toast(`${wasPlanned ? 'Moved to' : 'Planned for'} ${dayPhrase(planPick)}`);
+}
+function removePlanned() {
+  const e = plannedEntry(state.plannedId);
+  if (!e) return;
+  unplanSession(e.id);
+  closePanel('planSheet', 'planVeil');
+  paintPlanLater();
+  toast(`Taken off ${dayPhrase(e.day)}`);
 }
 
 function setCurrentBlock(i) {
@@ -3481,7 +3696,7 @@ function saveLive() {
   if (!state.live) { localStorage.removeItem('pp_live'); return; }
   localStorage.setItem('pp_live', JSON.stringify({
     startedAt: state.live.startedAt, pausedAt: state.live.pausedAt,
-    plan: state.plan, inputs: state.sessionInputs,
+    plan: state.plan, inputs: state.sessionInputs, plannedId: state.plannedId || null,
   }));
 }
 
@@ -3833,6 +4048,7 @@ function tryResumeLive() {
   state.plan = saved.plan;
   state.sessionInputs = saved.inputs;
   state.currentBlock = -1;
+  state.plannedId = plannedEntry(saved.plannedId) ? saved.plannedId : null;
   showPlan(false);
   startLive({ startedAt: saved.startedAt, pausedAt: saved.pausedAt });
   toast('Live session resumed');
@@ -3864,6 +4080,7 @@ function finishSession(completed) {
   const reached = completed ? blocks.length : Math.max(1, blocks.filter((b) => Number(b.start) < elapsed).length);
   const done = completed ? blocks.length : blocks.filter((b) => Number(b.end) <= elapsed + 0.05).length;
   recordPlayed(elapsed);
+  if (state.plannedId) unplanSession(state.plannedId); // played, so it is no longer ahead
   endLive(true);
   state.currentBlock = -1;
   paintCurrentBlock();
@@ -4007,6 +4224,7 @@ async function tryLoadShared() {
   try {
     const { data, error } = await sb.rpc('get_shared_plan', { p_id: sid }).maybeSingle();
     if (error || !data) { toast('That shared session link didn’t work'); return false; }
+    state.plannedId = null;
     state.plan = data.plan;
     state.sessionInputs = data.inputs;
     state.currentBlock = -1;
@@ -4056,7 +4274,7 @@ renderDuration();
 renderLevels();
 renderFocus();
 renderKit();
-renderWeek('weekDays', 'weekSummary');
+renderWeek('weekDays', 'weekSummary', 'weekPlans');
 
 document.querySelectorAll('#tabBar .tab').forEach((t) => t.addEventListener('click', () => {
   if (t.dataset.tab === 'history' && currentUser) refreshHistory();
@@ -4066,6 +4284,10 @@ document.querySelectorAll('[data-signin]').forEach((b) => b.addEventListener('cl
 
 $('generateBtn').addEventListener('click', generate);
 $('startLiveBtn').addEventListener('click', () => startLive());
+$('planLaterBtn').addEventListener('click', openPlanSheet);
+$('planVeil').addEventListener('click', () => closePanel('planSheet', 'planVeil'));
+$('planSaveBtn').addEventListener('click', savePlanPick);
+$('planRemoveBtn').addEventListener('click', removePlanned);
 $('liveMain').addEventListener('click', () => openGlance());
 $('livePauseBtn').addEventListener('click', pauseLive);
 

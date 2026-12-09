@@ -13,7 +13,7 @@
 //
 // Bump CACHE_VERSION whenever the precache list changes so old caches are
 // dropped on the next activate.
-const CACHE_VERSION = 'pp-shell-v2';
+const CACHE_VERSION = 'pp-shell-v3';
 const SHELL_FILES = [
   './',
   './index.html',

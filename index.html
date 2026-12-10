@@ -278,6 +278,7 @@
     height: calc(env(safe-area-inset-top) + 318px); background: var(--court);
   }
   .ph-track {
+    position: relative; z-index: 0;
     display: flex; height: 186px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
     overscroll-behavior-x: contain;
   }
@@ -295,7 +296,12 @@
   .ph-dots i { width: 6px; height: 6px; border-radius: 3px; background: rgba(244,241,232,.35); transition: width .2s var(--ease), background-color .2s var(--ease); }
   .ph-dots i.on { width: 18px; background: #DFF25E; }
   .ph-dots i.live { background: rgba(223,242,94,.6); }
-  #planScreen.has-hero .navbar { position: absolute; top: 4px; left: 0; right: 0; margin: 0 -8px; z-index: 2; }
+  /* the buttons live inside the court header, on their own layer, so the
+     swipeable row (a scrolling layer on iOS) can never paint over them */
+  .plan-hero > .navbar {
+    position: absolute; top: calc(env(safe-area-inset-top) + 6px); left: 12px; right: 12px; margin: 0; z-index: 5;
+    transform: translateZ(0); -webkit-transform: translateZ(0);
+  }
   #planScreen.has-hero .nav-back, #planScreen.has-hero .nav-actions .icon-btn {
     width: 44px; height: 44px; padding: 0; justify-content: center; border-radius: 50%;
     background: rgba(8,31,23,.72); color: #F4F1E8;
@@ -1526,8 +1532,9 @@ ICONS.muted = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 
 // Bump APP_VERSION with every deploy that changes what people see; the first
 // line of WHATS_NEW is shown once as a toast, the rest in the menu.
-const APP_VERSION = '2026.12.09.5';
+const APP_VERSION = '2026.12.10';
 const WHATS_NEW = [
+  'The back, share and more buttons show again at the top of a session',
   'Home opens on a full court for your next session, with what is coming up as cards you can swipe',
   'A Progress tab with minutes per week, your focus split and streak, plus a diagram button in Live Mode',
   'A redesigned home with your next session up top, this week at a glance and a + button for a new session',
@@ -3933,6 +3940,10 @@ function renderPlanHero(blocks) {
   const any = blocks.some((b) => blockDiagram(b));
   hero.hidden = !any;
   $('planScreen').classList.toggle('has-hero', any);
+  // With a header the buttons sit inside it; without one, back in the page.
+  const nav = $('planScreen').querySelector('.navbar');
+  if (any && nav.parentElement !== hero) hero.appendChild(nav);
+  if (!any && nav.parentElement === hero) hero.after(nav);
   if (!any) { track.innerHTML = ''; return; }
   track.innerHTML = blocks.map((b, i) => {
     const d = blockDiagram(b);

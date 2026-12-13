@@ -818,6 +818,7 @@
   }
   .list-row + .list-row, .list-row + ul + .list-row { border-top: 1px solid var(--line); }
   .list-row .val { color: var(--t2); }
+  .list-row .end { display: flex; align-items: center; gap: 8px; flex: none; }
   #whatsNewList { padding: 0 0 12px 20px; font-size: 14px; line-height: 1.45; color: var(--t2); }
   #whatsNewList li + li { margin-top: 4px; }
   .profile-email { font-size: 15px; color: var(--t2); margin-top: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -1015,6 +1016,12 @@
         <button class="btn-secondary profile-delete" id="profileDeleteBtn">Delete my account</button>
       </div>
       <div class="profile-delete-note">Deletes your account and every saved session. This cannot be undone.</div>
+    </div>
+    <div id="profileAdmin" hidden>
+      <div class="field-lab" style="margin-top: 32px">Admin</div>
+      <div class="card list-card">
+        <a class="list-row" id="adminReviewLink" href="vet.html"><span>Drill review</span><span class="end"><span class="val num" id="adminReviewCount"></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span></a>
+      </div>
     </div>
     <div class="field-lab" style="margin-top: 32px">About</div>
     <div class="card list-card">
@@ -1440,6 +1447,7 @@ async function renderProfile() {
   const on = !!currentUser;
   $('profileSignedOut').hidden = on;
   $('profileSignedIn').hidden = !on;
+  paintAdmin();
   if (!on) { profileStatsFor = null; return; }
   $('profileEmail').textContent = currentUser.email;
   if (profileStatsFor === currentUser.id) return;
@@ -1456,6 +1464,36 @@ async function renderProfile() {
   const { count } = await sb.from('practicepal_sessions').select('id', { count: 'exact', head: true }).eq('user_id', currentUser.id);
   paint(count ?? '—');
 }
+// Admin: the drill review queue, only for the reviewer account. The database
+// decides who that is (is_reviewer, the same rule its drills policies use), so
+// no address lives in this public page. The count refreshes on every visit.
+let reviewerCheck = null; // { id, ok } once the database has answered for this user
+async function paintAdmin() {
+  const box = $('profileAdmin');
+  const user = currentUser;
+  if (!user) { box.hidden = true; return; }
+  if (!reviewerCheck || reviewerCheck.id !== user.id) {
+    const { data, error } = await sb.rpc('is_reviewer');
+    if (currentUser !== user) return;
+    if (error) { box.hidden = true; return; } // offline: ask again next visit
+    reviewerCheck = { id: user.id, ok: data === true };
+  }
+  if (!reviewerCheck.ok) { box.hidden = true; return; }
+  box.hidden = false;
+  const { count, error } = await sb.from('drills').select('id', { count: 'exact', head: true })
+    .eq('is_vetted', false).is('reviewed_at', null);
+  if (currentUser !== user) return;
+  $('adminReviewCount').textContent = error || count == null ? '' : count ? `${count} to review` : 'All reviewed';
+}
+// The review page is a separate page. Coming back either restores this one
+// from memory (refresh the count by hand) or loads it afresh, which reopens
+// Profile from the flag the Admin link sets.
+window.addEventListener('pageshow', (e) => {
+  if (!e.persisted) return;
+  try { sessionStorage.removeItem('pp_return'); } catch { /* storage blocked */ }
+  if (currentScreen === 'profile') paintAdmin();
+});
+
 // Self-serve account deletion: two taps within six seconds, then the
 // server-side function removes the account and every row it owns.
 let deleteArm = null;
@@ -4933,6 +4971,9 @@ $('welcomeSignInBtn').addEventListener('click', () => { closeWelcome(); openAuth
 $('profileSavePasswordBtn').addEventListener('click', updateProfilePassword);
 $('profileSignOutBtn').addEventListener('click', () => { signOut(); });
 $('profileDeleteBtn').addEventListener('click', deleteAccount);
+$('adminReviewLink').addEventListener('click', () => {
+  try { sessionStorage.setItem('pp_return', 'profile'); } catch { /* storage blocked */ }
+});
 // Mid-session the back button must not end the run with one tap: End needs
 // a deliberate hold, so point there instead.
 $('summaryBar').addEventListener('click', () => {
@@ -4998,10 +5039,14 @@ sb.auth.onAuthStateChange((event, session) => {
 sb.auth.getSession().then(({ data }) => handleAuthChange(data.session));
 
 // A shared link takes priority; otherwise pick up any live session that
-// survived a reload.
+// survived a reload. Back from the review page reopens Profile.
+const returnTo = (() => {
+  try { const t = sessionStorage.getItem('pp_return'); sessionStorage.removeItem('pp_return'); return t; } catch { return null; }
+})();
 tryLoadShared().then((loaded) => {
   if (loaded) return;
   if (firstVisit) { $('welcome').hidden = false; return; }
+  if (returnTo === 'profile') showScreen('profile');
   tryResumeLive();
 });
 

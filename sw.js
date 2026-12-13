@@ -13,7 +13,7 @@
 //
 // Bump CACHE_VERSION whenever the precache list changes so old caches are
 // dropped on the next activate.
-const CACHE_VERSION = 'pp-shell-v3';
+const CACHE_VERSION = 'pp-shell-v4';
 const SHELL_FILES = [
   './',
   './index.html',
@@ -53,15 +53,22 @@ self.addEventListener('fetch', (event) => {
 
   // Scripts change with the app: fetch fresh when online, cached when not,
   // so a new renderer never sits frozen behind an old cache.
+  // Only the app itself is stored as the shell. Other pages in scope (the
+  // drill review page) keep their own entry, so opening one never replaces
+  // the app that loads offline.
   if (req.mode === 'navigate' || url.pathname.endsWith('.js')) {
+    const isShell = req.mode === 'navigate' && /\/(index\.html)?$/.test(url.pathname);
+    const key = isShell ? './index.html' : req;
     event.respondWith(
       fetch(req)
         .then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE_VERSION).then((cache) => cache.put(req.mode === 'navigate' ? './index.html' : req, copy));
+          if (res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE_VERSION).then((cache) => cache.put(key, copy));
+          }
           return res;
         })
-        .catch(() => caches.match(req.mode === 'navigate' ? './index.html' : req))
+        .catch(() => caches.match(key).then((hit) => hit || (req.mode === 'navigate' ? caches.match('./index.html') : hit)))
     );
     return;
   }

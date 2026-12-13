@@ -52,3 +52,9 @@ alter table public.drills enable row level security;
 -- service role (same pattern as practicepal_generations).
 create policy "read vetted drills" on public.drills
   for select to anon, authenticated using (is_vetted);
+
+-- Review: the policies "reviewer reads all drills" and "reviewer updates
+-- drills", and the function public.is_reviewer(), live only in the database.
+-- They match the signed-in account's email to the reviewer's address, which
+-- is kept out of this public repo. vet.html reviews through those policies, and
+-- the app calls is_reviewer() to decide whether Profile shows Admin.

@@ -18,11 +18,13 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { background: var(--bg0); }
   body { font-family: 'Inter', -apple-system, sans-serif; background: var(--bg0); color: var(--chalk); line-height: 1.5; min-height: 100vh; }
-  .frame { max-width: 640px; margin: 0 auto; padding: 18px 18px 140px; }
+  .frame { max-width: 640px; margin: 0 auto; padding: calc(18px + env(safe-area-inset-top)) 18px 140px; }
   h1 { font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 24px; }
   h2 { font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 24px; line-height: 1.15; margin: 4px 0 6px; }
   .top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
   .top .who { font-size: 12.5px; color: var(--chalk-faint); }
+  .back { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; margin: -10px 0 2px -6px; padding-right: 8px; font-size: 15px; color: var(--chalk-muted); text-decoration: none; }
+  .back svg { width: 20px; height: 20px; }
   .card { background: linear-gradient(180deg, var(--glass-hi), var(--glass-lo)); border: 1px solid var(--stroke); border-radius: 16px; padding: 18px; margin-bottom: 14px; }
   .sub { color: var(--chalk-muted); font-size: 14px; }
   .lab { font-size: 10.5px; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; color: var(--chalk-faint); margin: 14px 0 5px; }
@@ -49,7 +51,7 @@
   .actions { position: fixed; left: 0; right: 0; bottom: 0; padding: 12px 18px calc(14px + env(safe-area-inset-bottom)); background: linear-gradient(180deg, transparent, var(--bg0) 40%); display: flex; gap: 10px; max-width: 640px; margin: 0 auto; }
   .actions .btn { flex: 1; }
   .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-  .toast { position: fixed; left: 50%; top: 14px; transform: translateX(-50%); background: var(--chalk); color: var(--bg0); padding: 10px 16px; border-radius: 99px; font-weight: 600; font-size: 14px; opacity: 0; transition: opacity .2s; pointer-events: none; z-index: 9; }
+  .toast { position: fixed; left: 50%; top: calc(14px + env(safe-area-inset-top)); transform: translateX(-50%); background: var(--chalk); color: var(--bg0); padding: 10px 16px; border-radius: 99px; font-weight: 600; font-size: 14px; opacity: 0; transition: opacity .2s; pointer-events: none; z-index: 9; }
   .toast.on { opacity: 1; }
   .err { color: var(--red); font-size: 13.5px; margin-top: 8px; }
   .kbd { font-size: 12px; color: var(--chalk-faint); text-align: center; margin-top: 8px; }
@@ -59,6 +61,7 @@
 </head>
 <body>
 <div class="frame">
+  <a class="back" id="backLink" href="./"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>PracticePal</a>
   <div class="top"><h1>Drill review</h1><span class="who" id="who"></span></div>
 
   <section class="card" id="auth">
@@ -68,6 +71,11 @@
     <div class="lab">Password</div><input id="password" type="password" autocomplete="current-password">
     <div style="margin-top:14px"><button class="btn primary" id="signInBtn" style="width:100%">Sign in</button></div>
     <div class="err" id="authErr" hidden></div>
+  </section>
+
+  <section class="card" id="notReviewer" hidden>
+    <h2>Not the reviewer account</h2>
+    <p class="sub">Only the reviewer can see and approve drills, and this account isn't it.</p>
   </section>
 
   <section id="review" hidden>
@@ -127,9 +135,15 @@ async function signIn() {
   if (error) { $('authErr').textContent = error.message; $('authErr').hidden = false; }
 }
 
+let startedFor = null; // the auth events can report the same session twice
 async function start(session) {
+  if (startedFor === session.user.id) return;
+  startedFor = session.user.id;
   $('who').textContent = session.user.email;
-  $('auth').hidden = true; $('review').hidden = false; $('actions').hidden = false;
+  $('auth').hidden = true;
+  const { data: ok, error } = await sb.rpc('is_reviewer');
+  if (!error && ok === false) { $('notReviewer').hidden = false; return; }
+  $('review').hidden = false; $('actions').hidden = false;
   await loadQueue();
 }
 
@@ -222,6 +236,12 @@ async function decide(approve) {
 
 function skip() { if (!current) return; skipped.push(current); next(); }
 
+// Opened from the app: go back so it returns to Profile as it was left
+$('backLink').addEventListener('click', (e) => {
+  let fromApp = false;
+  try { fromApp = new URL(document.referrer).origin === location.origin; } catch (_) { /* no referrer */ }
+  if (fromApp && history.length > 1) { e.preventDefault(); history.back(); }
+});
 $('signInBtn').addEventListener('click', signIn);
 $('password').addEventListener('keydown', (e) => { if (e.key === 'Enter') signIn(); });
 $('approveBtn').addEventListener('click', () => decide(true));

@@ -1,0 +1,6566 @@
+{
+ "about": "Court diagrams changed on 2026-12-13 after the diagram check (drills/diagram-audit.json). Made by fix_diagrams_audit.py from the \"before\" diagrams as they were in the database; \"before\" restores a drill.",
+ "drills": {
+  "ball-machine-six-deep-balls-hold-the-baseline": {
+   "note": "The hitter now recovers to the centre before the machine sends the next ball, then moves across to meet it.",
+   "before": {
+    "court": "full",
+    "players": [
+     {
+      "id": "P1",
+      "x": 0.5,
+      "y": 0.97,
+      "label": "Hitter"
+     }
+    ],
+    "equipment": [
+     {
+      "type": "ball machine",
+      "x": 0.5,
+      "y": 0.03
+     },
+     {
+      "type": "throwdown",
+      "x": 0.25,
+      "y": 0.084
+     },
+     {
+      "type": "throwdown",
+      "x": 0.5,
+      "y": 0.084
+     },
+     {
+      "type": "throwdown",
+      "x": 0.75,
+      "y": 0.084
+     }
+    ],
+    "paths": [
+     {
+      "from": [
+       0.5,
+       0.03
+      ],
+      "to": [
+       0.68,
+       0.9
+      ],
+      "style": "feed",
+      "step": 1
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.66,
+       0.95
+      ],
+      "style": "movement",
+      "step": 1
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.5,
+       0.05
+      ],
+      "style": "ball",
+      "step": 2
+     },
+     {
+      "from": "P1",
+      "to": "P1",
+      "style": "movement",
+      "step": 3
+     },
+     {
+      "from": [
+       0.5,
+       0.03
+      ],
+      "to": [
+       0.32,
+       0.9
+      ],
+      "style": "feed",
+      "step": 3
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.34,
+       0.95
+      ],
+      "style": "movement",
+      "step": 4
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.5,
+       0.05
+      ],
+      "style": "ball",
+      "step": 5
+     },
+     {
+      "from": "P1",
+      "to": "P1",
+      "style": "movement",
+      "step": 6
+     }
+    ]
+   },
+   "after": {
+    "court": "full",
+    "players": [
+     {
+      "id": "P1",
+      "x": 0.5,
+      "y": 0.97,
+      "label": "Hitter"
+     }
+    ],
+    "equipment": [
+     {
+      "type": "ball machine",
+      "x": 0.5,
+      "y": 0.03
+     },
+     {
+      "type": "throwdown",
+      "x": 0.25,
+      "y": 0.084
+     },
+     {
+      "type": "throwdown",
+      "x": 0.5,
+      "y": 0.084
+     },
+     {
+      "type": "throwdown",
+      "x": 0.75,
+      "y": 0.084
+     }
+    ],
+    "paths": [
+     {
+      "from": [
+       0.5,
+       0.03
+      ],
+      "to": [
+       0.68,
+       0.9
+      ],
+      "style": "feed",
+      "step": 1
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.66,
+       0.95
+      ],
+      "style": "movement",
+      "step": 1
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.5,
+       0.05
+      ],
+      "style": "ball",
+      "step": 2
+     },
+     {
+      "from": "P1",
+      "to": "P1",
+      "style": "movement",
+      "step": 3
+     },
+     {
+      "from": [
+       0.5,
+       0.03
+      ],
+      "to": [
+       0.32,
+       0.9
+      ],
+      "style": "feed",
+      "step": 4
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.34,
+       0.95
+      ],
+      "style": "movement",
+      "step": 4
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.5,
+       0.05
+      ],
+      "style": "ball",
+      "step": 5
+     },
+     {
+      "from": "P1",
+      "to": "P1",
+      "style": "movement",
+      "step": 6
+     }
+    ]
+   }
+  },
+  "ball-machine-take-it-on-the-rise": {
+   "note": "The hitter now walks back to the start spot before the next ball, then steps across to take it on the rise.",
+   "before": {
+    "court": "full",
+    "players": [
+     {
+      "id": "P1",
+      "x": 0.5,
+      "y": 0.94,
+      "label": "Hitter"
+     }
+    ],
+    "equipment": [
+     {
+      "type": "ball machine",
+      "x": 0.5,
+      "y": 0.03
+     },
+     {
+      "type": "throwdown",
+      "x": 0.25,
+      "y": 0.084
+     },
+     {
+      "type": "throwdown",
+      "x": 0.5,
+      "y": 0.084
+     },
+     {
+      "type": "throwdown",
+      "x": 0.75,
+      "y": 0.084
+     }
+    ],
+    "paths": [
+     {
+      "from": [
+       0.5,
+       0.03
+      ],
+      "to": [
+       0.62,
+       0.88
+      ],
+      "style": "feed",
+      "step": 1
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.6,
+       0.92
+      ],
+      "style": "movement",
+      "step": 1
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.5,
+       0.05
+      ],
+      "style": "ball",
+      "step": 2
+     },
+     {
+      "from": "P1",
+      "to": "P1",
+      "style": "movement",
+      "step": 3
+     },
+     {
+      "from": [
+       0.5,
+       0.03
+      ],
+      "to": [
+       0.38,
+       0.88
+      ],
+      "style": "feed",
+      "step": 3
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.4,
+       0.92
+      ],
+      "style": "movement",
+      "step": 4
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.5,
+       0.05
+      ],
+      "style": "ball",
+      "step": 5
+     },
+     {
+      "from": "P1",
+      "to": "P1",
+      "style": "movement",
+      "step": 6
+     }
+    ]
+   },
+   "after": {
+    "court": "full",
+    "players": [
+     {
+      "id": "P1",
+      "x": 0.5,
+      "y": 0.94,
+      "label": "Hitter"
+     }
+    ],
+    "equipment": [
+     {
+      "type": "ball machine",
+      "x": 0.5,
+      "y": 0.03
+     },
+     {
+      "type": "throwdown",
+      "x": 0.25,
+      "y": 0.084
+     },
+     {
+      "type": "throwdown",
+      "x": 0.5,
+      "y": 0.084
+     },
+     {
+      "type": "throwdown",
+      "x": 0.75,
+      "y": 0.084
+     }
+    ],
+    "paths": [
+     {
+      "from": [
+       0.5,
+       0.03
+      ],
+      "to": [
+       0.62,
+       0.88
+      ],
+      "style": "feed",
+      "step": 1
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.6,
+       0.92
+      ],
+      "style": "movement",
+      "step": 1
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.5,
+       0.05
+      ],
+      "style": "ball",
+      "step": 2
+     },
+     {
+      "from": "P1",
+      "to": "P1",
+      "style": "movement",
+      "step": 3
+     },
+     {
+      "from": [
+       0.5,
+       0.03
+      ],
+      "to": [
+       0.38,
+       0.88
+      ],
+      "style": "feed",
+      "step": 4
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.4,
+       0.92
+      ],
+      "style": "movement",
+      "step": 4
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.5,
+       0.05
+      ],
+      "style": "ball",
+      "step": 5
+     },
+     {
+      "from": "P1",
+      "to": "P1",
+      "style": "movement",
+      "step": 6
+     }
+    ]
+   }
+  },
+  "ball-machine-random-split-step-on-every-release": {
+   "note": "The hitter now recovers to the centre mark before the next release, then moves to the ball as it travels.",
+   "before": {
+    "court": "full",
+    "players": [
+     {
+      "id": "P1",
+      "x": 0.5,
+      "y": 0.95,
+      "label": "Hitter"
+     },
+     {
+      "id": "P2",
+      "x": 0.5,
+      "y": 1.08,
+      "label": "Counter"
+     }
+    ],
+    "equipment": [
+     {
+      "type": "ball machine",
+      "x": 0.5,
+      "y": 0.03
+     },
+     {
+      "type": "throwdown",
+      "x": 0.3,
+      "y": 0.084
+     },
+     {
+      "type": "throwdown",
+      "x": 0.5,
+      "y": 0.084
+     },
+     {
+      "type": "throwdown",
+      "x": 0.7,
+      "y": 0.084
+     }
+    ],
+    "paths": [
+     {
+      "from": [
+       0.5,
+       0.03
+      ],
+      "to": [
+       0.78,
+       0.9
+      ],
+      "style": "feed",
+      "step": 1
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.76,
+       0.94
+      ],
+      "style": "movement",
+      "step": 1
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.5,
+       0.06
+      ],
+      "style": "ball",
+      "step": 2
+     },
+     {
+      "from": "P1",
+      "to": "P1",
+      "style": "movement",
+      "step": 3
+     },
+     {
+      "from": [
+       0.5,
+       0.03
+      ],
+      "to": [
+       0.25,
+       0.85
+      ],
+      "style": "feed",
+      "step": 3
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.27,
+       0.9
+      ],
+      "style": "movement",
+      "step": 4
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.5,
+       0.06
+      ],
+      "style": "ball",
+      "step": 5
+     },
+     {
+      "from": "P1",
+      "to": "P1",
+      "style": "movement",
+      "step": 6
+     }
+    ]
+   },
+   "after": {
+    "court": "full",
+    "players": [
+     {
+      "id": "P1",
+      "x": 0.5,
+      "y": 0.95,
+      "label": "Hitter"
+     },
+     {
+      "id": "P2",
+      "x": 0.5,
+      "y": 1.08,
+      "label": "Counter"
+     }
+    ],
+    "equipment": [
+     {
+      "type": "ball machine",
+      "x": 0.5,
+      "y": 0.03
+     },
+     {
+      "type": "throwdown",
+      "x": 0.3,
+      "y": 0.084
+     },
+     {
+      "type": "throwdown",
+      "x": 0.5,
+      "y": 0.084
+     },
+     {
+      "type": "throwdown",
+      "x": 0.7,
+      "y": 0.084
+     }
+    ],
+    "paths": [
+     {
+      "from": [
+       0.5,
+       0.03
+      ],
+      "to": [
+       0.78,
+       0.9
+      ],
+      "style": "feed",
+      "step": 1
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.76,
+       0.94
+      ],
+      "style": "movement",
+      "step": 1
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.5,
+       0.06
+      ],
+      "style": "ball",
+      "step": 2
+     },
+     {
+      "from": "P1",
+      "to": "P1",
+      "style": "movement",
+      "step": 3
+     },
+     {
+      "from": [
+       0.5,
+       0.03
+      ],
+      "to": [
+       0.25,
+       0.85
+      ],
+      "style": "feed",
+      "step": 4
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.27,
+       0.9
+      ],
+      "style": "movement",
+      "step": 4
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.5,
+       0.06
+      ],
+      "style": "ball",
+      "step": 5
+     },
+     {
+      "from": "P1",
+      "to": "P1",
+      "style": "movement",
+      "step": 6
+     }
+    ]
+   }
+  },
+  "short-ball-attack-step-in-and-drive-deep": {
+   "note": "The two short-ball cones now sit a metre inside the service line, nearer the net, where the feed bounces.",
+   "before": {
+    "court": "full",
+    "players": [
+     {
+      "id": "F",
+      "x": 0.5,
+      "y": 0.58,
+      "label": "Feeder"
+     },
+     {
+      "id": "P1",
+      "x": 0.5,
+      "y": 0.95,
+      "label": "Hitter"
+     },
+     {
+      "id": "P2",
+      "x": 1.1,
+      "y": 0.95,
+      "label": "Queue"
+     },
+     {
+      "id": "P3",
+      "x": 1.1,
+      "y": 1.03
+     }
+    ],
+    "equipment": [
+     {
+      "type": "ball basket",
+      "x": 0.6,
+      "y": 0.58
+     },
+     {
+      "type": "cone",
+      "x": 0.65,
+      "y": 0.81
+     },
+     {
+      "type": "cone",
+      "x": 0.35,
+      "y": 0.81
+     },
+     {
+      "type": "throwdown",
+      "x": 0.2,
+      "y": 0.084
+     },
+     {
+      "type": "throwdown",
+      "x": 0.4,
+      "y": 0.084
+     },
+     {
+      "type": "throwdown",
+      "x": 0.6,
+      "y": 0.084
+     },
+     {
+      "type": "throwdown",
+      "x": 0.8,
+      "y": 0.084
+     }
+    ],
+    "paths": [
+     {
+      "from": "F",
+      "to": [
+       0.65,
+       0.81
+      ],
+      "style": "feed",
+      "step": 1
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.68,
+       0.84
+      ],
+      "style": "movement",
+      "step": 1
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.72,
+       0.05
+      ],
+      "style": "ball",
+      "step": 2
+     },
+     {
+      "from": "P1",
+      "to": "P1",
+      "style": "movement",
+      "step": 3
+     }
+    ]
+   },
+   "after": {
+    "court": "full",
+    "players": [
+     {
+      "id": "F",
+      "x": 0.5,
+      "y": 0.58,
+      "label": "Feeder"
+     },
+     {
+      "id": "P1",
+      "x": 0.5,
+      "y": 0.95,
+      "label": "Hitter"
+     },
+     {
+      "id": "P2",
+      "x": 1.1,
+      "y": 0.95,
+      "label": "Queue"
+     },
+     {
+      "id": "P3",
+      "x": 1.1,
+      "y": 1.03
+     }
+    ],
+    "equipment": [
+     {
+      "type": "ball basket",
+      "x": 0.6,
+      "y": 0.58
+     },
+     {
+      "type": "throwdown",
+      "x": 0.2,
+      "y": 0.084
+     },
+     {
+      "type": "throwdown",
+      "x": 0.4,
+      "y": 0.084
+     },
+     {
+      "type": "throwdown",
+      "x": 0.6,
+      "y": 0.084
+     },
+     {
+      "type": "throwdown",
+      "x": 0.8,
+      "y": 0.084
+     },
+     {
+      "type": "cone",
+      "x": 0.65,
+      "y": 0.727
+     },
+     {
+      "type": "cone",
+      "x": 0.35,
+      "y": 0.727
+     }
+    ],
+    "paths": [
+     {
+      "from": "F",
+      "to": [
+       0.65,
+       0.727
+      ],
+      "style": "feed",
+      "step": 1
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.68,
+       0.77
+      ],
+      "style": "movement",
+      "step": 1
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.75,
+       0.05
+      ],
+      "style": "ball",
+      "step": 2
+     },
+     {
+      "from": "P1",
+      "to": "P1",
+      "style": "movement",
+      "step": 3
+     }
+    ]
+   }
+  },
+  "five-ball-pattern-cross-cross-line-cross-finish": {
+   "note": "All five balls are now shown: cross, cross, line, cross, then the short finish to a service-box cone, with a recovery to the centre mark before each feed.",
+   "before": {
+    "court": "full",
+    "players": [
+     {
+      "id": "F",
+      "x": 0.5,
+      "y": 0.03,
+      "label": "Feeder"
+     },
+     {
+      "id": "P1",
+      "x": 0.5,
+      "y": 0.95,
+      "label": "Hitter"
+     },
+     {
+      "id": "P2",
+      "x": 1.1,
+      "y": 0.95,
+      "label": "Queue"
+     }
+    ],
+    "equipment": [
+     {
+      "type": "ball basket",
+      "x": 0.58,
+      "y": 0.03
+     },
+     {
+      "type": "cone",
+      "x": 0.2,
+      "y": 0.08
+     },
+     {
+      "type": "cone",
+      "x": 0.8,
+      "y": 0.08
+     },
+     {
+      "type": "cone",
+      "x": 0.31,
+      "y": 0.36
+     },
+     {
+      "type": "cone",
+      "x": 0.69,
+      "y": 0.36
+     }
+    ],
+    "paths": [
+     {
+      "from": "F",
+      "to": [
+       0.72,
+       0.9
+      ],
+      "style": "feed",
+      "step": 1
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.7,
+       0.94
+      ],
+      "style": "movement",
+      "step": 1
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.22,
+       0.08
+      ],
+      "style": "ball",
+      "step": 2
+     },
+     {
+      "from": "P1",
+      "to": "P1",
+      "style": "movement",
+      "step": 3
+     },
+     {
+      "from": "F",
+      "to": [
+       0.28,
+       0.9
+      ],
+      "style": "feed",
+      "step": 3
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.3,
+       0.94
+      ],
+      "style": "movement",
+      "step": 4
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.22,
+       0.08
+      ],
+      "style": "ball",
+      "step": 5
+     },
+     {
+      "from": "P1",
+      "to": "P1",
+      "style": "movement",
+      "step": 6
+     }
+    ]
+   },
+   "after": {
+    "court": "full",
+    "players": [
+     {
+      "id": "F",
+      "x": 0.5,
+      "y": 0.03,
+      "label": "Feeder"
+     },
+     {
+      "id": "P1",
+      "x": 0.5,
+      "y": 0.95,
+      "label": "Hitter"
+     },
+     {
+      "id": "P2",
+      "x": 1.1,
+      "y": 0.95,
+      "label": "Queue"
+     }
+    ],
+    "equipment": [
+     {
+      "type": "ball basket",
+      "x": 0.58,
+      "y": 0.03
+     },
+     {
+      "type": "cone",
+      "x": 0.2,
+      "y": 0.08
+     },
+     {
+      "type": "cone",
+      "x": 0.8,
+      "y": 0.08
+     },
+     {
+      "type": "cone",
+      "x": 0.31,
+      "y": 0.36
+     },
+     {
+      "type": "cone",
+      "x": 0.69,
+      "y": 0.36
+     }
+    ],
+    "paths": [
+     {
+      "from": "F",
+      "to": [
+       0.72,
+       0.9
+      ],
+      "style": "feed",
+      "step": 1
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.7,
+       0.94
+      ],
+      "style": "movement",
+      "step": 1
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.22,
+       0.08
+      ],
+      "style": "ball",
+      "step": 2
+     },
+     {
+      "from": "P1",
+      "to": "P1",
+      "style": "movement",
+      "step": 3
+     },
+     {
+      "from": "F",
+      "to": [
+       0.7,
+       0.88
+      ],
+      "style": "feed",
+      "step": 4
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.68,
+       0.92
+      ],
+      "style": "movement",
+      "step": 4
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.24,
+       0.1
+      ],
+      "style": "ball",
+      "step": 5
+     },
+     {
+      "from": "P1",
+      "to": "P1",
+      "style": "movement",
+      "step": 6
+     },
+     {
+      "from": "F",
+      "to": [
+       0.28,
+       0.9
+      ],
+      "style": "feed",
+      "step": 7
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.3,
+       0.94
+      ],
+      "style": "movement",
+      "step": 7
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.2,
+       0.1
+      ],
+      "style": "ball",
+      "step": 8
+     },
+     {
+      "from": "P1",
+      "to": "P1",
+      "style": "movement",
+      "step": 9
+     },
+     {
+      "from": "F",
+      "to": [
+       0.3,
+       0.88
+      ],
+      "style": "feed",
+      "step": 10
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.32,
+       0.92
+      ],
+      "style": "movement",
+      "step": 10
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.78,
+       0.08
+      ],
+      "style": "ball",
+      "step": 11
+     },
+     {
+      "from": "P1",
+      "to": "P1",
+      "style": "movement",
+      "step": 12
+     },
+     {
+      "from": "F",
+      "to": [
+       0.5,
+       0.72
+      ],
+      "style": "feed",
+      "step": 13
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.52,
+       0.76
+      ],
+      "style": "movement",
+      "step": 13
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.69,
+       0.36
+      ],
+      "style": "ball",
+      "step": 14
+     },
+     {
+      "from": "P1",
+      "to": "P1",
+      "style": "movement",
+      "step": 15
+     }
+    ]
+   }
+  },
+  "toss-and-catch-on-the-spot": {
+   "note": "The server now stands a metre behind the service line with the hoop a racket length in front, and two tosses drop into the hoop before the finishing swing.",
+   "before": {
+    "court": "half",
+    "players": [
+     {
+      "id": "P1",
+      "x": 0.69,
+      "y": 0.85,
+      "label": "Server"
+     }
+    ],
+    "equipment": [
+     {
+      "type": "hoop",
+      "x": 0.75,
+      "y": 0.815
+     },
+     {
+      "type": "ball basket",
+      "x": 0.6,
+      "y": 0.86
+     }
+    ],
+    "paths": [
+     {
+      "from": "P1",
+      "to": [
+       0.75,
+       0.815
+      ],
+      "style": "feed",
+      "step": 1
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.4,
+       0.45
+      ],
+      "style": "ball",
+      "step": 2
+     }
+    ]
+   },
+   "after": {
+    "court": "half",
+    "players": [
+     {
+      "id": "P1",
+      "x": 0.69,
+      "y": 0.81,
+      "label": "Server"
+     }
+    ],
+    "equipment": [
+     {
+      "type": "hoop",
+      "x": 0.74,
+      "y": 0.765
+     },
+     {
+      "type": "ball basket",
+      "x": 0.6,
+      "y": 0.82
+     }
+    ],
+    "paths": [
+     {
+      "from": "P1",
+      "to": [
+       0.74,
+       0.765
+      ],
+      "style": "feed",
+      "step": 1
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.74,
+       0.765
+      ],
+      "style": "feed",
+      "step": 2
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.4,
+       0.42
+      ],
+      "style": "ball",
+      "step": 3
+     }
+    ]
+   }
+  },
+  "serve-and-return-points-in-the-boxes": {
+   "note": "Added the two centre-line cones at the service lines, so all six cones in the set-up are drawn.",
+   "before": {
+    "court": "full",
+    "players": [
+     {
+      "id": "P1",
+      "x": 0.6,
+      "y": 0.78,
+      "label": "Server"
+     },
+     {
+      "id": "P2",
+      "x": 0.31,
+      "y": 0.23,
+      "label": "Returner"
+     }
+    ],
+    "equipment": [
+     {
+      "type": "cone",
+      "x": 0.125,
+      "y": 0.769
+     },
+     {
+      "type": "cone",
+      "x": 0.875,
+      "y": 0.769
+     },
+     {
+      "type": "cone",
+      "x": 0.125,
+      "y": 0.231
+     },
+     {
+      "type": "cone",
+      "x": 0.875,
+      "y": 0.231
+     },
+     {
+      "type": "ball basket",
+      "x": 1.1,
+      "y": 0.53
+     }
+    ],
+    "paths": [
+     {
+      "from": "P1",
+      "to": "P2",
+      "style": "ball",
+      "step": 1
+     },
+     {
+      "from": "P2",
+      "to": [
+       0.6,
+       0.7
+      ],
+      "style": "ball",
+      "step": 2
+     },
+     {
+      "from": "P1",
+      "to": "P2",
+      "style": "ball",
+      "step": 3
+     }
+    ]
+   },
+   "after": {
+    "court": "full",
+    "players": [
+     {
+      "id": "P1",
+      "x": 0.6,
+      "y": 0.78,
+      "label": "Server"
+     },
+     {
+      "id": "P2",
+      "x": 0.31,
+      "y": 0.23,
+      "label": "Returner"
+     }
+    ],
+    "equipment": [
+     {
+      "type": "cone",
+      "x": 0.125,
+      "y": 0.769
+     },
+     {
+      "type": "cone",
+      "x": 0.875,
+      "y": 0.769
+     },
+     {
+      "type": "cone",
+      "x": 0.125,
+      "y": 0.231
+     },
+     {
+      "type": "cone",
+      "x": 0.875,
+      "y": 0.231
+     },
+     {
+      "type": "cone",
+      "x": 0.5,
+      "y": 0.769
+     },
+     {
+      "type": "cone",
+      "x": 0.5,
+      "y": 0.231
+     },
+     {
+      "type": "ball basket",
+      "x": 1.1,
+      "y": 0.53
+     }
+    ],
+    "paths": [
+     {
+      "from": "P1",
+      "to": "P2",
+      "style": "ball",
+      "step": 1
+     },
+     {
+      "from": "P2",
+      "to": [
+       0.6,
+       0.7
+      ],
+      "style": "ball",
+      "step": 2
+     },
+     {
+      "from": "P1",
+      "to": "P2",
+      "style": "ball",
+      "step": 3
+     }
+    ]
+   }
+  },
+  "return-neutraliser-deep-middle-off-the-kick-serve": {
+   "note": "The kick serve now bounces deep in the returner's service box, and the returner steps in to take it high and send it deep down the middle.",
+   "before": {
+    "court": "full",
+    "players": [
+     {
+      "id": "P1",
+      "x": 0.46,
+      "y": -0.03,
+      "label": "Server"
+     },
+     {
+      "id": "P2",
+      "x": 0.7,
+      "y": 1.03,
+      "label": "Returner"
+     }
+    ],
+    "equipment": [
+     {
+      "type": "ball basket",
+      "x": 0.38,
+      "y": -0.03
+     },
+     {
+      "type": "throwdown",
+      "x": 0.32,
+      "y": 0.084
+     },
+     {
+      "type": "throwdown",
+      "x": 0.5,
+      "y": 0.084
+     },
+     {
+      "type": "throwdown",
+      "x": 0.68,
+      "y": 0.084
+     }
+    ],
+    "paths": [
+     {
+      "from": "P1",
+      "to": [
+       0.7,
+       0.4
+      ],
+      "style": "ball",
+      "step": 1
+     },
+     {
+      "from": "P2",
+      "to": [
+       0.7,
+       0.94
+      ],
+      "style": "movement",
+      "step": 1
+     },
+     {
+      "from": "P2",
+      "to": [
+       0.5,
+       0.05
+      ],
+      "style": "ball",
+      "step": 2
+     },
+     {
+      "from": "P2",
+      "to": "P2",
+      "style": "movement",
+      "step": 3
+     }
+    ]
+   },
+   "after": {
+    "court": "full",
+    "players": [
+     {
+      "id": "P1",
+      "x": 0.46,
+      "y": -0.03,
+      "label": "Server"
+     },
+     {
+      "id": "P2",
+      "x": 0.7,
+      "y": 1.03,
+      "label": "Returner"
+     }
+    ],
+    "equipment": [
+     {
+      "type": "ball basket",
+      "x": 0.38,
+      "y": -0.03
+     },
+     {
+      "type": "throwdown",
+      "x": 0.32,
+      "y": 0.084
+     },
+     {
+      "type": "throwdown",
+      "x": 0.5,
+      "y": 0.084
+     },
+     {
+      "type": "throwdown",
+      "x": 0.68,
+      "y": 0.084
+     }
+    ],
+    "paths": [
+     {
+      "from": "P1",
+      "to": [
+       0.66,
+       0.7
+      ],
+      "style": "ball",
+      "step": 1
+     },
+     {
+      "from": "P2",
+      "to": [
+       0.7,
+       0.95
+      ],
+      "style": "movement",
+      "step": 1
+     },
+     {
+      "from": "P2",
+      "to": [
+       0.5,
+       0.05
+      ],
+      "style": "ball",
+      "step": 2
+     },
+     {
+      "from": "P2",
+      "to": "P2",
+      "style": "movement",
+      "step": 3
+     }
+    ]
+   }
+  },
+  "return-on-the-rise-from-inside-the-baseline": {
+   "note": "The serve now bounces in the returner's deuce box, and the returner's starting throwdown a metre inside the baseline is drawn.",
+   "before": {
+    "court": "full",
+    "players": [
+     {
+      "id": "P1",
+      "x": 0.46,
+      "y": -0.03,
+      "label": "Server"
+     },
+     {
+      "id": "P2",
+      "x": 0.72,
+      "y": 0.95,
+      "label": "Returner"
+     }
+    ],
+    "equipment": [
+     {
+      "type": "ball basket",
+      "x": 0.38,
+      "y": -0.03
+     },
+     {
+      "type": "throwdown",
+      "x": 0.3,
+      "y": 0.084
+     },
+     {
+      "type": "throwdown",
+      "x": 0.5,
+      "y": 0.084
+     },
+     {
+      "type": "throwdown",
+      "x": 0.7,
+      "y": 0.084
+     }
+    ],
+    "paths": [
+     {
+      "from": "P1",
+      "to": [
+       0.72,
+       0.4
+      ],
+      "style": "ball",
+      "step": 1
+     },
+     {
+      "from": "P2",
+      "to": [
+       0.72,
+       0.88
+      ],
+      "style": "movement",
+      "step": 1
+     },
+     {
+      "from": "P2",
+      "to": [
+       0.3,
+       0.06
+      ],
+      "style": "ball",
+      "step": 2
+     },
+     {
+      "from": "P2",
+      "to": "P2",
+      "style": "movement",
+      "step": 3
+     }
+    ]
+   },
+   "after": {
+    "court": "full",
+    "players": [
+     {
+      "id": "P1",
+      "x": 0.46,
+      "y": -0.03,
+      "label": "Server"
+     },
+     {
+      "id": "P2",
+      "x": 0.72,
+      "y": 0.95,
+      "label": "Returner"
+     }
+    ],
+    "equipment": [
+     {
+      "type": "ball basket",
+      "x": 0.38,
+      "y": -0.03
+     },
+     {
+      "type": "throwdown",
+      "x": 0.3,
+      "y": 0.084
+     },
+     {
+      "type": "throwdown",
+      "x": 0.5,
+      "y": 0.084
+     },
+     {
+      "type": "throwdown",
+      "x": 0.7,
+      "y": 0.084
+     },
+     {
+      "type": "throwdown",
+      "x": 0.72,
+      "y": 0.958
+     }
+    ],
+    "paths": [
+     {
+      "from": "P1",
+      "to": [
+       0.66,
+       0.7
+      ],
+      "style": "ball",
+      "step": 1
+     },
+     {
+      "from": "P2",
+      "to": [
+       0.71,
+       0.88
+      ],
+      "style": "movement",
+      "step": 1
+     },
+     {
+      "from": "P2",
+      "to": [
+       0.3,
+       0.06
+      ],
+      "style": "ball",
+      "step": 2
+     },
+     {
+      "from": "P2",
+      "to": "P2",
+      "style": "movement",
+      "step": 3
+     }
+    ]
+   }
+  },
+  "return-plus-one-take-the-middle": {
+   "note": "The serve now bounces in the returner's box; the server's next ball lands short, inside the service line, and the returner moves in to attack it.",
+   "before": {
+    "court": "full",
+    "players": [
+     {
+      "id": "P1",
+      "x": 0.46,
+      "y": -0.03,
+      "label": "Server"
+     },
+     {
+      "id": "P2",
+      "x": 0.7,
+      "y": 1.03,
+      "label": "Returner"
+     }
+    ],
+    "equipment": [
+     {
+      "type": "ball basket",
+      "x": 0.38,
+      "y": -0.03
+     },
+     {
+      "type": "throwdown",
+      "x": 0.32,
+      "y": 0.084
+     },
+     {
+      "type": "throwdown",
+      "x": 0.5,
+      "y": 0.084
+     },
+     {
+      "type": "throwdown",
+      "x": 0.68,
+      "y": 0.084
+     }
+    ],
+    "paths": [
+     {
+      "from": "P1",
+      "to": [
+       0.7,
+       0.4
+      ],
+      "style": "ball",
+      "step": 1
+     },
+     {
+      "from": "P2",
+      "to": [
+       0.7,
+       0.94
+      ],
+      "style": "movement",
+      "step": 1
+     },
+     {
+      "from": "P2",
+      "to": [
+       0.5,
+       0.05
+      ],
+      "style": "ball",
+      "step": 2
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.6,
+       0.8
+      ],
+      "style": "ball",
+      "step": 3
+     },
+     {
+      "from": "P2",
+      "to": [
+       0.6,
+       0.85
+      ],
+      "style": "movement",
+      "step": 3
+     },
+     {
+      "from": "P2",
+      "to": [
+       0.2,
+       0.08
+      ],
+      "style": "ball",
+      "step": 4
+     },
+     {
+      "from": "P2",
+      "to": "P2",
+      "style": "movement",
+      "step": 5
+     }
+    ]
+   },
+   "after": {
+    "court": "full",
+    "players": [
+     {
+      "id": "P1",
+      "x": 0.46,
+      "y": -0.03,
+      "label": "Server"
+     },
+     {
+      "id": "P2",
+      "x": 0.7,
+      "y": 1.03,
+      "label": "Returner"
+     }
+    ],
+    "equipment": [
+     {
+      "type": "ball basket",
+      "x": 0.38,
+      "y": -0.03
+     },
+     {
+      "type": "throwdown",
+      "x": 0.32,
+      "y": 0.084
+     },
+     {
+      "type": "throwdown",
+      "x": 0.5,
+      "y": 0.084
+     },
+     {
+      "type": "throwdown",
+      "x": 0.68,
+      "y": 0.084
+     }
+    ],
+    "paths": [
+     {
+      "from": "P1",
+      "to": [
+       0.66,
+       0.7
+      ],
+      "style": "ball",
+      "step": 1
+     },
+     {
+      "from": "P2",
+      "to": [
+       0.7,
+       0.95
+      ],
+      "style": "movement",
+      "step": 1
+     },
+     {
+      "from": "P2",
+      "to": [
+       0.5,
+       0.05
+      ],
+      "style": "ball",
+      "step": 2
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.6,
+       0.7
+      ],
+      "style": "ball",
+      "step": 3
+     },
+     {
+      "from": "P2",
+      "to": [
+       0.62,
+       0.75
+      ],
+      "style": "movement",
+      "step": 3
+     },
+     {
+      "from": "P2",
+      "to": [
+       0.2,
+       0.08
+      ],
+      "style": "ball",
+      "step": 4
+     },
+     {
+      "from": "P2",
+      "to": "P2",
+      "style": "movement",
+      "step": 5
+     }
+    ]
+   }
+  },
+  "chip-return-short-cross-court-against-serve-and-volley": {
+   "note": "The serve now bounces in the returner's deuce box while the server follows it in; the returner chips to the hoop and moves to cover the volley.",
+   "before": {
+    "court": "full",
+    "players": [
+     {
+      "id": "P1",
+      "x": 0.46,
+      "y": -0.03,
+      "label": "Server"
+     },
+     {
+      "id": "P2",
+      "x": 0.72,
+      "y": 1.03,
+      "label": "Returner"
+     }
+    ],
+    "equipment": [
+     {
+      "type": "ball basket",
+      "x": 0.38,
+      "y": -0.03
+     },
+     {
+      "type": "hoop",
+      "x": 0.17,
+      "y": 0.44
+     }
+    ],
+    "paths": [
+     {
+      "from": "P1",
+      "to": [
+       0.72,
+       0.4
+      ],
+      "style": "ball",
+      "step": 1
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.4,
+       0.33
+      ],
+      "style": "movement",
+      "step": 1
+     },
+     {
+      "from": "P2",
+      "to": [
+       0.72,
+       0.94
+      ],
+      "style": "movement",
+      "step": 1
+     },
+     {
+      "from": "P2",
+      "to": [
+       0.19,
+       0.44
+      ],
+      "style": "ball",
+      "step": 2
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.25,
+       0.42
+      ],
+      "style": "movement",
+      "step": 2
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.5,
+       0.9
+      ],
+      "style": "ball",
+      "step": 3
+     },
+     {
+      "from": "P1",
+      "to": "P1",
+      "style": "movement",
+      "step": 4
+     },
+     {
+      "from": "P2",
+      "to": "P2",
+      "style": "movement",
+      "step": 4
+     }
+    ]
+   },
+   "after": {
+    "court": "full",
+    "players": [
+     {
+      "id": "P1",
+      "x": 0.46,
+      "y": -0.03,
+      "label": "Server"
+     },
+     {
+      "id": "P2",
+      "x": 0.72,
+      "y": 1.03,
+      "label": "Returner"
+     }
+    ],
+    "equipment": [
+     {
+      "type": "ball basket",
+      "x": 0.38,
+      "y": -0.03
+     },
+     {
+      "type": "hoop",
+      "x": 0.17,
+      "y": 0.44
+     }
+    ],
+    "paths": [
+     {
+      "from": "P1",
+      "to": [
+       0.66,
+       0.7
+      ],
+      "style": "ball",
+      "step": 1
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.4,
+       0.33
+      ],
+      "style": "movement",
+      "step": 1
+     },
+     {
+      "from": "P2",
+      "to": [
+       0.7,
+       0.95
+      ],
+      "style": "movement",
+      "step": 1
+     },
+     {
+      "from": "P2",
+      "to": [
+       0.19,
+       0.44
+      ],
+      "style": "ball",
+      "step": 2
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.25,
+       0.42
+      ],
+      "style": "movement",
+      "step": 2
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.5,
+       0.9
+      ],
+      "style": "ball",
+      "step": 3
+     },
+     {
+      "from": "P2",
+      "to": [
+       0.53,
+       0.93
+      ],
+      "style": "movement",
+      "step": 3
+     },
+     {
+      "from": "P1",
+      "to": "P1",
+      "style": "movement",
+      "step": 4
+     },
+     {
+      "from": "P2",
+      "to": "P2",
+      "style": "movement",
+      "step": 4
+     }
+    ]
+   }
+  },
+  "return-anticipation-read-the-toss": {
+   "note": "The returner now moves out wide for the slice serve, recovers, then moves to the T serve before returning each.",
+   "before": {
+    "court": "full",
+    "players": [
+     {
+      "id": "P1",
+      "x": 0.46,
+      "y": -0.03,
+      "label": "Server"
+     },
+     {
+      "id": "P2",
+      "x": 0.72,
+      "y": 1.03,
+      "label": "Returner"
+     }
+    ],
+    "equipment": [
+     {
+      "type": "ball basket",
+      "x": 0.38,
+      "y": -0.03
+     }
+    ],
+    "paths": [
+     {
+      "from": "P1",
+      "to": [
+       0.85,
+       0.72
+      ],
+      "style": "ball",
+      "step": 1
+     },
+     {
+      "from": "P2",
+      "to": [
+       0.3,
+       0.06
+      ],
+      "style": "ball",
+      "step": 2
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.53,
+       0.74
+      ],
+      "style": "ball",
+      "step": 3
+     },
+     {
+      "from": "P2",
+      "to": [
+       0.5,
+       0.06
+      ],
+      "style": "ball",
+      "step": 4
+     }
+    ]
+   },
+   "after": {
+    "court": "full",
+    "players": [
+     {
+      "id": "P1",
+      "x": 0.46,
+      "y": -0.03,
+      "label": "Server"
+     },
+     {
+      "id": "P2",
+      "x": 0.72,
+      "y": 1.03,
+      "label": "Returner"
+     }
+    ],
+    "equipment": [
+     {
+      "type": "ball basket",
+      "x": 0.38,
+      "y": -0.03
+     }
+    ],
+    "paths": [
+     {
+      "from": "P1",
+      "to": [
+       0.85,
+       0.72
+      ],
+      "style": "ball",
+      "step": 1
+     },
+     {
+      "from": "P2",
+      "to": [
+       0.9,
+       0.97
+      ],
+      "style": "movement",
+      "step": 1
+     },
+     {
+      "from": "P2",
+      "to": [
+       0.3,
+       0.06
+      ],
+      "style": "ball",
+      "step": 2
+     },
+     {
+      "from": "P2",
+      "to": "P2",
+      "style": "movement",
+      "step": 3
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.53,
+       0.74
+      ],
+      "style": "ball",
+      "step": 4
+     },
+     {
+      "from": "P2",
+      "to": [
+       0.59,
+       0.98
+      ],
+      "style": "movement",
+      "step": 4
+     },
+     {
+      "from": "P2",
+      "to": [
+       0.5,
+       0.06
+      ],
+      "style": "ball",
+      "step": 5
+     },
+     {
+      "from": "P2",
+      "to": "P2",
+      "style": "movement",
+      "step": 6
+     }
+    ]
+   }
+  },
+  "serve-and-recover-the-two-ball-serve": {
+   "note": "The server now moves to the backhand corner while the feeder's deep ball is travelling, so they arrive together.",
+   "before": {
+    "court": "full",
+    "paths": [
+     {
+      "to": [
+       0.3,
+       0.32
+      ],
+      "from": "P1",
+      "step": 1,
+      "style": "ball"
+     },
+     {
+      "to": [
+       0.25,
+       0.92
+      ],
+      "from": "F",
+      "step": 1,
+      "style": "feed"
+     },
+     {
+      "to": [
+       0.28,
+       0.96
+      ],
+      "from": "P1",
+      "step": 2,
+      "style": "movement"
+     },
+     {
+      "to": [
+       0.5,
+       0.05
+      ],
+      "from": "P1",
+      "step": 3,
+      "style": "ball"
+     },
+     {
+      "to": "P1",
+      "from": "P1",
+      "step": 4,
+      "style": "movement"
+     }
+    ],
+    "players": [
+     {
+      "x": 0.54,
+      "y": 1.03,
+      "id": "P1",
+      "label": "Server"
+     },
+     {
+      "x": -0.1,
+      "y": 0.56,
+      "id": "F",
+      "label": "Feeder"
+     },
+     {
+      "x": 1.1,
+      "y": 1,
+      "id": "P2",
+      "label": "Queue"
+     }
+    ],
+    "equipment": [
+     {
+      "x": 0.62,
+      "y": 1.03,
+      "type": "ball basket"
+     },
+     {
+      "x": -0.1,
+      "y": 0.63,
+      "type": "ball basket"
+     },
+     {
+      "x": 0.3,
+      "y": 0.084,
+      "type": "throwdown"
+     },
+     {
+      "x": 0.5,
+      "y": 0.084,
+      "type": "throwdown"
+     },
+     {
+      "x": 0.7,
+      "y": 0.084,
+      "type": "throwdown"
+     }
+    ]
+   },
+   "after": {
+    "court": "full",
+    "paths": [
+     {
+      "from": "P1",
+      "to": [
+       0.3,
+       0.32
+      ],
+      "style": "ball",
+      "step": 1
+     },
+     {
+      "from": "F",
+      "to": [
+       0.25,
+       0.92
+      ],
+      "style": "feed",
+      "step": 2
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.28,
+       0.96
+      ],
+      "style": "movement",
+      "step": 2
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.5,
+       0.05
+      ],
+      "style": "ball",
+      "step": 3
+     },
+     {
+      "from": "P1",
+      "to": "P1",
+      "style": "movement",
+      "step": 4
+     }
+    ],
+    "players": [
+     {
+      "x": 0.54,
+      "y": 1.03,
+      "id": "P1",
+      "label": "Server"
+     },
+     {
+      "x": -0.1,
+      "y": 0.56,
+      "id": "F",
+      "label": "Feeder"
+     },
+     {
+      "x": 1.1,
+      "y": 1,
+      "id": "P2",
+      "label": "Queue"
+     }
+    ],
+    "equipment": [
+     {
+      "x": 0.62,
+      "y": 1.03,
+      "type": "ball basket"
+     },
+     {
+      "x": -0.1,
+      "y": 0.63,
+      "type": "ball basket"
+     },
+     {
+      "x": 0.3,
+      "y": 0.084,
+      "type": "throwdown"
+     },
+     {
+      "x": 0.5,
+      "y": 0.084,
+      "type": "throwdown"
+     },
+     {
+      "x": 0.7,
+      "y": 0.084,
+      "type": "throwdown"
+     }
+    ]
+   }
+  },
+  "serve-under-fatigue-ten-after-the-shuttle": {
+   "note": "After the deuce-box serve the server now moves across to the ad side of the centre mark, so the ad-box serve goes diagonally.",
+   "before": {
+    "court": "full",
+    "paths": [
+     {
+      "to": [
+       0.5,
+       0.55
+      ],
+      "from": "P1",
+      "step": 1,
+      "style": "movement"
+     },
+     {
+      "to": "P1",
+      "from": "P1",
+      "step": 2,
+      "style": "movement"
+     },
+     {
+      "to": [
+       0.3,
+       0.32
+      ],
+      "from": "P1",
+      "step": 3,
+      "style": "ball"
+     },
+     {
+      "to": [
+       0.7,
+       0.32
+      ],
+      "from": "P1",
+      "step": 4,
+      "style": "ball"
+     }
+    ],
+    "players": [
+     {
+      "x": 0.54,
+      "y": 1.03,
+      "id": "P1",
+      "label": "Server"
+     }
+    ],
+    "equipment": [
+     {
+      "x": 0.62,
+      "y": 1.03,
+      "type": "ball basket"
+     },
+     {
+      "x": 0.5,
+      "y": 1,
+      "type": "cone"
+     },
+     {
+      "x": 0.5,
+      "y": 0.53,
+      "type": "cone"
+     }
+    ]
+   },
+   "after": {
+    "court": "full",
+    "paths": [
+     {
+      "from": "P1",
+      "to": [
+       0.5,
+       0.55
+      ],
+      "style": "movement",
+      "step": 1
+     },
+     {
+      "from": "P1",
+      "to": "P1",
+      "style": "movement",
+      "step": 2
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.3,
+       0.32
+      ],
+      "style": "ball",
+      "step": 3
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.46,
+       1.03
+      ],
+      "style": "movement",
+      "step": 4
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.7,
+       0.32
+      ],
+      "style": "ball",
+      "step": 5
+     }
+    ],
+    "players": [
+     {
+      "x": 0.54,
+      "y": 1.03,
+      "id": "P1",
+      "label": "Server"
+     }
+    ],
+    "equipment": [
+     {
+      "x": 0.62,
+      "y": 1.03,
+      "type": "ball basket"
+     },
+     {
+      "x": 0.5,
+      "y": 1,
+      "type": "cone"
+     },
+     {
+      "x": 0.5,
+      "y": 0.53,
+      "type": "cone"
+     }
+    ]
+   }
+  },
+  "return-stance-switch-blocked-backhand-full-forehand": {
+   "note": "The returner now moves to each serve: across to the backhand for the first serve down the T, then out to the forehand for the wide second serve, recovering in between.",
+   "before": {
+    "court": "full",
+    "players": [
+     {
+      "id": "P1",
+      "x": 0.46,
+      "y": -0.03,
+      "label": "Server"
+     },
+     {
+      "id": "P2",
+      "x": 0.72,
+      "y": 1.03,
+      "label": "Returner"
+     }
+    ],
+    "equipment": [
+     {
+      "type": "ball basket",
+      "x": 0.38,
+      "y": -0.03
+     },
+     {
+      "type": "throwdown",
+      "x": 0.3,
+      "y": 0.084
+     },
+     {
+      "type": "throwdown",
+      "x": 0.5,
+      "y": 0.084
+     },
+     {
+      "type": "throwdown",
+      "x": 0.7,
+      "y": 0.084
+     }
+    ],
+    "paths": [
+     {
+      "from": "P1",
+      "to": [
+       0.55,
+       0.72
+      ],
+      "style": "ball",
+      "step": 1
+     },
+     {
+      "from": "P2",
+      "to": [
+       0.5,
+       0.06
+      ],
+      "style": "ball",
+      "step": 2
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.84,
+       0.7
+      ],
+      "style": "ball",
+      "step": 3
+     },
+     {
+      "from": "P2",
+      "to": [
+       0.3,
+       0.06
+      ],
+      "style": "ball",
+      "step": 4
+     }
+    ]
+   },
+   "after": {
+    "court": "full",
+    "players": [
+     {
+      "id": "P1",
+      "x": 0.46,
+      "y": -0.03,
+      "label": "Server"
+     },
+     {
+      "id": "P2",
+      "x": 0.72,
+      "y": 1.03,
+      "label": "Returner"
+     }
+    ],
+    "equipment": [
+     {
+      "type": "ball basket",
+      "x": 0.38,
+      "y": -0.03
+     },
+     {
+      "type": "throwdown",
+      "x": 0.3,
+      "y": 0.084
+     },
+     {
+      "type": "throwdown",
+      "x": 0.5,
+      "y": 0.084
+     },
+     {
+      "type": "throwdown",
+      "x": 0.7,
+      "y": 0.084
+     }
+    ],
+    "paths": [
+     {
+      "from": "P1",
+      "to": [
+       0.55,
+       0.72
+      ],
+      "style": "ball",
+      "step": 1
+     },
+     {
+      "from": "P2",
+      "to": [
+       0.6,
+       0.97
+      ],
+      "style": "movement",
+      "step": 1
+     },
+     {
+      "from": "P2",
+      "to": [
+       0.5,
+       0.06
+      ],
+      "style": "ball",
+      "step": 2
+     },
+     {
+      "from": "P2",
+      "to": "P2",
+      "style": "movement",
+      "step": 3
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.84,
+       0.7
+      ],
+      "style": "ball",
+      "step": 4
+     },
+     {
+      "from": "P2",
+      "to": [
+       0.86,
+       0.97
+      ],
+      "style": "movement",
+      "step": 4
+     },
+     {
+      "from": "P2",
+      "to": [
+       0.3,
+       0.06
+      ],
+      "style": "ball",
+      "step": 5
+     },
+     {
+      "from": "P2",
+      "to": "P2",
+      "style": "movement",
+      "step": 6
+     }
+    ]
+   }
+  },
+  "return-reaction-serves-from-the-service-line": {
+   "note": "The returner now recovers to the centre before the second serve, then moves to it as it travels.",
+   "before": {
+    "court": "full",
+    "players": [
+     {
+      "id": "P1",
+      "x": 0.5,
+      "y": 0.23,
+      "label": "Server"
+     },
+     {
+      "id": "P2",
+      "x": 0.5,
+      "y": 1.03,
+      "label": "Returner"
+     }
+    ],
+    "equipment": [
+     {
+      "type": "ball basket",
+      "x": 0.58,
+      "y": 0.23
+     }
+    ],
+    "paths": [
+     {
+      "from": "P1",
+      "to": [
+       0.7,
+       0.7
+      ],
+      "style": "ball",
+      "step": 1
+     },
+     {
+      "from": "P2",
+      "to": [
+       0.65,
+       0.98
+      ],
+      "style": "movement",
+      "step": 1
+     },
+     {
+      "from": "P2",
+      "to": [
+       0.3,
+       0.15
+      ],
+      "style": "ball",
+      "step": 2
+     },
+     {
+      "from": "P2",
+      "to": "P2",
+      "style": "movement",
+      "step": 3
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.3,
+       0.7
+      ],
+      "style": "ball",
+      "step": 3
+     },
+     {
+      "from": "P2",
+      "to": [
+       0.35,
+       0.98
+      ],
+      "style": "movement",
+      "step": 4
+     },
+     {
+      "from": "P2",
+      "to": [
+       0.7,
+       0.15
+      ],
+      "style": "ball",
+      "step": 5
+     },
+     {
+      "from": "P2",
+      "to": "P2",
+      "style": "movement",
+      "step": 6
+     }
+    ]
+   },
+   "after": {
+    "court": "full",
+    "players": [
+     {
+      "id": "P1",
+      "x": 0.5,
+      "y": 0.23,
+      "label": "Server"
+     },
+     {
+      "id": "P2",
+      "x": 0.5,
+      "y": 1.03,
+      "label": "Returner"
+     }
+    ],
+    "equipment": [
+     {
+      "type": "ball basket",
+      "x": 0.58,
+      "y": 0.23
+     }
+    ],
+    "paths": [
+     {
+      "from": "P1",
+      "to": [
+       0.7,
+       0.7
+      ],
+      "style": "ball",
+      "step": 1
+     },
+     {
+      "from": "P2",
+      "to": [
+       0.65,
+       0.98
+      ],
+      "style": "movement",
+      "step": 1
+     },
+     {
+      "from": "P2",
+      "to": [
+       0.3,
+       0.15
+      ],
+      "style": "ball",
+      "step": 2
+     },
+     {
+      "from": "P2",
+      "to": "P2",
+      "style": "movement",
+      "step": 3
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.3,
+       0.7
+      ],
+      "style": "ball",
+      "step": 4
+     },
+     {
+      "from": "P2",
+      "to": [
+       0.35,
+       0.98
+      ],
+      "style": "movement",
+      "step": 4
+     },
+     {
+      "from": "P2",
+      "to": [
+       0.7,
+       0.15
+      ],
+      "style": "ball",
+      "step": 5
+     },
+     {
+      "from": "P2",
+      "to": "P2",
+      "style": "movement",
+      "step": 6
+     }
+    ]
+   }
+  },
+  "volley-footwork-step-across-on-each-volley": {
+   "note": "The volleyer now steps onto the left throwdown for the forehand and the right one for the backhand, as the set-up says, and recovers before each toss.",
+   "before": {
+    "court": "full",
+    "players": [
+     {
+      "id": "F",
+      "x": 0.5,
+      "y": 0.23,
+      "label": "Feeder"
+     },
+     {
+      "id": "P1",
+      "x": 0.5,
+      "y": 0.6,
+      "label": "Volleyer"
+     },
+     {
+      "id": "P2",
+      "x": 0.5,
+      "y": 0.7,
+      "label": "Queue"
+     }
+    ],
+    "equipment": [
+     {
+      "type": "ball basket",
+      "x": 0.58,
+      "y": 0.23
+     },
+     {
+      "type": "throwdown",
+      "x": 0.44,
+      "y": 0.56
+     },
+     {
+      "type": "throwdown",
+      "x": 0.56,
+      "y": 0.56
+     }
+    ],
+    "paths": [
+     {
+      "from": "F",
+      "to": [
+       0.58,
+       0.58
+      ],
+      "style": "feed",
+      "step": 1
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.55,
+       0.57
+      ],
+      "style": "movement",
+      "step": 1
+     },
+     {
+      "from": "P1",
+      "to": "F",
+      "style": "ball",
+      "step": 2
+     },
+     {
+      "from": "P1",
+      "to": "P1",
+      "style": "movement",
+      "step": 3
+     },
+     {
+      "from": "F",
+      "to": [
+       0.42,
+       0.58
+      ],
+      "style": "feed",
+      "step": 3
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.45,
+       0.57
+      ],
+      "style": "movement",
+      "step": 4
+     },
+     {
+      "from": "P1",
+      "to": "F",
+      "style": "ball",
+      "step": 5
+     },
+     {
+      "from": "P1",
+      "to": "P1",
+      "style": "movement",
+      "step": 6
+     }
+    ]
+   },
+   "after": {
+    "court": "full",
+    "players": [
+     {
+      "id": "F",
+      "x": 0.5,
+      "y": 0.23,
+      "label": "Feeder"
+     },
+     {
+      "id": "P1",
+      "x": 0.5,
+      "y": 0.6,
+      "label": "Volleyer"
+     },
+     {
+      "id": "P2",
+      "x": 0.5,
+      "y": 0.7,
+      "label": "Queue"
+     }
+    ],
+    "equipment": [
+     {
+      "type": "ball basket",
+      "x": 0.58,
+      "y": 0.23
+     },
+     {
+      "type": "throwdown",
+      "x": 0.44,
+      "y": 0.56
+     },
+     {
+      "type": "throwdown",
+      "x": 0.56,
+      "y": 0.56
+     }
+    ],
+    "paths": [
+     {
+      "from": "F",
+      "to": [
+       0.56,
+       0.58
+      ],
+      "style": "feed",
+      "step": 1
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.47,
+       0.57
+      ],
+      "style": "movement",
+      "step": 1
+     },
+     {
+      "from": "P1",
+      "to": "F",
+      "style": "ball",
+      "step": 2
+     },
+     {
+      "from": "P1",
+      "to": "P1",
+      "style": "movement",
+      "step": 3
+     },
+     {
+      "from": "F",
+      "to": [
+       0.44,
+       0.58
+      ],
+      "style": "feed",
+      "step": 4
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.53,
+       0.57
+      ],
+      "style": "movement",
+      "step": 4
+     },
+     {
+      "from": "P1",
+      "to": "F",
+      "style": "ball",
+      "step": 5
+     },
+     {
+      "from": "P1",
+      "to": "P1",
+      "style": "movement",
+      "step": 6
+     }
+    ]
+   }
+  },
+  "poach-volley-cross-the-middle-on-the-feed": {
+   "note": "The cross-court drive now ends at the volleyer at the centre-line cone, where the poach is made.",
+   "before": {
+    "court": "full",
+    "players": [
+     {
+      "id": "F",
+      "x": 0.28,
+      "y": 0.03,
+      "label": "Feeder"
+     },
+     {
+      "id": "P1",
+      "x": 0.3,
+      "y": 0.58,
+      "label": "Net player"
+     },
+     {
+      "id": "P2",
+      "x": -0.08,
+      "y": 0.62,
+      "label": "Queue"
+     }
+    ],
+    "equipment": [
+     {
+      "type": "ball basket",
+      "x": 0.2,
+      "y": 0.03
+     },
+     {
+      "type": "cone",
+      "x": 0.5,
+      "y": 0.58
+     },
+     {
+      "type": "cone",
+      "x": 0.69,
+      "y": 0.36
+     }
+    ],
+    "paths": [
+     {
+      "from": "F",
+      "to": [
+       0.62,
+       0.7
+      ],
+      "style": "feed",
+      "step": 1
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.52,
+       0.6
+      ],
+      "style": "movement",
+      "step": 1
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.69,
+       0.36
+      ],
+      "style": "ball",
+      "step": 2
+     },
+     {
+      "from": "P1",
+      "to": "P1",
+      "style": "movement",
+      "step": 3
+     }
+    ]
+   },
+   "after": {
+    "court": "full",
+    "players": [
+     {
+      "id": "F",
+      "x": 0.28,
+      "y": 0.03,
+      "label": "Feeder"
+     },
+     {
+      "id": "P1",
+      "x": 0.3,
+      "y": 0.58,
+      "label": "Net player"
+     },
+     {
+      "id": "P2",
+      "x": -0.08,
+      "y": 0.62,
+      "label": "Queue"
+     }
+    ],
+    "equipment": [
+     {
+      "type": "ball basket",
+      "x": 0.2,
+      "y": 0.03
+     },
+     {
+      "type": "cone",
+      "x": 0.5,
+      "y": 0.58
+     },
+     {
+      "type": "cone",
+      "x": 0.69,
+      "y": 0.36
+     }
+    ],
+    "paths": [
+     {
+      "from": "F",
+      "to": [
+       0.51,
+       0.61
+      ],
+      "style": "feed",
+      "step": 1
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.52,
+       0.6
+      ],
+      "style": "movement",
+      "step": 1
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.69,
+       0.36
+      ],
+      "style": "ball",
+      "step": 2
+     },
+     {
+      "from": "P1",
+      "to": "P1",
+      "style": "movement",
+      "step": 3
+     }
+    ]
+   }
+  },
+  "ready-position-and-split-step-on-the-toss": {
+   "note": "Added the throwdown under the hitter's starting spot.",
+   "before": {
+    "court": "half",
+    "players": [
+     {
+      "id": "F",
+      "x": 0.5,
+      "y": 0.58,
+      "label": "Feeder"
+     },
+     {
+      "id": "P1",
+      "x": 0.5,
+      "y": 0.77,
+      "label": "Hitter"
+     },
+     {
+      "id": "P2",
+      "x": 0.5,
+      "y": 0.87,
+      "label": "Queue"
+     }
+    ],
+    "equipment": [
+     {
+      "type": "ball basket",
+      "x": 0.6,
+      "y": 0.58
+     }
+    ],
+    "paths": [
+     {
+      "from": "F",
+      "to": [
+       0.6,
+       0.78
+      ],
+      "style": "feed",
+      "step": 1
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.58,
+       0.78
+      ],
+      "style": "movement",
+      "step": 1
+     },
+     {
+      "from": "P1",
+      "to": "F",
+      "style": "ball",
+      "step": 2
+     },
+     {
+      "from": "P1",
+      "to": "P1",
+      "style": "movement",
+      "step": 3
+     }
+    ]
+   },
+   "after": {
+    "court": "half",
+    "players": [
+     {
+      "id": "F",
+      "x": 0.5,
+      "y": 0.58,
+      "label": "Feeder"
+     },
+     {
+      "id": "P1",
+      "x": 0.5,
+      "y": 0.77,
+      "label": "Hitter"
+     },
+     {
+      "id": "P2",
+      "x": 0.5,
+      "y": 0.87,
+      "label": "Queue"
+     }
+    ],
+    "equipment": [
+     {
+      "type": "ball basket",
+      "x": 0.6,
+      "y": 0.58
+     },
+     {
+      "type": "throwdown",
+      "x": 0.5,
+      "y": 0.77
+     }
+    ],
+    "paths": [
+     {
+      "from": "F",
+      "to": [
+       0.6,
+       0.78
+      ],
+      "style": "feed",
+      "step": 1
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.58,
+       0.78
+      ],
+      "style": "movement",
+      "step": 1
+     },
+     {
+      "from": "P1",
+      "to": "F",
+      "style": "ball",
+      "step": 2
+     },
+     {
+      "from": "P1",
+      "to": "P1",
+      "style": "movement",
+      "step": 3
+     }
+    ]
+   }
+  },
+  "balance-hold-after-contact": {
+   "note": "Added the throwdown under the hitter's starting spot.",
+   "before": {
+    "court": "half",
+    "players": [
+     {
+      "id": "F",
+      "x": 0.5,
+      "y": 0.58,
+      "label": "Feeder"
+     },
+     {
+      "id": "P1",
+      "x": 0.7,
+      "y": 0.77,
+      "label": "Hitter"
+     },
+     {
+      "id": "P2",
+      "x": 0.7,
+      "y": 0.87,
+      "label": "Judge"
+     }
+    ],
+    "equipment": [
+     {
+      "type": "ball basket",
+      "x": 0.6,
+      "y": 0.58
+     }
+    ],
+    "paths": [
+     {
+      "from": "F",
+      "to": [
+       0.78,
+       0.78
+      ],
+      "style": "feed",
+      "step": 1
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.77,
+       0.78
+      ],
+      "style": "movement",
+      "step": 1
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.35,
+       0.45
+      ],
+      "style": "ball",
+      "step": 2
+     },
+     {
+      "from": "P1",
+      "to": "P1",
+      "style": "movement",
+      "step": 3
+     }
+    ]
+   },
+   "after": {
+    "court": "half",
+    "players": [
+     {
+      "id": "F",
+      "x": 0.5,
+      "y": 0.58,
+      "label": "Feeder"
+     },
+     {
+      "id": "P1",
+      "x": 0.7,
+      "y": 0.77,
+      "label": "Hitter"
+     },
+     {
+      "id": "P2",
+      "x": 0.7,
+      "y": 0.87,
+      "label": "Judge"
+     }
+    ],
+    "equipment": [
+     {
+      "type": "ball basket",
+      "x": 0.6,
+      "y": 0.58
+     },
+     {
+      "type": "throwdown",
+      "x": 0.7,
+      "y": 0.77
+     }
+    ],
+    "paths": [
+     {
+      "from": "F",
+      "to": [
+       0.78,
+       0.78
+      ],
+      "style": "feed",
+      "step": 1
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.77,
+       0.78
+      ],
+      "style": "movement",
+      "step": 1
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.35,
+       0.45
+      ],
+      "style": "ball",
+      "step": 2
+     },
+     {
+      "from": "P1",
+      "to": "P1",
+      "style": "movement",
+      "step": 3
+     }
+    ]
+   }
+  },
+  "random-feed-full-court-coverage-everything-cross-court": {
+   "note": "The hitter now recovers towards the centre first, then moves to the short feed while it travels.",
+   "before": {
+    "court": "full",
+    "players": [
+     {
+      "id": "F",
+      "x": 0.5,
+      "y": 0.03,
+      "label": "Feeder"
+     },
+     {
+      "id": "P1",
+      "x": 0.5,
+      "y": 0.95,
+      "label": "Hitter"
+     },
+     {
+      "id": "P2",
+      "x": 1.1,
+      "y": 0.95,
+      "label": "Queue"
+     }
+    ],
+    "equipment": [
+     {
+      "type": "ball basket",
+      "x": 0.58,
+      "y": 0.03
+     },
+     {
+      "type": "throwdown",
+      "x": 0.3,
+      "y": 0.084
+     },
+     {
+      "type": "throwdown",
+      "x": 0.5,
+      "y": 0.084
+     },
+     {
+      "type": "throwdown",
+      "x": 0.7,
+      "y": 0.084
+     }
+    ],
+    "paths": [
+     {
+      "from": "F",
+      "to": [
+       0.8,
+       0.9
+      ],
+      "style": "feed",
+      "step": 1
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.78,
+       0.94
+      ],
+      "style": "movement",
+      "step": 1
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.25,
+       0.06
+      ],
+      "style": "ball",
+      "step": 2
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.55,
+       0.95
+      ],
+      "style": "movement",
+      "step": 3
+     },
+     {
+      "from": "F",
+      "to": [
+       0.3,
+       0.7
+      ],
+      "style": "feed",
+      "step": 3
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.32,
+       0.74
+      ],
+      "style": "movement",
+      "step": 4
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.75,
+       0.06
+      ],
+      "style": "ball",
+      "step": 5
+     },
+     {
+      "from": "P1",
+      "to": "P1",
+      "style": "movement",
+      "step": 6
+     }
+    ]
+   },
+   "after": {
+    "court": "full",
+    "players": [
+     {
+      "id": "F",
+      "x": 0.5,
+      "y": 0.03,
+      "label": "Feeder"
+     },
+     {
+      "id": "P1",
+      "x": 0.5,
+      "y": 0.95,
+      "label": "Hitter"
+     },
+     {
+      "id": "P2",
+      "x": 1.1,
+      "y": 0.95,
+      "label": "Queue"
+     }
+    ],
+    "equipment": [
+     {
+      "type": "ball basket",
+      "x": 0.58,
+      "y": 0.03
+     },
+     {
+      "type": "throwdown",
+      "x": 0.3,
+      "y": 0.084
+     },
+     {
+      "type": "throwdown",
+      "x": 0.5,
+      "y": 0.084
+     },
+     {
+      "type": "throwdown",
+      "x": 0.7,
+      "y": 0.084
+     }
+    ],
+    "paths": [
+     {
+      "from": "F",
+      "to": [
+       0.8,
+       0.9
+      ],
+      "style": "feed",
+      "step": 1
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.78,
+       0.94
+      ],
+      "style": "movement",
+      "step": 1
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.25,
+       0.06
+      ],
+      "style": "ball",
+      "step": 2
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.55,
+       0.93
+      ],
+      "style": "movement",
+      "step": 3
+     },
+     {
+      "from": "F",
+      "to": [
+       0.3,
+       0.7
+      ],
+      "style": "feed",
+      "step": 4
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.32,
+       0.74
+      ],
+      "style": "movement",
+      "step": 4
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.75,
+       0.06
+      ],
+      "style": "ball",
+      "step": 5
+     },
+     {
+      "from": "P1",
+      "to": "P1",
+      "style": "movement",
+      "step": 6
+     }
+    ]
+   }
+  },
+  "approach-transition-three-steps-then-split": {
+   "note": "The split-step throwdown now sits where the player lands after three steps in, about three metres inside the service line. The set-up text still says 'on the near service line'.",
+   "before": {
+    "court": "full",
+    "players": [
+     {
+      "id": "F",
+      "x": 0.5,
+      "y": 0.03,
+      "label": "Feeder"
+     },
+     {
+      "id": "P1",
+      "x": 0.72,
+      "y": 0.95,
+      "label": "Player"
+     },
+     {
+      "id": "P2",
+      "x": 1.1,
+      "y": 0.95,
+      "label": "Queue"
+     }
+    ],
+    "equipment": [
+     {
+      "type": "ball basket",
+      "x": 0.58,
+      "y": 0.03
+     },
+     {
+      "type": "cone",
+      "x": 0.7,
+      "y": 0.727
+     },
+     {
+      "type": "throwdown",
+      "x": 0.64,
+      "y": 0.769
+     }
+    ],
+    "paths": [
+     {
+      "from": "F",
+      "to": [
+       0.7,
+       0.72
+      ],
+      "style": "feed",
+      "step": 1
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.7,
+       0.74
+      ],
+      "style": "movement",
+      "step": 1
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.75,
+       0.06
+      ],
+      "style": "ball",
+      "step": 2
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.66,
+       0.62
+      ],
+      "style": "movement",
+      "step": 2
+     },
+     {
+      "from": "F",
+      "to": [
+       0.55,
+       0.6
+      ],
+      "style": "feed",
+      "step": 3
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.58,
+       0.6
+      ],
+      "style": "movement",
+      "step": 3
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.3,
+       0.1
+      ],
+      "style": "ball",
+      "step": 4
+     },
+     {
+      "from": "P1",
+      "to": "P1",
+      "style": "movement",
+      "step": 5
+     }
+    ]
+   },
+   "after": {
+    "court": "full",
+    "players": [
+     {
+      "id": "F",
+      "x": 0.5,
+      "y": 0.03,
+      "label": "Feeder"
+     },
+     {
+      "id": "P1",
+      "x": 0.72,
+      "y": 0.95,
+      "label": "Player"
+     },
+     {
+      "id": "P2",
+      "x": 1.1,
+      "y": 0.95,
+      "label": "Queue"
+     }
+    ],
+    "equipment": [
+     {
+      "type": "ball basket",
+      "x": 0.58,
+      "y": 0.03
+     },
+     {
+      "type": "cone",
+      "x": 0.7,
+      "y": 0.727
+     },
+     {
+      "type": "throwdown",
+      "x": 0.65,
+      "y": 0.63
+     }
+    ],
+    "paths": [
+     {
+      "from": "F",
+      "to": [
+       0.7,
+       0.72
+      ],
+      "style": "feed",
+      "step": 1
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.7,
+       0.75
+      ],
+      "style": "movement",
+      "step": 1
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.75,
+       0.06
+      ],
+      "style": "ball",
+      "step": 2
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.65,
+       0.62
+      ],
+      "style": "movement",
+      "step": 2
+     },
+     {
+      "from": "F",
+      "to": [
+       0.55,
+       0.6
+      ],
+      "style": "feed",
+      "step": 3
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.58,
+       0.6
+      ],
+      "style": "movement",
+      "step": 3
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.3,
+       0.1
+      ],
+      "style": "ball",
+      "step": 4
+     },
+     {
+      "from": "P1",
+      "to": "P1",
+      "style": "movement",
+      "step": 5
+     }
+    ]
+   }
+  },
+  "defence-to-offence-reset-then-attack": {
+   "note": "The hitter now recovers first, then moves in to the short ball while it travels.",
+   "before": {
+    "court": "full",
+    "players": [
+     {
+      "id": "F",
+      "x": 0.5,
+      "y": 0.03,
+      "label": "Feeder"
+     },
+     {
+      "id": "P1",
+      "x": 0.5,
+      "y": 0.95,
+      "label": "Hitter"
+     },
+     {
+      "id": "P2",
+      "x": 1.1,
+      "y": 0.95,
+      "label": "Queue"
+     }
+    ],
+    "equipment": [
+     {
+      "type": "ball basket",
+      "x": 0.58,
+      "y": 0.03
+     },
+     {
+      "type": "throwdown",
+      "x": 0.3,
+      "y": 0.084
+     },
+     {
+      "type": "throwdown",
+      "x": 0.5,
+      "y": 0.084
+     },
+     {
+      "type": "throwdown",
+      "x": 0.7,
+      "y": 0.084
+     },
+     {
+      "type": "cone",
+      "x": 0.13,
+      "y": 0.02
+     },
+     {
+      "type": "cone",
+      "x": 0.31,
+      "y": 0.02
+     },
+     {
+      "type": "cone",
+      "x": 0.13,
+      "y": 0.1
+     },
+     {
+      "type": "cone",
+      "x": 0.31,
+      "y": 0.1
+     },
+     {
+      "type": "cone",
+      "x": 0.69,
+      "y": 0.02
+     },
+     {
+      "type": "cone",
+      "x": 0.87,
+      "y": 0.02
+     },
+     {
+      "type": "cone",
+      "x": 0.69,
+      "y": 0.1
+     },
+     {
+      "type": "cone",
+      "x": 0.87,
+      "y": 0.1
+     }
+    ],
+    "paths": [
+     {
+      "from": "F",
+      "to": [
+       0.88,
+       0.96
+      ],
+      "style": "feed",
+      "step": 1
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.86,
+       0.98
+      ],
+      "style": "movement",
+      "step": 1
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.4,
+       0.06
+      ],
+      "style": "ball",
+      "step": 2
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.55,
+       0.94
+      ],
+      "style": "movement",
+      "step": 3
+     },
+     {
+      "from": "F",
+      "to": [
+       0.35,
+       0.7
+      ],
+      "style": "feed",
+      "step": 3
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.36,
+       0.73
+      ],
+      "style": "movement",
+      "step": 4
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.78,
+       0.06
+      ],
+      "style": "ball",
+      "step": 5
+     },
+     {
+      "from": "P1",
+      "to": "P1",
+      "style": "movement",
+      "step": 6
+     }
+    ]
+   },
+   "after": {
+    "court": "full",
+    "players": [
+     {
+      "id": "F",
+      "x": 0.5,
+      "y": 0.03,
+      "label": "Feeder"
+     },
+     {
+      "id": "P1",
+      "x": 0.5,
+      "y": 0.95,
+      "label": "Hitter"
+     },
+     {
+      "id": "P2",
+      "x": 1.1,
+      "y": 0.95,
+      "label": "Queue"
+     }
+    ],
+    "equipment": [
+     {
+      "type": "ball basket",
+      "x": 0.58,
+      "y": 0.03
+     },
+     {
+      "type": "throwdown",
+      "x": 0.3,
+      "y": 0.084
+     },
+     {
+      "type": "throwdown",
+      "x": 0.5,
+      "y": 0.084
+     },
+     {
+      "type": "throwdown",
+      "x": 0.7,
+      "y": 0.084
+     },
+     {
+      "type": "cone",
+      "x": 0.13,
+      "y": 0.02
+     },
+     {
+      "type": "cone",
+      "x": 0.31,
+      "y": 0.02
+     },
+     {
+      "type": "cone",
+      "x": 0.13,
+      "y": 0.1
+     },
+     {
+      "type": "cone",
+      "x": 0.31,
+      "y": 0.1
+     },
+     {
+      "type": "cone",
+      "x": 0.69,
+      "y": 0.02
+     },
+     {
+      "type": "cone",
+      "x": 0.87,
+      "y": 0.02
+     },
+     {
+      "type": "cone",
+      "x": 0.69,
+      "y": 0.1
+     },
+     {
+      "type": "cone",
+      "x": 0.87,
+      "y": 0.1
+     }
+    ],
+    "paths": [
+     {
+      "from": "F",
+      "to": [
+       0.88,
+       0.96
+      ],
+      "style": "feed",
+      "step": 1
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.86,
+       0.98
+      ],
+      "style": "movement",
+      "step": 1
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.4,
+       0.06
+      ],
+      "style": "ball",
+      "step": 2
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.55,
+       0.94
+      ],
+      "style": "movement",
+      "step": 3
+     },
+     {
+      "from": "F",
+      "to": [
+       0.35,
+       0.7
+      ],
+      "style": "feed",
+      "step": 4
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.36,
+       0.73
+      ],
+      "style": "movement",
+      "step": 4
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.78,
+       0.06
+      ],
+      "style": "ball",
+      "step": 5
+     },
+     {
+      "from": "P1",
+      "to": "P1",
+      "style": "movement",
+      "step": 6
+     }
+    ]
+   }
+  },
+  "doubles-serve-and-volley-with-the-poach-signal": {
+   "note": "The net player now intercepts the return as it crosses, and the server switches across to cover the side the net player has left.",
+   "before": {
+    "court": "full",
+    "players": [
+     {
+      "id": "P1",
+      "x": 0.56,
+      "y": 1.03,
+      "label": "Server"
+     },
+     {
+      "id": "P2",
+      "x": 0.3,
+      "y": 0.6,
+      "label": "Net player"
+     },
+     {
+      "id": "P3",
+      "x": 0.3,
+      "y": -0.03,
+      "label": "Returner"
+     },
+     {
+      "id": "P4",
+      "x": 0.72,
+      "y": 0.23,
+      "label": "Ret. partner"
+     }
+    ],
+    "equipment": [
+     {
+      "type": "ball basket",
+      "x": 0.64,
+      "y": 1.03
+     }
+    ],
+    "paths": [
+     {
+      "from": "P1",
+      "to": [
+       0.3,
+       0.32
+      ],
+      "style": "ball",
+      "step": 1
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.6,
+       0.7
+      ],
+      "style": "movement",
+      "step": 1
+     },
+     {
+      "from": "P3",
+      "to": [
+       0.3,
+       0.05
+      ],
+      "style": "movement",
+      "step": 1
+     },
+     {
+      "from": "P3",
+      "to": [
+       0.62,
+       0.68
+      ],
+      "style": "ball",
+      "step": 2
+     },
+     {
+      "from": "P2",
+      "to": [
+       0.52,
+       0.62
+      ],
+      "style": "movement",
+      "step": 2
+     },
+     {
+      "from": "P2",
+      "to": [
+       0.72,
+       0.3
+      ],
+      "style": "ball",
+      "step": 3
+     },
+     {
+      "from": "P1",
+      "to": "P1",
+      "style": "movement",
+      "step": 4
+     },
+     {
+      "from": "P2",
+      "to": "P2",
+      "style": "movement",
+      "step": 4
+     }
+    ]
+   },
+   "after": {
+    "court": "full",
+    "players": [
+     {
+      "id": "P1",
+      "x": 0.56,
+      "y": 1.03,
+      "label": "Server"
+     },
+     {
+      "id": "P2",
+      "x": 0.3,
+      "y": 0.6,
+      "label": "Net player"
+     },
+     {
+      "id": "P3",
+      "x": 0.3,
+      "y": -0.03,
+      "label": "Returner"
+     },
+     {
+      "id": "P4",
+      "x": 0.72,
+      "y": 0.23,
+      "label": "Ret. partner"
+     }
+    ],
+    "equipment": [
+     {
+      "type": "ball basket",
+      "x": 0.64,
+      "y": 1.03
+     }
+    ],
+    "paths": [
+     {
+      "from": "P1",
+      "to": [
+       0.3,
+       0.32
+      ],
+      "style": "ball",
+      "step": 1
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.6,
+       0.7
+      ],
+      "style": "movement",
+      "step": 1
+     },
+     {
+      "from": "P3",
+      "to": [
+       0.3,
+       0.05
+      ],
+      "style": "movement",
+      "step": 1
+     },
+     {
+      "from": "P3",
+      "to": [
+       0.56,
+       0.61
+      ],
+      "style": "ball",
+      "step": 2
+     },
+     {
+      "from": "P2",
+      "to": [
+       0.54,
+       0.6
+      ],
+      "style": "movement",
+      "step": 2
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.34,
+       0.68
+      ],
+      "style": "movement",
+      "step": 2
+     },
+     {
+      "from": "P2",
+      "to": [
+       0.72,
+       0.3
+      ],
+      "style": "ball",
+      "step": 3
+     },
+     {
+      "from": "P1",
+      "to": "P1",
+      "style": "movement",
+      "step": 4
+     },
+     {
+      "from": "P2",
+      "to": "P2",
+      "style": "movement",
+      "step": 4
+     },
+     {
+      "from": "P3",
+      "to": "P3",
+      "style": "movement",
+      "step": 4
+     }
+    ]
+   }
+  },
+  "run-around-forehand-or-neutral-backhand-decide-by-ball-height": {
+   "note": "The player now recovers to the centre mark before the second feed, then moves to it as it travels.",
+   "before": {
+    "court": "full",
+    "players": [
+     {
+      "id": "F",
+      "x": 0.5,
+      "y": 0.03,
+      "label": "Feeder"
+     },
+     {
+      "id": "P1",
+      "x": 0.5,
+      "y": 0.95,
+      "label": "Player"
+     },
+     {
+      "id": "P2",
+      "x": 1.1,
+      "y": 0.95,
+      "label": "Queue"
+     }
+    ],
+    "equipment": [
+     {
+      "type": "ball basket",
+      "x": 0.58,
+      "y": 0.03
+     },
+     {
+      "type": "cone",
+      "x": 0.69,
+      "y": 0.02
+     },
+     {
+      "type": "cone",
+      "x": 0.87,
+      "y": 0.02
+     },
+     {
+      "type": "cone",
+      "x": 0.69,
+      "y": 0.1
+     },
+     {
+      "type": "cone",
+      "x": 0.87,
+      "y": 0.1
+     },
+     {
+      "type": "cone",
+      "x": 0.5,
+      "y": 0.02
+     }
+    ],
+    "paths": [
+     {
+      "from": "F",
+      "to": [
+       0.3,
+       0.9
+      ],
+      "style": "feed",
+      "step": 1
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.22,
+       0.94
+      ],
+      "style": "movement",
+      "step": 1
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.78,
+       0.06
+      ],
+      "style": "ball",
+      "step": 2
+     },
+     {
+      "from": "P1",
+      "to": "P1",
+      "style": "movement",
+      "step": 3
+     },
+     {
+      "from": "F",
+      "to": [
+       0.3,
+       0.9
+      ],
+      "style": "feed",
+      "step": 3
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.32,
+       0.94
+      ],
+      "style": "movement",
+      "step": 4
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.5,
+       0.05
+      ],
+      "style": "ball",
+      "step": 5
+     },
+     {
+      "from": "P1",
+      "to": "P1",
+      "style": "movement",
+      "step": 6
+     }
+    ]
+   },
+   "after": {
+    "court": "full",
+    "players": [
+     {
+      "id": "F",
+      "x": 0.5,
+      "y": 0.03,
+      "label": "Feeder"
+     },
+     {
+      "id": "P1",
+      "x": 0.5,
+      "y": 0.95,
+      "label": "Player"
+     },
+     {
+      "id": "P2",
+      "x": 1.1,
+      "y": 0.95,
+      "label": "Queue"
+     }
+    ],
+    "equipment": [
+     {
+      "type": "ball basket",
+      "x": 0.58,
+      "y": 0.03
+     },
+     {
+      "type": "cone",
+      "x": 0.69,
+      "y": 0.02
+     },
+     {
+      "type": "cone",
+      "x": 0.87,
+      "y": 0.02
+     },
+     {
+      "type": "cone",
+      "x": 0.69,
+      "y": 0.1
+     },
+     {
+      "type": "cone",
+      "x": 0.87,
+      "y": 0.1
+     },
+     {
+      "type": "cone",
+      "x": 0.5,
+      "y": 0.02
+     }
+    ],
+    "paths": [
+     {
+      "from": "F",
+      "to": [
+       0.3,
+       0.9
+      ],
+      "style": "feed",
+      "step": 1
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.22,
+       0.94
+      ],
+      "style": "movement",
+      "step": 1
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.78,
+       0.06
+      ],
+      "style": "ball",
+      "step": 2
+     },
+     {
+      "from": "P1",
+      "to": "P1",
+      "style": "movement",
+      "step": 3
+     },
+     {
+      "from": "F",
+      "to": [
+       0.29,
+       0.91
+      ],
+      "style": "feed",
+      "step": 4
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.33,
+       0.94
+      ],
+      "style": "movement",
+      "step": 4
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.5,
+       0.05
+      ],
+      "style": "ball",
+      "step": 5
+     },
+     {
+      "from": "P1",
+      "to": "P1",
+      "style": "movement",
+      "step": 6
+     }
+    ]
+   }
+  },
+  "sneak-attack-approach-off-the-deep-ball": {
+   "note": "Player B now runs to the approach ball in the far corner and plays the passing shot from there.",
+   "before": {
+    "court": "full",
+    "players": [
+     {
+      "id": "P1",
+      "x": 0.5,
+      "y": 0.95,
+      "label": "Player A"
+     },
+     {
+      "id": "P2",
+      "x": 0.5,
+      "y": 0.05,
+      "label": "Player B"
+     }
+    ],
+    "equipment": [
+     {
+      "type": "throwdown",
+      "x": 0.3,
+      "y": 0.916
+     },
+     {
+      "type": "throwdown",
+      "x": 0.5,
+      "y": 0.916
+     },
+     {
+      "type": "throwdown",
+      "x": 0.7,
+      "y": 0.916
+     },
+     {
+      "type": "throwdown",
+      "x": 0.3,
+      "y": 0.084
+     },
+     {
+      "type": "throwdown",
+      "x": 0.5,
+      "y": 0.084
+     },
+     {
+      "type": "throwdown",
+      "x": 0.7,
+      "y": 0.084
+     },
+     {
+      "type": "ball basket",
+      "x": 1.1,
+      "y": 0.53
+     }
+    ],
+    "paths": [
+     {
+      "from": "P1",
+      "to": "P2",
+      "style": "ball",
+      "step": 1
+     },
+     {
+      "from": "P2",
+      "to": [
+       0.7,
+       0.92
+      ],
+      "style": "ball",
+      "step": 2
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.7,
+       0.9
+      ],
+      "style": "movement",
+      "step": 2
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.75,
+       0.06
+      ],
+      "style": "ball",
+      "step": 3
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.65,
+       0.6
+      ],
+      "style": "movement",
+      "step": 3
+     },
+     {
+      "from": "P2",
+      "to": [
+       0.6,
+       0.62
+      ],
+      "style": "ball",
+      "step": 4
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.2,
+       0.1
+      ],
+      "style": "ball",
+      "step": 5
+     },
+     {
+      "from": "P1",
+      "to": "P1",
+      "style": "movement",
+      "step": 6
+     }
+    ]
+   },
+   "after": {
+    "court": "full",
+    "players": [
+     {
+      "id": "P1",
+      "x": 0.5,
+      "y": 0.95,
+      "label": "Player A"
+     },
+     {
+      "id": "P2",
+      "x": 0.5,
+      "y": 0.05,
+      "label": "Player B"
+     }
+    ],
+    "equipment": [
+     {
+      "type": "throwdown",
+      "x": 0.3,
+      "y": 0.916
+     },
+     {
+      "type": "throwdown",
+      "x": 0.5,
+      "y": 0.916
+     },
+     {
+      "type": "throwdown",
+      "x": 0.7,
+      "y": 0.916
+     },
+     {
+      "type": "throwdown",
+      "x": 0.3,
+      "y": 0.084
+     },
+     {
+      "type": "throwdown",
+      "x": 0.5,
+      "y": 0.084
+     },
+     {
+      "type": "throwdown",
+      "x": 0.7,
+      "y": 0.084
+     },
+     {
+      "type": "ball basket",
+      "x": 1.1,
+      "y": 0.53
+     }
+    ],
+    "paths": [
+     {
+      "from": "P1",
+      "to": "P2",
+      "style": "ball",
+      "step": 1
+     },
+     {
+      "from": "P2",
+      "to": [
+       0.7,
+       0.92
+      ],
+      "style": "ball",
+      "step": 2
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.7,
+       0.9
+      ],
+      "style": "movement",
+      "step": 2
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.75,
+       0.06
+      ],
+      "style": "ball",
+      "step": 3
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.65,
+       0.6
+      ],
+      "style": "movement",
+      "step": 3
+     },
+     {
+      "from": "P2",
+      "to": [
+       0.75,
+       0.06
+      ],
+      "style": "movement",
+      "step": 3
+     },
+     {
+      "from": "P2",
+      "to": [
+       0.62,
+       0.61
+      ],
+      "style": "ball",
+      "step": 4
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.2,
+       0.1
+      ],
+      "style": "ball",
+      "step": 5
+     },
+     {
+      "from": "P1",
+      "to": "P1",
+      "style": "movement",
+      "step": 6
+     },
+     {
+      "from": "P2",
+      "to": "P2",
+      "style": "movement",
+      "step": 6
+     }
+    ]
+   }
+  },
+  "two-cross-one-line": {
+   "note": "Player A now hits two cross-court balls before the down-the-line ball, with B returning each one to A.",
+   "before": {
+    "court": "full",
+    "players": [
+     {
+      "id": "P1",
+      "x": 0.7,
+      "y": 0.95,
+      "label": "A"
+     },
+     {
+      "id": "P2",
+      "x": 0.32,
+      "y": 0.05,
+      "label": "B"
+     }
+    ],
+    "equipment": [],
+    "paths": [
+     {
+      "from": "P2",
+      "to": "P1",
+      "style": "ball",
+      "step": 1
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.3,
+       0.12
+      ],
+      "style": "ball",
+      "step": 2
+     },
+     {
+      "from": "P2",
+      "to": [
+       0.7,
+       0.88
+      ],
+      "style": "ball",
+      "step": 3
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.82,
+       0.1
+      ],
+      "style": "ball",
+      "step": 4
+     },
+     {
+      "from": "P2",
+      "to": [
+       0.82,
+       0.1
+      ],
+      "style": "movement",
+      "step": 4
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.5,
+       0.95
+      ],
+      "style": "movement",
+      "step": 5
+     }
+    ]
+   },
+   "after": {
+    "court": "full",
+    "players": [
+     {
+      "id": "P1",
+      "x": 0.7,
+      "y": 0.95,
+      "label": "A"
+     },
+     {
+      "id": "P2",
+      "x": 0.32,
+      "y": 0.05,
+      "label": "B"
+     }
+    ],
+    "equipment": [],
+    "paths": [
+     {
+      "from": "P2",
+      "to": "P1",
+      "style": "ball",
+      "step": 1
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.3,
+       0.12
+      ],
+      "style": "ball",
+      "step": 2
+     },
+     {
+      "from": "P2",
+      "to": [
+       0.7,
+       0.9
+      ],
+      "style": "ball",
+      "step": 3
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.3,
+       0.1
+      ],
+      "style": "ball",
+      "step": 4
+     },
+     {
+      "from": "P2",
+      "to": [
+       0.7,
+       0.9
+      ],
+      "style": "ball",
+      "step": 5
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.82,
+       0.1
+      ],
+      "style": "ball",
+      "step": 6
+     },
+     {
+      "from": "P2",
+      "to": [
+       0.82,
+       0.1
+      ],
+      "style": "movement",
+      "step": 6
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.5,
+       0.95
+      ],
+      "style": "movement",
+      "step": 7
+     }
+    ]
+   }
+  },
+  "serve-and-return-depth-ladder": {
+   "note": "The returner now stays behind the baseline and returns from there instead of running into the service box.",
+   "before": {
+    "court": "full",
+    "players": [
+     {
+      "id": "P1",
+      "x": 0.58,
+      "y": 0.98,
+      "label": "Server"
+     },
+     {
+      "id": "P2",
+      "x": 0.3,
+      "y": 0.06,
+      "label": "Returner"
+     }
+    ],
+    "equipment": [],
+    "paths": [
+     {
+      "from": "P1",
+      "to": [
+       0.36,
+       0.3
+      ],
+      "style": "ball",
+      "step": 1
+     },
+     {
+      "from": "P2",
+      "to": [
+       0.36,
+       0.3
+      ],
+      "style": "movement",
+      "step": 1
+     },
+     {
+      "from": "P2",
+      "to": [
+       0.7,
+       0.9
+      ],
+      "style": "ball",
+      "step": 2
+     },
+     {
+      "from": "P2",
+      "to": "P2",
+      "style": "movement",
+      "step": 3
+     }
+    ]
+   },
+   "after": {
+    "court": "full",
+    "players": [
+     {
+      "id": "P1",
+      "x": 0.58,
+      "y": 0.98,
+      "label": "Server"
+     },
+     {
+      "id": "P2",
+      "x": 0.3,
+      "y": 0.06,
+      "label": "Returner"
+     }
+    ],
+    "equipment": [],
+    "paths": [
+     {
+      "from": "P1",
+      "to": [
+       0.36,
+       0.3
+      ],
+      "style": "ball",
+      "step": 1
+     },
+     {
+      "from": "P2",
+      "to": [
+       0.7,
+       0.9
+      ],
+      "style": "ball",
+      "step": 2
+     }
+    ]
+   }
+  },
+  "second-serve-only-points": {
+   "note": "The returner now stays behind the baseline, shuffling a step to line up with the serve, then covers the next ball.",
+   "before": {
+    "court": "full",
+    "players": [
+     {
+      "id": "P1",
+      "x": 0.56,
+      "y": 0.98,
+      "label": "Server"
+     },
+     {
+      "id": "P2",
+      "x": 0.34,
+      "y": 0.06,
+      "label": "Returner"
+     }
+    ],
+    "equipment": [],
+    "paths": [
+     {
+      "from": "P1",
+      "to": [
+       0.42,
+       0.28
+      ],
+      "style": "ball",
+      "step": 1
+     },
+     {
+      "from": "P2",
+      "to": [
+       0.42,
+       0.28
+      ],
+      "style": "movement",
+      "step": 1
+     },
+     {
+      "from": "P2",
+      "to": [
+       0.72,
+       0.88
+      ],
+      "style": "ball",
+      "step": 2
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.72,
+       0.88
+      ],
+      "style": "movement",
+      "step": 2
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.2,
+       0.1
+      ],
+      "style": "ball",
+      "step": 3
+     }
+    ]
+   },
+   "after": {
+    "court": "full",
+    "players": [
+     {
+      "id": "P1",
+      "x": 0.56,
+      "y": 0.98,
+      "label": "Server"
+     },
+     {
+      "id": "P2",
+      "x": 0.34,
+      "y": 0.06,
+      "label": "Returner"
+     }
+    ],
+    "equipment": [],
+    "paths": [
+     {
+      "from": "P1",
+      "to": [
+       0.42,
+       0.28
+      ],
+      "style": "ball",
+      "step": 1
+     },
+     {
+      "from": "P2",
+      "to": [
+       0.38,
+       0.07
+      ],
+      "style": "movement",
+      "step": 1
+     },
+     {
+      "from": "P2",
+      "to": [
+       0.72,
+       0.88
+      ],
+      "style": "ball",
+      "step": 2
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.72,
+       0.88
+      ],
+      "style": "movement",
+      "step": 2
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.2,
+       0.1
+      ],
+      "style": "ball",
+      "step": 3
+     },
+     {
+      "from": "P2",
+      "to": [
+       0.22,
+       0.09
+      ],
+      "style": "movement",
+      "step": 3
+     }
+    ]
+   }
+  },
+  "short-ball-approach-and-close": {
+   "note": "The volleyer now closes across to the passing shot in the same step it is played, and volleys it away.",
+   "before": {
+    "court": "full",
+    "players": [
+     {
+      "id": "P1",
+      "x": 0.5,
+      "y": 0.95,
+      "label": "A"
+     },
+     {
+      "id": "P2",
+      "x": 0.5,
+      "y": 0.05,
+      "label": "B"
+     }
+    ],
+    "equipment": [],
+    "paths": [
+     {
+      "from": "P2",
+      "to": [
+       0.6,
+       0.68
+      ],
+      "style": "ball",
+      "step": 1
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.62,
+       0.72
+      ],
+      "style": "movement",
+      "step": 1
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.85,
+       0.08
+      ],
+      "style": "ball",
+      "step": 2
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.66,
+       0.6
+      ],
+      "style": "movement",
+      "step": 2
+     },
+     {
+      "from": "P2",
+      "to": [
+       0.85,
+       0.08
+      ],
+      "style": "movement",
+      "step": 2
+     },
+     {
+      "from": "P2",
+      "to": [
+       0.3,
+       0.62
+      ],
+      "style": "ball",
+      "step": 3
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.32,
+       0.6
+      ],
+      "style": "movement",
+      "step": 4
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.18,
+       0.12
+      ],
+      "style": "ball",
+      "step": 5
+     }
+    ]
+   },
+   "after": {
+    "court": "full",
+    "players": [
+     {
+      "id": "P1",
+      "x": 0.5,
+      "y": 0.95,
+      "label": "A"
+     },
+     {
+      "id": "P2",
+      "x": 0.5,
+      "y": 0.05,
+      "label": "B"
+     }
+    ],
+    "equipment": [],
+    "paths": [
+     {
+      "from": "P2",
+      "to": [
+       0.6,
+       0.68
+      ],
+      "style": "ball",
+      "step": 1
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.62,
+       0.72
+      ],
+      "style": "movement",
+      "step": 1
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.85,
+       0.08
+      ],
+      "style": "ball",
+      "step": 2
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.66,
+       0.6
+      ],
+      "style": "movement",
+      "step": 2
+     },
+     {
+      "from": "P2",
+      "to": [
+       0.85,
+       0.08
+      ],
+      "style": "movement",
+      "step": 2
+     },
+     {
+      "from": "P2",
+      "to": [
+       0.36,
+       0.6
+      ],
+      "style": "ball",
+      "step": 3
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.38,
+       0.6
+      ],
+      "style": "movement",
+      "step": 3
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.18,
+       0.12
+      ],
+      "style": "ball",
+      "step": 4
+     }
+    ]
+   }
+  },
+  "corner-to-corner-chase": {
+   "note": "The first ball now goes to the runner's forehand corner, and the runner recovers to the centre mark in its own step after each shot.",
+   "before": {
+    "court": "full",
+    "players": [
+     {
+      "id": "P1",
+      "x": 0.5,
+      "y": 0.95,
+      "label": "Controller"
+     },
+     {
+      "id": "P2",
+      "x": 0.5,
+      "y": 0.05,
+      "label": "Runner"
+     }
+    ],
+    "equipment": [],
+    "paths": [
+     {
+      "from": "P1",
+      "to": [
+       0.82,
+       0.1
+      ],
+      "style": "ball",
+      "step": 1
+     },
+     {
+      "from": "P2",
+      "to": [
+       0.82,
+       0.1
+      ],
+      "style": "movement",
+      "step": 1
+     },
+     {
+      "from": "P2",
+      "to": [
+       0.5,
+       0.9
+      ],
+      "style": "ball",
+      "step": 2
+     },
+     {
+      "from": "P2",
+      "to": "P2",
+      "style": "movement",
+      "step": 2
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.18,
+       0.1
+      ],
+      "style": "ball",
+      "step": 3
+     },
+     {
+      "from": "P2",
+      "to": [
+       0.18,
+       0.1
+      ],
+      "style": "movement",
+      "step": 3
+     }
+    ]
+   },
+   "after": {
+    "court": "full",
+    "players": [
+     {
+      "id": "P1",
+      "x": 0.5,
+      "y": 0.95,
+      "label": "Controller"
+     },
+     {
+      "id": "P2",
+      "x": 0.5,
+      "y": 0.05,
+      "label": "Runner"
+     }
+    ],
+    "equipment": [],
+    "paths": [
+     {
+      "from": "P1",
+      "to": [
+       0.18,
+       0.1
+      ],
+      "style": "ball",
+      "step": 1
+     },
+     {
+      "from": "P2",
+      "to": [
+       0.21,
+       0.08
+      ],
+      "style": "movement",
+      "step": 1
+     },
+     {
+      "from": "P2",
+      "to": [
+       0.5,
+       0.9
+      ],
+      "style": "ball",
+      "step": 2
+     },
+     {
+      "from": "P2",
+      "to": "P2",
+      "style": "movement",
+      "step": 3
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.82,
+       0.1
+      ],
+      "style": "ball",
+      "step": 4
+     },
+     {
+      "from": "P2",
+      "to": [
+       0.79,
+       0.08
+      ],
+      "style": "movement",
+      "step": 4
+     },
+     {
+      "from": "P2",
+      "to": [
+       0.5,
+       0.9
+      ],
+      "style": "ball",
+      "step": 5
+     },
+     {
+      "from": "P2",
+      "to": "P2",
+      "style": "movement",
+      "step": 6
+     }
+    ]
+   }
+  },
+  "figure-eight-rally": {
+   "note": "Player A now runs back across to the deuce corner for the last down-the-line ball.",
+   "before": {
+    "court": "full",
+    "players": [
+     {
+      "id": "P1",
+      "x": 0.72,
+      "y": 0.95,
+      "label": "Cross"
+     },
+     {
+      "id": "P2",
+      "x": 0.28,
+      "y": 0.05,
+      "label": "Line"
+     }
+    ],
+    "equipment": [],
+    "paths": [
+     {
+      "from": "P1",
+      "to": [
+       0.28,
+       0.1
+      ],
+      "style": "ball",
+      "step": 1
+     },
+     {
+      "from": "P2",
+      "to": [
+       0.28,
+       0.9
+      ],
+      "style": "ball",
+      "step": 2
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.3,
+       0.92
+      ],
+      "style": "movement",
+      "step": 2
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.72,
+       0.1
+      ],
+      "style": "ball",
+      "step": 3
+     },
+     {
+      "from": "P2",
+      "to": [
+       0.72,
+       0.08
+      ],
+      "style": "movement",
+      "step": 3
+     },
+     {
+      "from": "P2",
+      "to": [
+       0.72,
+       0.9
+      ],
+      "style": "ball",
+      "step": 4
+     }
+    ]
+   },
+   "after": {
+    "court": "full",
+    "players": [
+     {
+      "id": "P1",
+      "x": 0.72,
+      "y": 0.95,
+      "label": "Cross"
+     },
+     {
+      "id": "P2",
+      "x": 0.28,
+      "y": 0.05,
+      "label": "Line"
+     }
+    ],
+    "equipment": [],
+    "paths": [
+     {
+      "from": "P1",
+      "to": [
+       0.28,
+       0.1
+      ],
+      "style": "ball",
+      "step": 1
+     },
+     {
+      "from": "P2",
+      "to": [
+       0.28,
+       0.9
+      ],
+      "style": "ball",
+      "step": 2
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.3,
+       0.92
+      ],
+      "style": "movement",
+      "step": 2
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.72,
+       0.1
+      ],
+      "style": "ball",
+      "step": 3
+     },
+     {
+      "from": "P2",
+      "to": [
+       0.72,
+       0.08
+      ],
+      "style": "movement",
+      "step": 3
+     },
+     {
+      "from": "P2",
+      "to": [
+       0.72,
+       0.9
+      ],
+      "style": "ball",
+      "step": 4
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.72,
+       0.93
+      ],
+      "style": "movement",
+      "step": 4
+     }
+    ]
+   }
+  },
+  "alley-bonus-doubles": {
+   "note": "The returner now moves wide behind the baseline for the wide serve instead of running into the box; the net volley is the alley winner, into the far alley away from both returners.",
+   "before": {
+    "court": "full",
+    "players": [
+     {
+      "id": "P1",
+      "x": 0.68,
+      "y": 0.96,
+      "label": "Server"
+     },
+     {
+      "id": "P2",
+      "x": 0.3,
+      "y": 0.66,
+      "label": "Net"
+     },
+     {
+      "id": "P3",
+      "x": 0.3,
+      "y": 0.06,
+      "label": "Returner"
+     },
+     {
+      "id": "P4",
+      "x": 0.7,
+      "y": 0.3,
+      "label": "Net"
+     }
+    ],
+    "equipment": [],
+    "paths": [
+     {
+      "from": "P1",
+      "to": [
+       0.14,
+       0.3
+      ],
+      "style": "ball",
+      "step": 1
+     },
+     {
+      "from": "P3",
+      "to": [
+       0.14,
+       0.3
+      ],
+      "style": "movement",
+      "step": 1
+     },
+     {
+      "from": "P3",
+      "to": [
+       0.4,
+       0.7
+      ],
+      "style": "ball",
+      "step": 2
+     },
+     {
+      "from": "P2",
+      "to": [
+       0.06,
+       0.2
+      ],
+      "style": "ball",
+      "step": 3
+     }
+    ]
+   },
+   "after": {
+    "court": "full",
+    "players": [
+     {
+      "id": "P1",
+      "x": 0.68,
+      "y": 0.96,
+      "label": "Server"
+     },
+     {
+      "id": "P2",
+      "x": 0.3,
+      "y": 0.66,
+      "label": "Net"
+     },
+     {
+      "id": "P3",
+      "x": 0.3,
+      "y": 0.06,
+      "label": "Returner"
+     },
+     {
+      "id": "P4",
+      "x": 0.7,
+      "y": 0.3,
+      "label": "Net"
+     }
+    ],
+    "equipment": [],
+    "paths": [
+     {
+      "from": "P1",
+      "to": [
+       0.16,
+       0.3
+      ],
+      "style": "ball",
+      "step": 1
+     },
+     {
+      "from": "P3",
+      "to": [
+       0.14,
+       0.08
+      ],
+      "style": "movement",
+      "step": 1
+     },
+     {
+      "from": "P3",
+      "to": [
+       0.4,
+       0.7
+      ],
+      "style": "ball",
+      "step": 2
+     },
+     {
+      "from": "P2",
+      "to": [
+       0.93,
+       0.22
+      ],
+      "style": "ball",
+      "step": 3
+     }
+    ]
+   }
+  },
+  "first-strike-handicap-duel": {
+   "note": "The returner now moves wide behind the baseline for the wide serve, and the server hits the next ball into the open court.",
+   "before": {
+    "court": "full",
+    "players": [
+     {
+      "id": "P1",
+      "x": 0.58,
+      "y": 0.98,
+      "label": "Server"
+     },
+     {
+      "id": "P2",
+      "x": 0.34,
+      "y": 0.05,
+      "label": "Returner"
+     }
+    ],
+    "equipment": [],
+    "paths": [
+     {
+      "from": "P1",
+      "to": [
+       0.2,
+       0.3
+      ],
+      "style": "ball",
+      "step": 1
+     },
+     {
+      "from": "P2",
+      "to": [
+       0.22,
+       0.28
+      ],
+      "style": "movement",
+      "step": 1
+     },
+     {
+      "from": "P2",
+      "to": [
+       0.6,
+       0.86
+      ],
+      "style": "ball",
+      "step": 2
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.6,
+       0.88
+      ],
+      "style": "movement",
+      "step": 2
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.84,
+       0.14
+      ],
+      "style": "ball",
+      "step": 3
+     }
+    ]
+   },
+   "after": {
+    "court": "full",
+    "players": [
+     {
+      "id": "P1",
+      "x": 0.58,
+      "y": 0.98,
+      "label": "Server"
+     },
+     {
+      "id": "P2",
+      "x": 0.34,
+      "y": 0.05,
+      "label": "Returner"
+     }
+    ],
+    "equipment": [],
+    "paths": [
+     {
+      "from": "P1",
+      "to": [
+       0.2,
+       0.3
+      ],
+      "style": "ball",
+      "step": 1
+     },
+     {
+      "from": "P2",
+      "to": [
+       0.1,
+       0.06
+      ],
+      "style": "movement",
+      "step": 1
+     },
+     {
+      "from": "P2",
+      "to": [
+       0.6,
+       0.86
+      ],
+      "style": "ball",
+      "step": 2
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.6,
+       0.88
+      ],
+      "style": "movement",
+      "step": 2
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.84,
+       0.14
+      ],
+      "style": "ball",
+      "step": 3
+     }
+    ]
+   }
+  },
+  "three-corner-recovery-grind": {
+   "note": "All three corners are now played in order: deuce corner, ad corner, then the short ball, each returned down the middle with a recovery through the centre mark.",
+   "before": {
+    "court": "full",
+    "players": [
+     {
+      "id": "P1",
+      "x": 0.5,
+      "y": 0.95,
+      "label": "Worker"
+     },
+     {
+      "id": "P2",
+      "x": 0.5,
+      "y": 0.05,
+      "label": "Controller"
+     }
+    ],
+    "equipment": [],
+    "paths": [
+     {
+      "from": "P2",
+      "to": [
+       0.82,
+       0.9
+      ],
+      "style": "ball",
+      "step": 1
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.82,
+       0.92
+      ],
+      "style": "movement",
+      "step": 1
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.5,
+       0.12
+      ],
+      "style": "ball",
+      "step": 2
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.5,
+       0.95
+      ],
+      "style": "movement",
+      "step": 3
+     },
+     {
+      "from": "P2",
+      "to": [
+       0.18,
+       0.9
+      ],
+      "style": "ball",
+      "step": 4
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.18,
+       0.92
+      ],
+      "style": "movement",
+      "step": 4
+     },
+     {
+      "from": "P2",
+      "to": [
+       0.6,
+       0.66
+      ],
+      "style": "ball",
+      "step": 5
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.6,
+       0.68
+      ],
+      "style": "movement",
+      "step": 5
+     }
+    ]
+   },
+   "after": {
+    "court": "full",
+    "players": [
+     {
+      "id": "P1",
+      "x": 0.5,
+      "y": 0.95,
+      "label": "Worker"
+     },
+     {
+      "id": "P2",
+      "x": 0.5,
+      "y": 0.05,
+      "label": "Controller"
+     }
+    ],
+    "equipment": [],
+    "paths": [
+     {
+      "from": "P2",
+      "to": [
+       0.82,
+       0.9
+      ],
+      "style": "ball",
+      "step": 1
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.82,
+       0.92
+      ],
+      "style": "movement",
+      "step": 1
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.5,
+       0.12
+      ],
+      "style": "ball",
+      "step": 2
+     },
+     {
+      "from": "P1",
+      "to": "P1",
+      "style": "movement",
+      "step": 3
+     },
+     {
+      "from": "P2",
+      "to": [
+       0.18,
+       0.9
+      ],
+      "style": "ball",
+      "step": 4
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.18,
+       0.92
+      ],
+      "style": "movement",
+      "step": 4
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.5,
+       0.12
+      ],
+      "style": "ball",
+      "step": 5
+     },
+     {
+      "from": "P1",
+      "to": "P1",
+      "style": "movement",
+      "step": 6
+     },
+     {
+      "from": "P2",
+      "to": [
+       0.6,
+       0.66
+      ],
+      "style": "ball",
+      "step": 7
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.6,
+       0.7
+      ],
+      "style": "movement",
+      "step": 7
+     },
+     {
+      "from": "P1",
+      "to": [
+       0.5,
+       0.12
+      ],
+      "style": "ball",
+      "step": 8
+     },
+     {
+      "from": "P1",
+      "to": "P1",
+      "style": "movement",
+      "step": 9
+     }
+    ]
+   }
+  }
+ }
+}

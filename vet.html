@@ -106,6 +106,28 @@
   .diag-none { margin-top: 20px; padding: 16px; border-radius: var(--r-btn); background: var(--s2); color: var(--t2); }
   .diag-warn { font-size: 13px; color: var(--danger); margin-top: 8px; }
 
+  /* pins the reviewer drops on the diagram */
+  .diag-svg-wrap.marking { outline: 2px solid var(--accent); outline-offset: -2px; cursor: crosshair; }
+  .pins { margin-top: 12px; }
+  .pin-row { display: flex; align-items: center; gap: 8px; }
+  .pin-row + .pin-row { margin-top: 8px; }
+  .pin-n {
+    flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center;
+    background: var(--danger); color: var(--on-accent); font-size: 13px; font-weight: 600;
+  }
+  .pin-row .text-input { flex: 1; min-width: 0; height: 44px; padding: 0 12px; }
+  .pin-del { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border-radius: var(--r-ctl); color: var(--t3); transition: background-color .15s var(--ease); }
+  .pin-del:active { background: var(--s3); }
+  .pin-del svg { width: 18px; height: 18px; }
+  .pin-add {
+    display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 12px;
+    border-radius: var(--r-seg); border: 1px solid var(--line-2); font-size: 13px; font-weight: 500;
+    transition: background-color .15s var(--ease), border-color .15s var(--ease), color .15s var(--ease);
+  }
+  .pin-row + .pin-add { margin-top: 12px; }
+  .pin-add svg { width: 16px; height: 16px; }
+  .pin-add.on { background: var(--accent-soft); border-color: var(--accent-line); color: var(--accent-ink); }
+
   /* the diagram check from drills/diagram-audit.json */
   .audit { margin-top: 12px; padding: 12px 16px; border-radius: var(--r-btn); }
   .audit svg { width: 16px; height: 16px; flex: none; }
@@ -301,6 +323,8 @@ const DIAG_FULL_W = 760; // as in index.html: narrower courts draw narrower, so 
 const ICON = {
   check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>',
   alert: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12.5"/><line x1="12" y1="16" x2="12" y2="16"/></svg>',
+  pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>',
+  x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>',
   redraw: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.4 3.6a2.1 2.1 0 0 1 3 3L7.4 18.6a2 2 0 0 1-.9.5l-2.9.8.8-2.9a2 2 0 0 1 .5-.9z"/></svg>',
 };
 const fmtDate = (d) => d.toLocaleDateString('en-IE', { day: 'numeric', month: 'short', year: 'numeric' });
@@ -308,6 +332,7 @@ const fmtDate = (d) => d.toLocaleDateString('en-IE', { day: 'numeric', month: 's
 let drills = [], audit = {}, auditDate = null, loadError = null;
 let mode = 'review', order = 'nokit';
 let queue = [], skipped = [], current = null;
+let pins = [], marking = false; // pins on the current drill's diagram, in court coordinates
 
 function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 2200); }
 
@@ -437,6 +462,74 @@ function diagramHtml(d) {
   } catch (e) { return `<p class="diag-warn">The diagram did not render: ${esc(e.message)}</p>`; }
 }
 
+// ── Pins ──────────────────────────────────────────────────
+// A pin is saved in the same court coordinates as court_diagram: x 0–1 across
+// the doubles court, y 0–1 from the far baseline to the near one. In landscape,
+// court-diagram.js draws a court point at canvas (40 + (1 − y)·680, 40 + x·320);
+// these numbers are its MARGIN, COURT_H and COURT_W, for full and half courts.
+const CD = { M: 40, H: 680, W: 320 };
+const SVG_NS = 'http://www.w3.org/2000/svg';
+const r3 = (v) => Math.round(v * 1000) / 1000;
+
+function pinsHtml(d) {
+  if (!d.court_diagram) return '';
+  return '<div class="pins"><div id="pinList"></div><button type="button" class="pin-add" id="pinAdd"></button></div>';
+}
+
+function paintPins() {
+  $('pinList').innerHTML = pins.map((p, i) => `<div class="pin-row">
+    <span class="pin-n num">${i + 1}</span>
+    <input class="text-input pin-note" data-i="${i}" value="${esc(p.note)}" placeholder="What's wrong, or what goes here" aria-label="Note for pin ${i + 1}" enterkeyhint="done">
+    <button type="button" class="pin-del" data-i="${i}" aria-label="Remove pin ${i + 1}">${ICON.x}</button>
+  </div>`).join('');
+  paintMarking();
+  drawPins();
+}
+
+function paintMarking() {
+  const add = $('pinAdd');
+  add.classList.toggle('on', marking);
+  add.setAttribute('aria-pressed', String(marking));
+  add.innerHTML = `${ICON.pin}<span>${marking ? `Tap the court to place pin ${pins.length + 1}` : pins.length ? 'Mark another spot' : 'Mark a spot on the diagram'}</span>`;
+  $('card').querySelector('.diag-svg-wrap')?.classList.toggle('marking', marking);
+}
+
+function drawPins() {
+  const svg = $('card').querySelector('.diag-svg-wrap > svg');
+  if (!svg) return;
+  svg.querySelector('.pp-pins')?.remove();
+  if (!pins.length) return;
+  const g = document.createElementNS(SVG_NS, 'g');
+  g.setAttribute('class', 'pp-pins');
+  g.setAttribute('aria-hidden', 'true');
+  g.style.pointerEvents = 'none';
+  pins.forEach((p, i) => {
+    const cx = CD.M + (1 - p.y) * CD.H, cy = CD.M + p.x * CD.W;
+    const c = document.createElementNS(SVG_NS, 'circle');
+    Object.entries({ cx, cy, r: 19, 'stroke-width': 3 }).forEach(([k, v]) => c.setAttribute(k, v));
+    c.style.cssText = 'fill: var(--danger); stroke: var(--on-accent)';
+    const t = document.createElementNS(SVG_NS, 'text');
+    Object.entries({ x: cx, y: cy, 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': 22, 'font-weight': 600 }).forEach(([k, v]) => t.setAttribute(k, v));
+    t.style.cssText = 'fill: var(--on-accent); font-family: inherit';
+    t.textContent = String(i + 1);
+    g.append(c, t);
+  });
+  svg.appendChild(g);
+}
+
+function dropPin(e, wrap) {
+  const svg = wrap.querySelector('svg');
+  const m = svg && svg.getScreenCTM();
+  if (!m) return;
+  const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse());
+  pins.push({ x: r3((p.y - CD.M) / CD.W), y: r3(1 - (p.x - CD.M) / CD.H), note: '' });
+  marking = false;
+  setSwitch($('diagOkRow'), false); // a pin means something on the diagram is off
+  paintPins();
+  const inputs = $('pinList').querySelectorAll('.pin-note');
+  inputs[inputs.length - 1]?.focus({ preventScroll: true });
+}
+
 function auditHtml(d) {
   const a = auditFor(d);
   if (!a) return '';
@@ -495,6 +588,7 @@ function paint() {
       <div><dt>Kit</dt><dd>${d.equipment && d.equipment.length ? esc(cap(d.equipment.join(', '))) : 'None'}</dd></div>
     </dl>
     ${diagramHtml(d)}
+    ${pinsHtml(d)}
     ${auditHtml(d)}
     <h3 class="d-h">Set-up</h3><p class="d-p">${esc(d.setup)}</p>
     <h3 class="d-h">How it runs</h3><ol class="d-list">${(d.instructions || []).map((s) => `<li>${esc(s)}</li>`).join('')}</ol>
@@ -510,6 +604,10 @@ function paint() {
     $('note').focus({ preventScroll: true });
     $('note').scrollIntoView({ block: 'center', behavior: 'smooth' });
   });
+
+  pins = (Array.isArray(d.diagram_marks) ? d.diagram_marks : []).map((p) => ({ x: p.x, y: p.y, note: p.note || '' }));
+  marking = false;
+  if (d.court_diagram) paintPins();
 
   $('diagOkRow').hidden = !d.court_diagram;
   // an earlier "diagram doesn't match" was about the old drawing, so a redrawn one starts on
@@ -541,6 +639,7 @@ function setSeg(seg, btn) {
 function formPatch() {
   return {
     diagram_ok: current.court_diagram ? $('diagOkRow').classList.contains('on') : null,
+    diagram_marks: current.court_diagram && pins.length ? pins.map((p, i) => ({ n: i + 1, x: p.x, y: p.y, note: p.note.trim() || null })) : null,
     equipment_level: $('kitSeg').querySelector('button.on')?.dataset.k || 'none',
     needs_feeder: $('feederRow').classList.contains('on'),
     styles: [...$('styleChips').querySelectorAll('button.on')].map((c) => c.dataset.s),
@@ -594,6 +693,19 @@ $('orderSeg').addEventListener('click', (e) => {
   buildQueue();
 });
 $('note').addEventListener('input', fitNote);
+// the card is rebuilt for each drill, so its pin controls are handled here
+$('card').addEventListener('click', (e) => {
+  if (e.target.closest('#pinAdd')) { marking = !marking; paintMarking(); return; }
+  const del = e.target.closest('.pin-del');
+  if (del) { pins.splice(Number(del.dataset.i), 1); paintPins(); return; }
+  const wrap = e.target.closest('.diag-svg-wrap');
+  if (wrap && marking) dropPin(e, wrap);
+});
+$('card').addEventListener('input', (e) => {
+  const t = e.target.closest('.pin-note');
+  if (t && pins[Number(t.dataset.i)]) pins[Number(t.dataset.i)].note = t.value;
+});
+$('card').addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.classList.contains('pin-note')) e.target.blur(); });
 $('kitSeg').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) setKit(b.dataset.k); });
 $('styleChips').addEventListener('click', (e) => {
   const b = e.target.closest('button'); if (!b) return;
@@ -604,6 +716,7 @@ document.addEventListener('keydown', (e) => {
   if (e.metaKey || e.ctrlKey || e.altKey) return;
   if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
   if ($('form').hidden) return;
+  if (e.key === 'Escape' && marking) { marking = false; paintMarking(); return; }
   if (e.key === 'a' || e.key === 'A') decide(true);
   if (e.key === 'n' || e.key === 'N') decide(false);
   if (e.key === 's' || e.key === 'S') skip();

@@ -117,6 +117,7 @@
   .audit.wrong .au-head { color: var(--danger); }
   .audit p { font-size: 15px; margin-top: 4px; }
   .audit .au-stale { font-size: 13px; color: var(--t3); }
+  .audit.redrawn .au-head svg { color: var(--accent-ink); }
   .au-use {
     height: 36px; margin-top: 12px; padding: 0 12px; border-radius: var(--r-seg); border: 1px solid var(--line-2);
     font-size: 13px; font-weight: 500; transition: background-color .15s var(--ease);
@@ -233,6 +234,7 @@
     <div class="field-lab">Queue</div>
     <div class="seg" id="queueSeg" role="tablist">
       <button type="button" class="on" data-q="review" role="tab" aria-selected="true">To review<span class="n num" id="nReview"></span></button>
+      <button type="button" data-q="redrawn" role="tab" aria-selected="false">Redrawn<span class="n num" id="nRedrawn"></span></button>
       <button type="button" data-q="flags" role="tab" aria-selected="false">Diagram flags<span class="n num" id="nFlags"></span></button>
     </div>
     <div id="orderWrap">
@@ -299,7 +301,9 @@ const DIAG_FULL_W = 760; // as in index.html: narrower courts draw narrower, so 
 const ICON = {
   check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>',
   alert: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12.5"/><line x1="12" y1="16" x2="12" y2="16"/></svg>',
+  redraw: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.4 3.6a2.1 2.1 0 0 1 3 3L7.4 18.6a2 2 0 0 1-.9.5l-2.9.8.8-2.9a2 2 0 0 1 .5-.9z"/></svg>',
 };
+const fmtDate = (d) => d.toLocaleDateString('en-IE', { day: 'numeric', month: 'short', year: 'numeric' });
 
 let drills = [], audit = {}, auditDate = null, loadError = null;
 let mode = 'review', order = 'nokit';
@@ -331,6 +335,11 @@ function auditFor(d) {
 }
 const isFlagged = (d) => { const a = auditFor(d); return !!a && !a.stale && (a.v === 'check' || a.v === 'wrong'); };
 const toReview = (d) => !d.is_vetted && !d.reviewed_at;
+// A drill whose diagram was redrawn after the check carries the date in
+// `fixed`. A review from before that date was of the old drawing.
+const fixedAt = (a) => (a && a.fixed ? new Date(`${a.fixed}T00:00:00`) : null);
+const reviewedBeforeFix = (d) => { const f = fixedAt(auditFor(d)); return !!f && !!d.reviewed_at && new Date(d.reviewed_at) < f; };
+const toRecheck = (d) => { const a = auditFor(d); return !!a && !!a.fixed && (!d.reviewed_at || reviewedBeforeFix(d)); };
 
 async function loadAudit() {
   try {
@@ -381,6 +390,10 @@ function buildQueue() {
     // wrong before worth-a-look, and drills already in the app first
     const rank = (d) => (auditFor(d).v === 'wrong' ? 0 : 2) + (d.is_vetted ? 0 : 1);
     list = drills.filter(isFlagged).sort((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name));
+  } else if (mode === 'redrawn') {
+    // drills already in the app first, then ones marked needs work, then the rest
+    const rank = (d) => (d.is_vetted ? 0 : d.reviewed_at ? 1 : 2);
+    list = drills.filter(toRecheck).sort((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name));
   } else {
     list = drills.filter(toReview).sort((a, b) => priority(a) - priority(b) || a.name.localeCompare(b.name));
   }
@@ -402,7 +415,13 @@ function paintCounts() {
   $('stats').innerHTML = `<span><span class="num">${vetted}</span> approved · <span class="num">${reviewN}</span> to review</span><span><span class="num">${total}</span> drills</span>`;
   $('bar').style.transform = `scaleX(${total ? vetted / total : 0})`;
   $('nReview').textContent = reviewN;
-  $('nFlags').textContent = drills.filter(isFlagged).length;
+  // a queue with nothing in it only shows while it is open
+  const counts = { redrawn: drills.filter(toRecheck).length, flags: drills.filter(isFlagged).length };
+  $('nRedrawn').textContent = counts.redrawn;
+  $('nFlags').textContent = counts.flags;
+  $('queueSeg').querySelectorAll('button[data-q]').forEach((b) => {
+    if (b.dataset.q in counts) b.hidden = !counts[b.dataset.q] && mode !== b.dataset.q;
+  });
 }
 
 function diagramHtml(d) {
@@ -421,7 +440,16 @@ function diagramHtml(d) {
 function auditHtml(d) {
   const a = auditFor(d);
   if (!a) return '';
-  const when = auditDate ? new Date(`${auditDate}T12:00:00`).toLocaleDateString('en-IE', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+  const when = auditDate ? fmtDate(new Date(`${auditDate}T12:00:00`)) : '';
+  if (a.fixed) {
+    const note = (a.n || '').replace(/^Redrawn after the check:\s*/, '');
+    return `<div class="audit flag redrawn">
+      <div class="au-head">${ICON.redraw}Redrawn on ${fmtDate(fixedAt(a))}</div>
+      ${note ? `<p>${esc(note)}</p>` : ''}
+      ${a.stale ? '<p class="au-stale">The diagram has changed again since</p>' : ''}
+      ${reviewedBeforeFix(d) ? `<p class="au-stale">Your review on ${fmtDate(new Date(d.reviewed_at))} was of the old diagram</p>` : ''}
+    </div>`;
+  }
   if (a.v === 'ok') {
     return `<div class="audit ok">${ICON.check}<span>${a.stale ? 'An earlier version of this diagram matched the text' : 'Diagram check: matches the text'}</span></div>`;
   }
@@ -446,6 +474,7 @@ function paint() {
     $('card').hidden = true; $('form').hidden = true; $('actions').hidden = true; $('done').hidden = false;
     if (loadError) { $('doneTitle').textContent = 'Could not load drills'; $('doneSub').textContent = loadError; }
     else if (mode === 'flags') { $('doneTitle').textContent = 'No flagged diagrams left'; $('doneSub').textContent = 'You have seen every drill the diagram check flagged'; }
+    else if (mode === 'redrawn') { $('doneTitle').textContent = 'No redrawn diagrams left'; $('doneSub').textContent = 'You have reviewed every diagram since it was redrawn'; }
     else { $('doneTitle').textContent = 'All caught up'; $('doneSub').textContent = 'No drills left to review'; }
     return;
   }
@@ -483,7 +512,8 @@ function paint() {
   });
 
   $('diagOkRow').hidden = !d.court_diagram;
-  setSwitch($('diagOkRow'), d.court_diagram ? (d.diagram_ok ?? true) : false);
+  // an earlier "diagram doesn't match" was about the old drawing, so a redrawn one starts on
+  setSwitch($('diagOkRow'), d.court_diagram ? (reviewedBeforeFix(d) ? true : (d.diagram_ok ?? true)) : false);
   setSwitch($('feederRow'), !!d.needs_feeder);
   setKit(d.equipment_level || 'none');
   $('note').value = d.review_note || '';
@@ -555,7 +585,7 @@ $('skipBtn').addEventListener('click', skip);
 $('queueSeg').addEventListener('click', (e) => {
   const b = e.target.closest('button'); if (!b || b.dataset.q === mode) return;
   mode = b.dataset.q; setSeg($('queueSeg'), b);
-  $('orderWrap').hidden = mode === 'flags';
+  $('orderWrap').hidden = mode !== 'review';
   buildQueue();
 });
 $('orderSeg').addEventListener('click', (e) => {

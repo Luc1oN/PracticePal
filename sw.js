@@ -51,12 +51,13 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return; // fonts/Supabase/Anthropic — always go live
 
-  // Scripts change with the app: fetch fresh when online, cached when not,
-  // so a new renderer never sits frozen behind an old cache.
+  // Scripts and data files change with the app: fetch fresh when online,
+  // cached when not, so a new renderer or the diagram check never sits
+  // frozen behind an old cache.
   // Only the app itself is stored as the shell. Other pages in scope (the
   // drill review page) keep their own entry, so opening one never replaces
   // the app that loads offline.
-  if (req.mode === 'navigate' || url.pathname.endsWith('.js')) {
+  if (req.mode === 'navigate' || url.pathname.endsWith('.js') || url.pathname.endsWith('.json')) {
     const isShell = req.mode === 'navigate' && /\/(index\.html)?$/.test(url.pathname);
     const key = isShell ? './index.html' : req;
     event.respondWith(

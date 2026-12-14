@@ -3,132 +3,345 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#081F17">
 <title>PracticePal · Drill review</title>
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&display=swap" rel="stylesheet">
 <style>
+  /* Tokens and components follow index.html so this page reads as part of the app */
   :root {
-    --bg0: #081F17; --bg1: #0C2A1E; --chalk: #F7F3E8; --chalk-muted: #C2CDBA; --chalk-faint: #8A9C8C; --chalk-soft: #D8DFD1;
-    --purple: #57268B; --purple-hi: #A374DC; --gold: #C9A445; --gold-hi: #E8CF86; --lawn: #63B57F; --red: #E28A73;
-    --glass-hi: rgba(247,243,232,0.06); --glass-lo: rgba(247,243,232,0.015); --stroke: rgba(247,243,232,0.10); --stroke-soft: rgba(247,243,232,0.07);
+    --bg: #081F17; --s1: #0F2A20; --s2: #17382B; --s3: #24493A;
+    --line: rgba(244,241,232,.08); --line-2: rgba(244,241,232,.14);
+    --t1: #F4F1E8; --t2: #B3C0B5; --t3: #8C9C8F;
+    --accent: #DFF25E; --accent-ink: #DFF25E; --accent-soft: rgba(223,242,94,.08); --accent-line: rgba(223,242,94,.24);
+    --on-accent: #0B1F14;
+    --danger: #F08C74; --danger-line: rgba(240,140,116,.4); --danger-soft: rgba(240,140,116,.08);
+    --court: #2C6A4C;
+    --r-btn: 12px; --r-card: 16px; --r-ctl: 10px; --r-seg: 8px;
+    --gutter: 20px;
+    --ease: cubic-bezier(.2,.8,.2,1);
+    /* court-diagram.js reads these */
+    --cd-runoff: #2C6A4C; --cd-surface: #2C6A4C; --cd-line: #F4F1E8; --cd-net: #F4F1E8;
+    --cd-player: #F4F1E8; --cd-player-stroke: #0B1F14; --cd-player-text: #0B1F14;
+    --cd-feeder: #0F2A20; --cd-feeder-stroke: #F4F1E8; --cd-feeder-text: #F4F1E8;
+    --cd-label: #F4F1E8; --cd-halo: #2C6A4C;
+    --cd-ball: #DFF25E; --cd-ball-stroke: #0B1F14; --cd-movement: #F4F1E8; --cd-feed: #DFF25E;
+    --cd-target: #DFF25E; --cd-throwdown: #F4F1E8;
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { background: var(--bg0); }
-  body { font-family: 'Inter', -apple-system, sans-serif; background: var(--bg0); color: var(--chalk); line-height: 1.5; min-height: 100vh; }
-  .frame { max-width: 640px; margin: 0 auto; padding: calc(18px + env(safe-area-inset-top)) 18px 140px; }
-  h1 { font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 24px; }
-  h2 { font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 24px; line-height: 1.15; margin: 4px 0 6px; }
-  .top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
-  .top .who { font-size: 12.5px; color: var(--chalk-faint); }
-  .back { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; margin: -10px 0 2px -6px; padding-right: 8px; font-size: 15px; color: var(--chalk-muted); text-decoration: none; }
-  .back svg { width: 20px; height: 20px; }
-  .card { background: linear-gradient(180deg, var(--glass-hi), var(--glass-lo)); border: 1px solid var(--stroke); border-radius: 16px; padding: 18px; margin-bottom: 14px; }
-  .sub { color: var(--chalk-muted); font-size: 14px; }
-  .lab { font-size: 10.5px; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; color: var(--chalk-faint); margin: 14px 0 5px; }
-  input, textarea, select { width: 100%; font: inherit; color: var(--chalk); background: rgba(4,14,10,.4); border: 1px solid var(--stroke); border-radius: 10px; padding: 11px 13px; }
-  textarea { min-height: 64px; resize: vertical; }
-  .btn { font: inherit; font-weight: 600; cursor: pointer; border-radius: 12px; padding: 13px 14px; border: 1px solid var(--stroke); background: var(--glass-hi); color: var(--chalk); }
-  .btn.primary { background: linear-gradient(180deg, #6A35A8, #4A2180); border-color: rgba(163,116,220,.5); }
-  .btn.approve { background: linear-gradient(180deg, #3E8E5C, #2D6B44); border-color: rgba(99,181,127,.55); }
-  .btn.reject { color: var(--red); border-color: rgba(226,138,115,.45); }
-  .btn:disabled { opacity: .5; cursor: default; }
-  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-  .chip { font-size: 12px; padding: 4px 10px; border-radius: 99px; border: 1px solid var(--stroke); color: var(--chalk-muted); background: var(--glass-hi); }
-  .chip.toggle { cursor: pointer; }
-  .chip.on { border-color: color-mix(in srgb, var(--gold) 65%, transparent); color: var(--gold-hi); background: color-mix(in srgb, var(--gold) 12%, transparent); }
-  .chip.warn { border-color: rgba(226,138,115,.5); color: var(--red); }
-  ol, ul { padding-left: 20px; font-size: 14.5px; color: var(--chalk-soft); }
-  li { margin-bottom: 5px; }
-  p.body { font-size: 14.5px; color: var(--chalk-soft); }
-  .diag { display: grid; place-items: center; padding: 8px 0 4px; }
-  .diag svg { width: min(100%, 300px); height: auto; }
-  .diag-warn { font-size: 12px; color: var(--red); text-align: center; }
-  .progress { height: 6px; border-radius: 99px; background: var(--stroke-soft); overflow: hidden; margin: 6px 0 16px; }
-  .progress i { display: block; height: 100%; background: var(--gold); width: 0; transition: width .3s ease; }
-  .actions { position: fixed; left: 0; right: 0; bottom: 0; padding: 12px 18px calc(14px + env(safe-area-inset-bottom)); background: linear-gradient(180deg, transparent, var(--bg0) 40%); display: flex; gap: 10px; max-width: 640px; margin: 0 auto; }
-  .actions .btn { flex: 1; }
-  .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-  .toast { position: fixed; left: 50%; top: calc(14px + env(safe-area-inset-top)); transform: translateX(-50%); background: var(--chalk); color: var(--bg0); padding: 10px 16px; border-radius: 99px; font-weight: 600; font-size: 14px; opacity: 0; transition: opacity .2s; pointer-events: none; z-index: 9; }
-  .toast.on { opacity: 1; }
-  .err { color: var(--red); font-size: 13.5px; margin-top: 8px; }
-  .kbd { font-size: 12px; color: var(--chalk-faint); text-align: center; margin-top: 8px; }
-  .done { text-align: center; padding: 40px 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  ::selection { background: rgba(223,242,94,.3); color: var(--t1); }
+  :focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; border-radius: 6px; }
+  html { background: var(--bg); }
+  body {
+    font-family: 'Archivo', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    font-size: 15px; line-height: 1.45; background: var(--bg); color: var(--t1);
+    min-height: 100vh; overflow-x: hidden; -webkit-font-smoothing: antialiased;
+  }
+  button, input, textarea { font: inherit; color: inherit; }
+  button { background: none; border: 0; cursor: pointer; text-align: inherit; }
+  a { color: inherit; }
   [hidden] { display: none !important; }
+  .num { font-stretch: 78%; font-variant-numeric: tabular-nums; }
+  .frame { max-width: 560px; margin: 0 auto; padding: env(safe-area-inset-top) var(--gutter) calc(112px + env(safe-area-inset-bottom)); }
+
+  .navbar { display: flex; align-items: center; height: 52px; margin: 0 -12px; }
+  .nav-back { display: flex; align-items: center; gap: 2px; height: 44px; padding: 0 12px 0 4px; border-radius: 22px; font-size: 17px; text-decoration: none; }
+  .nav-back svg { width: 28px; height: 28px; }
+  .page-title { font-size: 28px; line-height: 1.15; font-weight: 600; letter-spacing: -.01em; margin-top: 8px; }
+  .who { font-size: 13px; color: var(--t3); margin-top: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  .card { background: var(--s1); border: 1px solid var(--line); border-radius: var(--r-card); }
+  .field-lab { display: flex; align-items: baseline; gap: 8px; font-size: 13px; font-weight: 500; color: var(--t2); margin: 24px 0 8px; }
+  .field-lab span { font-weight: 400; color: var(--t3); }
+
+  /* buttons */
+  .btn-primary, .btn-secondary, .btn-danger {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    width: 100%; height: 52px; padding: 0 16px; border-radius: var(--r-btn);
+    font-size: 17px; font-weight: 600; text-align: center; text-decoration: none; white-space: nowrap;
+    transition: transform .15s var(--ease), background-color .15s var(--ease), opacity .15s var(--ease);
+  }
+  .btn-primary { background: var(--accent); color: var(--on-accent); }
+  .btn-secondary { border: 1px solid var(--line-2); color: var(--t1); font-weight: 500; }
+  .btn-danger { border: 1px solid var(--danger-line); color: var(--danger); font-weight: 500; }
+  .btn-primary:active, .btn-secondary:active, .btn-danger:active { transform: scale(.98); }
+  .btn-primary:disabled, .btn-secondary:disabled, .btn-danger:disabled { opacity: .5; cursor: default; }
+
+  /* progress */
+  .stats { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-top: 24px; font-size: 13px; color: var(--t2); }
+  .progress { height: 4px; margin-top: 8px; border-radius: 2px; background: var(--s2); overflow: hidden; }
+  .progress i { display: block; height: 100%; background: var(--accent); transform-origin: left; transform: scaleX(0); transition: transform .3s var(--ease); }
+
+  /* segmented controls */
+  .seg {
+    display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 2px; padding: 2px;
+    background: var(--s1); border: 1px solid var(--line); border-radius: var(--r-ctl);
+  }
+  .seg button {
+    height: 36px; padding: 0 4px; border-radius: var(--r-seg); white-space: nowrap; text-align: center;
+    font-size: 13px; font-weight: 500; font-stretch: 92%; color: var(--t2);
+    transition: background-color .15s var(--ease), color .15s var(--ease);
+  }
+  .seg button.on { background: var(--s3); color: var(--t1); }
+  .seg .n { margin-left: 4px; color: var(--t3); }
+  .seg button.on .n { color: var(--t2); }
+  .left { font-size: 13px; color: var(--t3); margin-top: 12px; text-align: right; }
+
+  /* drill */
+  .drill { margin-top: 8px; padding: 20px; }
+  .d-kicker { font-size: 13px; font-weight: 500; color: var(--t2); }
+  .d-title { font-size: 24px; line-height: 1.2; font-weight: 600; letter-spacing: -.01em; margin-top: 4px; }
+  .d-sum { font-size: 15px; color: var(--t2); margin-top: 8px; }
+  .d-status { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; margin-top: 12px; color: var(--accent-ink); }
+  .d-status::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  .d-status.work { color: var(--danger); }
+  .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
+  .facts dt { font-size: 13px; color: var(--t2); }
+  .facts dd { font-size: 15px; margin-top: 2px; }
+  .diag-svg-wrap { margin-top: 20px; border-radius: var(--r-btn); overflow: hidden; background: var(--court); }
+  .diag-svg-wrap > svg { display: block; width: 100%; height: auto; margin: 0 auto; }
+  .diag-none { margin-top: 20px; padding: 16px; border-radius: var(--r-btn); background: var(--s2); color: var(--t2); }
+  .diag-warn { font-size: 13px; color: var(--danger); margin-top: 8px; }
+
+  /* the diagram check from drills/diagram-audit.json */
+  .audit { margin-top: 12px; padding: 12px 16px; border-radius: var(--r-btn); }
+  .audit svg { width: 16px; height: 16px; flex: none; }
+  .audit.ok { display: flex; align-items: center; gap: 8px; padding: 0 4px; font-size: 13px; color: var(--t2); }
+  .audit.ok svg { color: var(--accent-ink); }
+  .au-head { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; }
+  .audit.flag { background: var(--s2); border: 1px solid var(--line-2); }
+  .audit.wrong { background: var(--danger-soft); border: 1px solid var(--danger-line); }
+  .audit.wrong .au-head { color: var(--danger); }
+  .audit p { font-size: 15px; margin-top: 4px; }
+  .audit .au-stale { font-size: 13px; color: var(--t3); }
+  .au-use {
+    height: 36px; margin-top: 12px; padding: 0 12px; border-radius: var(--r-seg); border: 1px solid var(--line-2);
+    font-size: 13px; font-weight: 500; transition: background-color .15s var(--ease);
+  }
+  .au-use:active { background: var(--s3); }
+
+  .d-h { font-size: 15px; font-weight: 600; margin-top: 24px; }
+  .d-p { margin-top: 8px; }
+  .d-list { margin-top: 8px; padding-left: 20px; }
+  .d-list li + li { margin-top: 4px; }
+  .d-list li::marker { color: var(--t3); }
+
+  /* review form */
+  .list-card { padding: 0 16px; }
+  .menu-row {
+    display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px;
+    font-size: 16px; color: var(--t1); text-align: left;
+  }
+  .menu-row + .menu-row { border-top: 1px solid var(--line); }
+  .menu-row .grow { flex: 1; min-width: 0; }
+  .switch { position: relative; flex: none; width: 44px; height: 26px; border-radius: 13px; background: var(--s3); transition: background-color .15s var(--ease); }
+  .switch::after {
+    content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%;
+    background: var(--t1); transition: transform .15s var(--ease), background-color .15s var(--ease);
+  }
+  .on > .switch { background: var(--accent); }
+  .on > .switch::after { transform: translateX(18px); background: var(--on-accent); }
+  .hint { font-size: 13px; color: var(--t3); margin-top: 8px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips button {
+    height: 32px; padding: 0 12px; border-radius: var(--r-seg); border: 1px solid var(--line-2);
+    font-size: 13px; font-weight: 500; color: var(--t2);
+    transition: background-color .15s var(--ease), border-color .15s var(--ease), color .15s var(--ease);
+  }
+  .chips button.on { background: var(--accent-soft); border-color: var(--accent-line); color: var(--accent-ink); }
+  .text-input {
+    width: 100%; height: 48px; padding: 0 16px; border-radius: var(--r-btn); outline: none;
+    background: var(--s1); border: 1px solid var(--line); color: var(--t1);
+    font-size: 16px; /* 16px or more: iOS zooms into smaller fields */
+    transition: border-color .15s var(--ease);
+  }
+  textarea.text-input { height: auto; min-height: 72px; padding: 12px 16px; resize: vertical; line-height: 1.4; }
+  .text-input::placeholder { color: var(--t3); }
+  .text-input:focus { border-color: var(--accent-line); }
+  .kbd { font-size: 13px; color: var(--t3); text-align: center; margin-top: 24px; }
+  @media (hover: none) { .kbd { display: none; } }
+
+  /* sign in and empty states */
+  .auth-card { margin-top: 24px; padding: 24px 20px 20px; border-radius: 20px; }
+  .auth-card h2, .empty-card h2 { font-size: 17px; font-weight: 600; }
+  .auth-card .sub { color: var(--t2); margin: 4px 0 20px; }
+  .auth-lab { display: block; font-size: 13px; font-weight: 500; color: var(--t2); margin-bottom: 8px; }
+  .auth-card .text-input { margin-bottom: 16px; }
+  .auth-err { margin-top: 12px; font-size: 13px; color: var(--danger); }
+  .empty-card { margin-top: 24px; padding: 24px 20px; text-align: center; }
+  .empty-card .ec-icon { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; margin: 0 auto 12px; background: var(--s2); color: var(--t2); }
+  .empty-card .ec-icon svg { width: 22px; height: 22px; }
+  .empty-card p { color: var(--t2); margin-top: 4px; }
+
+  /* pinned actions */
+  .action-bar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+    padding: 12px var(--gutter) calc(12px + env(safe-area-inset-bottom)); background: var(--bg); border-top: 1px solid var(--line);
+  }
+  .ab-row { display: flex; gap: 8px; max-width: 520px; margin: 0 auto; }
+  .ab-row > button { font-size: 16px; }
+  .ab-row .btn-danger { flex: 1; }
+  .ab-row .btn-secondary { flex: 0 0 76px; }
+  .ab-row .btn-primary { flex: 1.25; }
+
+  .toast {
+    position: fixed; left: 50%; bottom: calc(92px + env(safe-area-inset-bottom)); z-index: 95;
+    max-width: min(92vw, 440px); padding: 12px 16px; border-radius: var(--r-btn);
+    background: #F4F1E8; color: #0B1F14; font-size: 14px; font-weight: 500; line-height: 1.35; text-align: center;
+    transform: translate(-50%, 8px); opacity: 0; pointer-events: none;
+    transition: opacity .2s var(--ease), transform .2s var(--ease);
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: opacity .15s ease !important; }
+  }
 </style>
 </head>
 <body>
 <div class="frame">
-  <a class="back" id="backLink" href="./"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>PracticePal</a>
-  <div class="top"><h1>Drill review</h1><span class="who" id="who"></span></div>
+  <nav class="navbar">
+    <a class="nav-back" id="backLink" href="./"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>Profile</a>
+  </nav>
+  <h1 class="page-title">Drill review</h1>
+  <p class="who" id="who" hidden></p>
 
-  <section class="card" id="auth">
+  <section class="card auth-card" id="auth">
     <h2>Sign in</h2>
-    <p class="sub">Only the reviewer account can see and approve drills.</p>
-    <div class="lab">Email</div><input id="email" type="email" autocomplete="email" inputmode="email">
-    <div class="lab">Password</div><input id="password" type="password" autocomplete="current-password">
-    <div style="margin-top:14px"><button class="btn primary" id="signInBtn" style="width:100%">Sign in</button></div>
-    <div class="err" id="authErr" hidden></div>
+    <p class="sub">Only the reviewer account can see and approve drills</p>
+    <label class="auth-lab" for="email">Email</label>
+    <input class="text-input" id="email" type="email" autocomplete="email" inputmode="email">
+    <label class="auth-lab" for="password">Password</label>
+    <input class="text-input" id="password" type="password" autocomplete="current-password">
+    <button class="btn-primary" id="signInBtn">Sign in</button>
+    <p class="auth-err" id="authErr" hidden></p>
   </section>
 
-  <section class="card" id="notReviewer" hidden>
+  <section class="card empty-card" id="notReviewer" hidden>
+    <div class="ec-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
     <h2>Not the reviewer account</h2>
-    <p class="sub">Only the reviewer can see and approve drills, and this account isn't it.</p>
+    <p>Only the reviewer can see and approve drills, and this account isn't it</p>
   </section>
 
   <section id="review" hidden>
-    <div class="row" style="justify-content:space-between">
-      <span class="sub" id="counts"></span>
-      <select id="order" style="width:auto">
-        <option value="nokit">No-kit and two-player first</option>
-        <option value="stroke">Strokes first</option>
-        <option value="any">Any order</option>
-      </select>
+    <div class="stats" id="stats"></div>
+    <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+
+    <div class="field-lab">Queue</div>
+    <div class="seg" id="queueSeg" role="tablist">
+      <button type="button" class="on" data-q="review" role="tab" aria-selected="true">To review<span class="n num" id="nReview"></span></button>
+      <button type="button" data-q="flags" role="tab" aria-selected="false">Diagram flags<span class="n num" id="nFlags"></span></button>
     </div>
-    <div class="progress"><i id="bar"></i></div>
-
-    <article class="card" id="card"></article>
-
-    <div class="card">
-      <div class="lab">Diagram</div>
-      <label class="row"><input type="checkbox" id="diagOk" checked style="width:auto"> <span class="sub">The diagram shows the drill the text describes</span></label>
-      <div class="lab">Tags (tap to change)</div>
-      <div class="chips" id="styleChips"></div>
-      <div class="row" style="margin-top:10px">
-        <span class="sub">Kit level</span>
-        <select id="kitLevel" style="width:auto"><option value="none">none (racquets and balls)</option><option value="basic">basic (cones, targets)</option><option value="full">full (basket, machine)</option></select>
-        <label class="row"><input type="checkbox" id="needsFeeder" style="width:auto"> <span class="sub">Needs a feeder</span></label>
+    <div id="orderWrap">
+      <div class="field-lab">Order</div>
+      <div class="seg" id="orderSeg">
+        <button type="button" class="on" data-o="nokit">Least kit first</button>
+        <button type="button" data-o="stroke">Strokes first</button>
+        <button type="button" data-o="any">Any order</button>
       </div>
-      <div class="lab">Note (optional)</div>
-      <textarea id="note" placeholder="What is wrong, or what to change"></textarea>
     </div>
-    <div class="kbd">Keys: A approve · N needs work · S skip</div>
-    <div class="done" id="done" hidden><h2>All caught up</h2><p class="sub">Nothing left in this queue.</p></div>
+    <p class="left" id="left"></p>
+
+    <article class="card drill" id="card"><p class="d-sum">Loading drills</p></article>
+
+    <div id="form" hidden>
+      <div class="field-lab">Your review</div>
+      <div class="card list-card">
+        <button type="button" class="menu-row" id="diagOkRow" role="switch" aria-checked="true"><span class="grow">Diagram matches the text</span><span class="switch"></span></button>
+        <button type="button" class="menu-row" id="feederRow" role="switch" aria-checked="false"><span class="grow">Needs a feeder</span><span class="switch"></span></button>
+      </div>
+      <div class="field-lab">Kit level</div>
+      <div class="seg" id="kitSeg">
+        <button type="button" data-k="none">None</button>
+        <button type="button" data-k="basic">Basic</button>
+        <button type="button" data-k="full">Full</button>
+      </div>
+      <p class="hint" id="kitHint"></p>
+      <div class="field-lab">Style tags</div>
+      <div class="chips" id="styleChips"></div>
+      <div class="field-lab"><label for="note">Note</label><span>optional</span></div>
+      <textarea class="text-input" id="note" placeholder="What is wrong, or what to change"></textarea>
+      <p class="kbd">Keys: A approve · N needs work · S skip</p>
+    </div>
+
+    <div class="card empty-card" id="done" hidden>
+      <div class="ec-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></div>
+      <h2 id="doneTitle">All caught up</h2>
+      <p id="doneSub">Nothing left in this queue</p>
+    </div>
   </section>
 </div>
 
-<div class="actions" id="actions" hidden>
-  <button class="btn reject" id="rejectBtn">Needs work</button>
-  <button class="btn" id="skipBtn">Skip</button>
-  <button class="btn approve" id="approveBtn">Approve</button>
+<div class="action-bar" id="actions" hidden>
+  <div class="ab-row">
+    <button class="btn-danger" id="rejectBtn">Needs work</button>
+    <button class="btn-secondary" id="skipBtn">Skip</button>
+    <button class="btn-primary" id="approveBtn">Approve</button>
+  </div>
 </div>
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.115.0/dist/umd/supabase.js"></script>
-<script src="court-diagram.js?v=2"></script>
+<script src="court-diagram.js?v=3"></script>
 <script>
 const SUPABASE_URL = 'https://tfnlygofikamyoscdrik.supabase.co';
 const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRmbmx5Z29maWthbXlvc2NkcmlrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODEwMTUxNzIsImV4cCI6MjA5NjU5MTE3Mn0.6uTGpXK_BpnQcxTbWbrB_uu_iRBqWxWSvN5PLw797WE';
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const cap = (s) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : '');
 const STYLES = ['technician', 'tactician', 'grinder', 'entertainer'];
-let queue = [], skipped = [], current = null, vettedCount = 0, totalCount = 0;
+const KIT_HINT = { none: 'Racquets and balls only', basic: 'Cones, targets or throwdowns', full: 'A ball basket or a ball machine' };
+const DIAG_FULL_W = 760; // as in index.html: narrower courts draw narrower, so players stay one size
+const ICON = {
+  check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>',
+  alert: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12.5"/><line x1="12" y1="16" x2="12" y2="16"/></svg>',
+};
 
-function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 1800); }
+let drills = [], audit = {}, auditDate = null, loadError = null;
+let mode = 'review', order = 'nokit';
+let queue = [], skipped = [], current = null;
 
+function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 2200); }
+
+// ── Diagram check ─────────────────────────────────────────
+// drills/diagram-audit.json holds a verdict per drill and a hash of the
+// diagram that was checked. The hash is built the same way as the script
+// that wrote the file: keys sorted, compact JSON, then FNV-1a over UTF-16
+// code units. A drill whose diagram has changed since shows the check as old.
+function canon(v) {
+  if (Array.isArray(v)) return `[${v.map(canon).join(',')}]`;
+  if (v && typeof v === 'object') return `{${Object.keys(v).sort().map((k) => `${JSON.stringify(k)}:${canon(v[k])}`).join(',')}}`;
+  return JSON.stringify(v);
+}
+function diagramHash(spec) {
+  const s = canon(spec);
+  let h = 0x811c9dc5;
+  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+  return h.toString(16).padStart(8, '0');
+}
+function auditFor(d) {
+  const a = audit[d.slug];
+  if (!a || !d.court_diagram) return null;
+  if (!('stale' in a)) a.stale = !!a.h && a.h !== diagramHash(d.court_diagram);
+  return a;
+}
+const isFlagged = (d) => { const a = auditFor(d); return !!a && !a.stale && (a.v === 'check' || a.v === 'wrong'); };
+const toReview = (d) => !d.is_vetted && !d.reviewed_at;
+
+async function loadAudit() {
+  try {
+    const res = await fetch('drills/diagram-audit.json', { cache: 'no-cache' });
+    if (!res.ok) return;
+    const j = await res.json();
+    audit = j.drills || {}; auditDate = j.checked || null;
+  } catch { /* the page works without it */ }
+}
+
+// ── Auth ──────────────────────────────────────────────────
 async function signIn() {
   $('authErr').hidden = true;
   const { error } = await sb.auth.signInWithPassword({ email: $('email').value.trim(), password: $('password').value });
@@ -139,30 +352,39 @@ let startedFor = null; // the auth events can report the same session twice
 async function start(session) {
   if (startedFor === session.user.id) return;
   startedFor = session.user.id;
-  $('who').textContent = session.user.email;
+  $('who').textContent = `Signed in as ${session.user.email}`; $('who').hidden = false;
   $('auth').hidden = true;
   const { data: ok, error } = await sb.rpc('is_reviewer');
   if (!error && ok === false) { $('notReviewer').hidden = false; return; }
-  $('review').hidden = false; $('actions').hidden = false;
-  await loadQueue();
+  $('review').hidden = false;
+  await Promise.all([loadAudit(), loadDrills()]);
+  buildQueue();
+}
+
+// ── Queue ─────────────────────────────────────────────────
+async function loadDrills() {
+  const { data, error } = await sb.from('drills').select('*');
+  loadError = error ? error.message : null;
+  drills = data || [];
 }
 
 function priority(d) {
-  const order = $('order').value;
   const kit = { none: 0, basic: 1, full: 2 }[d.equipment_level] ?? 2;
-  if (order === 'stroke') return (d.skill_focus.some((s) => ['forehand', 'backhand', 'serve', 'return', 'volley', 'overhead'].includes(s)) ? 0 : 1) * 10 + kit;
+  if (order === 'stroke') return ((d.skill_focus || []).some((s) => ['forehand', 'backhand', 'serve', 'return', 'volley', 'overhead'].includes(s)) ? 0 : 1) * 10 + kit;
   if (order === 'any') return 0;
   return kit * 10 + (d.needs_feeder ? 3 : 0) + Math.min(d.players_min, 4);
 }
 
-async function loadQueue() {
-  const { data, error } = await sb.from('drills').select('*').is('reviewed_at', null).eq('is_vetted', false);
-  if (error) { toast('Could not load drills: ' + error.message); return; }
-  const counts = await sb.from('drills').select('id, is_vetted', { count: 'exact' });
-  totalCount = counts.count ?? 0;
-  vettedCount = (counts.data || []).filter((r) => r.is_vetted).length;
-  queue = (data || []).sort((a, b) => priority(a) - priority(b) || a.name.localeCompare(b.name));
-  skipped = [];
+function buildQueue() {
+  let list;
+  if (mode === 'flags') {
+    // wrong before worth-a-look, and drills already in the app first
+    const rank = (d) => (auditFor(d).v === 'wrong' ? 0 : 2) + (d.is_vetted ? 0 : 1);
+    list = drills.filter(isFlagged).sort((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name));
+  } else {
+    list = drills.filter(toReview).sort((a, b) => priority(a) - priority(b) || a.name.localeCompare(b.name));
+  }
+  queue = list; skipped = [];
   next();
 }
 
@@ -172,84 +394,186 @@ function next() {
   paint();
 }
 
-function chip(t, cls = '') { return `<span class="chip ${cls}">${esc(t)}</span>`; }
+// ── Painting ──────────────────────────────────────────────
+function paintCounts() {
+  const total = drills.length;
+  const vetted = drills.filter((d) => d.is_vetted).length;
+  const reviewN = drills.filter(toReview).length;
+  $('stats').innerHTML = `<span><span class="num">${vetted}</span> approved · <span class="num">${reviewN}</span> to review</span><span><span class="num">${total}</span> drills</span>`;
+  $('bar').style.transform = `scaleX(${total ? vetted / total : 0})`;
+  $('nReview').textContent = reviewN;
+  $('nFlags').textContent = drills.filter(isFlagged).length;
+}
+
+function diagramHtml(d) {
+  if (!d.court_diagram) return '<div class="diag-none">Off-court drill, no diagram</div>';
+  if (typeof renderCourtDiagram !== 'function') return '<p class="diag-warn">The diagram script did not load</p>';
+  try {
+    const el = renderCourtDiagram(d.court_diagram, { orientation: 'landscape', animate: true });
+    if (!el) return '';
+    const vbW = Number((el.getAttribute('viewBox') || '').split(/\s+/)[2]) || DIAG_FULL_W;
+    el.style.width = `${Math.min(100, (vbW / DIAG_FULL_W) * 100).toFixed(2)}%`;
+    const w = el.getAttribute('data-warnings');
+    return `<div class="diag-svg-wrap">${el.outerHTML}</div>${w && w !== '[]' ? `<p class="diag-warn">Renderer notes: ${esc(w)}</p>` : ''}`;
+  } catch (e) { return `<p class="diag-warn">The diagram did not render: ${esc(e.message)}</p>`; }
+}
+
+function auditHtml(d) {
+  const a = auditFor(d);
+  if (!a) return '';
+  const when = auditDate ? new Date(`${auditDate}T12:00:00`).toLocaleDateString('en-IE', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+  if (a.v === 'ok') {
+    return `<div class="audit ok">${ICON.check}<span>${a.stale ? 'An earlier version of this diagram matched the text' : 'Diagram check: matches the text'}</span></div>`;
+  }
+  if (a.v !== 'check' && a.v !== 'wrong') return '';
+  const head = a.v === 'wrong' ? 'Diagram check: contradicts the text' : 'Diagram check: worth a look';
+  return `<div class="audit ${a.v === 'wrong' ? 'wrong' : 'flag'}">
+    <div class="au-head">${ICON.alert}${head}</div>
+    ${a.n ? `<p>${esc(a.n)}</p>` : ''}
+    ${a.stale ? `<p class="au-stale">The diagram has changed since this check${when ? ` on ${when}` : ''}</p>` : ''}
+    ${a.n && !a.stale ? '<button type="button" class="au-use" id="auUse">Use as note</button>' : ''}
+  </div>`;
+}
+
+function range(a, b) { return a === b ? `${a}` : `${a}–${b}`; }
+function list(items) { return `<ul class="d-list">${(items || []).map((s) => `<li>${esc(s)}</li>`).join('')}</ul>`; }
 
 function paint() {
+  paintCounts();
   const left = queue.length + skipped.length + (current ? 1 : 0);
-  $('counts').textContent = `${vettedCount} approved · ${left} to review · ${totalCount} in the library`;
-  $('bar').style.width = `${totalCount ? Math.round((vettedCount / totalCount) * 100) : 0}%`;
-  if (!current) { $('card').hidden = true; $('done').hidden = false; $('actions').hidden = true; return; }
-  $('done').hidden = true; $('card').hidden = false; $('actions').hidden = false;
-  const d = current;
-  let diag = '<p class="sub">Off-court drill, no diagram.</p>';
-  let warn = '';
-  if (d.court_diagram && typeof renderCourtDiagram === 'function') {
-    try {
-      const el = renderCourtDiagram(d.court_diagram, { animate: true });
-      if (el) { diag = el.outerHTML; const w = el.getAttribute('data-warnings'); if (w && w !== '[]') warn = `<div class="diag-warn">Renderer notes: ${esc(w)}</div>`; }
-    } catch (e) { diag = `<p class="diag-warn">Diagram failed to render: ${esc(e.message)}</p>`; }
+  $('left').textContent = current ? `${left} left in this queue` : '';
+  if (!current) {
+    $('card').hidden = true; $('form').hidden = true; $('actions').hidden = true; $('done').hidden = false;
+    if (loadError) { $('doneTitle').textContent = 'Could not load drills'; $('doneSub').textContent = loadError; }
+    else if (mode === 'flags') { $('doneTitle').textContent = 'No flagged diagrams left'; $('doneSub').textContent = 'You have seen every drill the diagram check flagged'; }
+    else { $('doneTitle').textContent = 'All caught up'; $('doneSub').textContent = 'No drills left to review'; }
+    return;
   }
+  $('done').hidden = true; $('card').hidden = false; $('form').hidden = false; $('actions').hidden = false;
+  const d = current;
+  const status = d.is_vetted ? '<p class="d-status">Approved, in the app</p>' : d.reviewed_at ? '<p class="d-status work">Marked needs work</p>' : '';
   $('card').innerHTML = `
-    <div class="chips">${chip(d.skill_focus.join(' · '))}${chip(d.levels.join(' · '))}${chip(`${d.players_min}–${d.players_max} players`)}${chip(`${d.duration_min}–${d.duration_max} min`)}${chip(d.court_space.replace(/_/g, ' '))}${chip(d.intensity)}${d.equipment.length ? chip('kit: ' + d.equipment.join(', '), 'warn') : chip('no kit', 'on')}</div>
-    <h2>${esc(d.name)}</h2>
-    <p class="sub">${esc(d.summary)}</p>
-    <div class="lab">Setup</div><p class="body">${esc(d.setup)}</p>
-    <div class="lab">How it runs</div><ol>${d.instructions.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>
-    <div class="lab">Cues</div><ul>${d.coaching_points.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>
-    <div class="lab">Harder</div><ul>${d.progressions.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>
-    <div class="lab">Easier</div><ul>${d.regressions.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>
-    <div class="lab">Diagram</div><div class="diag">${diag}</div>${warn}`;
-  $('diagOk').checked = !!d.court_diagram;
-  $('kitLevel').value = d.equipment_level || 'none';
-  $('needsFeeder').checked = !!d.needs_feeder;
+    <p class="d-kicker">${esc((d.skill_focus || []).map(cap).join(' · '))}</p>
+    <h2 class="d-title">${esc(d.name)}</h2>
+    <p class="d-sum">${esc(d.summary)}</p>
+    ${status}
+    <dl class="facts">
+      <div><dt>Players</dt><dd class="num">${range(d.players_min, d.players_max)}</dd></div>
+      <div><dt>Time</dt><dd><span class="num">${range(d.duration_min, d.duration_max)}</span> min</dd></div>
+      <div><dt>Level</dt><dd>${esc((d.levels || []).map(cap).join(', '))}</dd></div>
+      <div><dt>Court</dt><dd>${esc(cap((d.court_space || '').replace(/_/g, ' ')))}</dd></div>
+      <div><dt>Intensity</dt><dd>${esc(cap(d.intensity))}</dd></div>
+      <div><dt>Kit</dt><dd>${d.equipment && d.equipment.length ? esc(cap(d.equipment.join(', '))) : 'None'}</dd></div>
+    </dl>
+    ${diagramHtml(d)}
+    ${auditHtml(d)}
+    <h3 class="d-h">Set-up</h3><p class="d-p">${esc(d.setup)}</p>
+    <h3 class="d-h">How it runs</h3><ol class="d-list">${(d.instructions || []).map((s) => `<li>${esc(s)}</li>`).join('')}</ol>
+    <h3 class="d-h">Cues</h3>${list(d.coaching_points)}
+    <h3 class="d-h">Harder</h3>${list(d.progressions)}
+    <h3 class="d-h">Easier</h3>${list(d.regressions)}`;
+  $('auUse')?.addEventListener('click', () => {
+    const n = auditFor(d).n;
+    const cur = $('note').value.trim();
+    if (!cur.includes(n)) $('note').value = cur ? `${cur}\n${n}` : n;
+    setSwitch($('diagOkRow'), false);
+    fitNote();
+    $('note').focus({ preventScroll: true });
+    $('note').scrollIntoView({ block: 'center', behavior: 'smooth' });
+  });
+
+  $('diagOkRow').hidden = !d.court_diagram;
+  setSwitch($('diagOkRow'), d.court_diagram ? (d.diagram_ok ?? true) : false);
+  setSwitch($('feederRow'), !!d.needs_feeder);
+  setKit(d.equipment_level || 'none');
   $('note').value = d.review_note || '';
+  fitNote();
   const styles = new Set(d.styles || []);
-  $('styleChips').innerHTML = STYLES.map((st) => `<span class="chip toggle ${styles.has(st) ? 'on' : ''}" data-s="${st}">${st}</span>`).join('');
-  $('styleChips').querySelectorAll('.chip').forEach((c) => c.addEventListener('click', () => c.classList.toggle('on')));
+  $('styleChips').innerHTML = STYLES.map((st) => `<button type="button" class="${styles.has(st) ? 'on' : ''}" data-s="${st}" aria-pressed="${styles.has(st)}">${cap(st)}</button>`).join('');
   window.scrollTo({ top: 0 });
 }
 
-function tagsFromForm() {
+// the note grows with its text so a pasted check reads in full
+function fitNote() { const t = $('note'); t.style.height = 'auto'; t.style.height = `${t.scrollHeight + 2}px`; }
+function setSwitch(el, on) { el.classList.toggle('on', !!on); el.setAttribute('aria-checked', String(!!on)); }
+function setKit(k) {
+  $('kitSeg').querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.k === k));
+  $('kitHint').textContent = KIT_HINT[k] || '';
+}
+function setSeg(seg, btn) {
+  seg.querySelectorAll('button').forEach((b) => {
+    b.classList.toggle('on', b === btn);
+    if (b.hasAttribute('aria-selected')) b.setAttribute('aria-selected', String(b === btn));
+  });
+}
+
+// ── Decisions ─────────────────────────────────────────────
+function formPatch() {
   return {
-    diagram_ok: current.court_diagram ? $('diagOk').checked : null,
-    equipment_level: $('kitLevel').value,
-    needs_feeder: $('needsFeeder').checked,
-    styles: [...$('styleChips').querySelectorAll('.chip.on')].map((c) => c.dataset.s),
+    diagram_ok: current.court_diagram ? $('diagOkRow').classList.contains('on') : null,
+    equipment_level: $('kitSeg').querySelector('button.on')?.dataset.k || 'none',
+    needs_feeder: $('feederRow').classList.contains('on'),
+    styles: [...$('styleChips').querySelectorAll('button.on')].map((c) => c.dataset.s),
     review_note: $('note').value.trim() || null,
     reviewed_at: new Date().toISOString(),
   };
 }
 
+let saving = false;
 async function decide(approve) {
-  if (!current) return;
+  if (!current || saving) return;
+  saving = true;
   const btns = [$('approveBtn'), $('rejectBtn'), $('skipBtn')];
   btns.forEach((b) => { b.disabled = true; });
-  const patch = { ...tagsFromForm(), is_vetted: approve };
-  const { error } = await sb.from('drills').update(patch).eq('id', current.id);
+  const patch = { ...formPatch(), is_vetted: approve };
+  const { data, error } = await sb.from('drills').update(patch).eq('id', current.id).select('id');
   btns.forEach((b) => { b.disabled = false; });
-  if (error) { toast('Not saved: ' + error.message); return; }
-  if (approve) vettedCount += 1;
-  totalCount = totalCount; // unchanged
-  toast(approve ? `Approved: ${current.name}` : `Marked needs work: ${current.name}`);
+  saving = false;
+  if (error || !data || !data.length) { toast(`Not saved: ${error ? error.message : 'this account cannot change drills'}`); return; }
+  const wasLive = current.is_vetted;
+  Object.assign(current, patch);
+  toast(approve ? `Approved: ${current.name}` : wasLive ? `Taken out of the app for work: ${current.name}` : `Marked needs work: ${current.name}`);
   next();
 }
 
 function skip() { if (!current) return; skipped.push(current); next(); }
 
-// Opened from the app: go back so it returns to Profile as it was left
+// ── Wiring ────────────────────────────────────────────────
+// Opened from the app: go back so Profile shows as it was left. Opened on
+// its own: tell the app to open on Profile.
 $('backLink').addEventListener('click', (e) => {
   let fromApp = false;
-  try { fromApp = new URL(document.referrer).origin === location.origin; } catch (_) { /* no referrer */ }
-  if (fromApp && history.length > 1) { e.preventDefault(); history.back(); }
+  try { fromApp = new URL(document.referrer).origin === location.origin; } catch { /* no referrer */ }
+  if (fromApp && history.length > 1) { e.preventDefault(); history.back(); return; }
+  try { sessionStorage.setItem('pp_return', 'profile'); } catch { /* storage blocked */ }
 });
 $('signInBtn').addEventListener('click', signIn);
 $('password').addEventListener('keydown', (e) => { if (e.key === 'Enter') signIn(); });
 $('approveBtn').addEventListener('click', () => decide(true));
 $('rejectBtn').addEventListener('click', () => decide(false));
 $('skipBtn').addEventListener('click', skip);
-$('order').addEventListener('change', loadQueue);
+$('queueSeg').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b || b.dataset.q === mode) return;
+  mode = b.dataset.q; setSeg($('queueSeg'), b);
+  $('orderWrap').hidden = mode === 'flags';
+  buildQueue();
+});
+$('orderSeg').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b || b.dataset.o === order) return;
+  order = b.dataset.o; setSeg($('orderSeg'), b);
+  buildQueue();
+});
+$('note').addEventListener('input', fitNote);
+$('kitSeg').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) setKit(b.dataset.k); });
+$('styleChips').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  b.classList.toggle('on'); b.setAttribute('aria-pressed', String(b.classList.contains('on')));
+});
+[$('diagOkRow'), $('feederRow')].forEach((row) => row.addEventListener('click', () => setSwitch(row, !row.classList.contains('on'))));
 document.addEventListener('keydown', (e) => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
   if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
+  if ($('form').hidden) return;
   if (e.key === 'a' || e.key === 'A') decide(true);
   if (e.key === 'n' || e.key === 'N') decide(false);
   if (e.key === 's' || e.key === 'S') skip();
